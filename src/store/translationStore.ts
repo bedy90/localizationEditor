@@ -1,0 +1,189 @@
+import { defineStore } from "pinia";
+import { Translation, TranslationValue } from "../models/translation";
+import { FileService } from "../services/fileService";
+
+export const useTranslationStore = defineStore("translation", {
+  state: () => ({
+    translations: [] as Translation[],
+    filePath: "",
+    isDirty: false,
+    selectedTranslationIndex: -1,
+    filters: {
+      name: "",
+      module: "",
+      value: "",
+    },
+    allModules: [] as string[],
+    availableLanguages: [] as { code: string; name: string; flag: string }[],
+    availableModules: [] as string[],
+    showEditor: false,
+    editingIndex: -1, // -1 for new translation
+  }),
+
+  getters: {
+    filteredTranslations: (state) => {
+      return FileService.filterTranslations(state.translations, state.filters);
+    },
+
+    hasUnsavedChanges: (state) => state.isDirty,
+
+    selectedTranslation: (state) => {
+      if (state.selectedTranslationIndex >= 0) {
+        return state.translations[state.selectedTranslationIndex];
+      }
+      return null;
+    },
+
+    isNewTranslation: (state) => state.editingIndex === -1,
+  },
+
+  actions: {
+    loadTranslations(content: string, filePath: string) {
+      try {
+        const result = FileService.parseTranslationFile(content);
+        this.translations = result.translations.sort((a, b) => a.Name.localeCompare(b.Name));
+        this.filePath = filePath;
+        this.isDirty = false;
+        this.selectedTranslationIndex = -1;
+
+        // Load metadata if available, otherwise initialize defaults
+        if (result.metadata) {
+          this.availableLanguages = result.metadata.supportedLanguages;
+          this.availableModules = result.metadata.availableModules;
+        } else {
+          this.initializeProjectSettings();
+        }
+
+        this.updateModules();
+      } catch (error) {
+        console.error("Error loading translations:", error);
+        throw error;
+      }
+    },
+
+    updateModules() {
+      this.allModules = FileService.getAllModules(this.translations);
+    },
+
+    setFilters(name: string, module: string, value: string) {
+      this.filters = { name, module, value };
+    },
+
+    addTranslation(name: string, modules: string[], values: TranslationValue[]) {
+      this.translations = FileService.addTranslation(
+        this.translations,
+        name,
+        modules,
+        values
+      );
+      this.isDirty = true;
+      this.updateModules();
+    },
+
+    updateTranslation(name: string, modules: string[], values: TranslationValue[]) {
+      if (this.editingIndex >= 0) {
+        this.translations = FileService.updateTranslation(
+          this.translations,
+          this.editingIndex,
+          name,
+          modules,
+          values
+        );
+        this.isDirty = true;
+        this.updateModules();
+      }
+    },
+
+    deleteTranslation(index: number) {
+      this.translations = FileService.deleteTranslation(this.translations, index);
+      this.isDirty = true;
+      this.updateModules();
+      if (this.selectedTranslationIndex === index) {
+        this.selectedTranslationIndex = -1;
+      }
+    },
+
+    selectTranslation(index: number) {
+      this.selectedTranslationIndex = index;
+    },
+
+    startEditingTranslation(index: number) {
+      this.editingIndex = index;
+      this.showEditor = true;
+    },
+
+    startNewTranslation() {
+      this.editingIndex = -1;
+      this.showEditor = true;
+    },
+
+    closeEditor() {
+      this.showEditor = false;
+      this.editingIndex = -1;
+    },
+
+    exportToJson(): string {
+      const metadata = {
+        supportedLanguages: this.availableLanguages,
+        availableModules: this.availableModules,
+      };
+      return FileService.stringifyTranslations(this.translations, metadata);
+    },
+
+    initializeProjectSettings() {
+      // Initialize with default languages if none exist
+      if (this.availableLanguages.length === 0) {
+        this.availableLanguages = [
+          { code: "EN", name: "English", flag: "🇺🇸" },
+          { code: "FR", name: "Français", flag: "🇫🇷" },
+          { code: "ES", name: "Español", flag: "🇪🇸" },
+          { code: "DE", name: "Deutsch", flag: "🇩🇪" },
+          { code: "IT", name: "Italiano", flag: "🇮🇹" },
+        ];
+      }
+
+      // Initialize with default modules if none exist
+      if (this.availableModules.length === 0) {
+        this.availableModules = ["Common", "UI", "Game", "Settings"];
+      }
+    },
+
+    reset() {
+      this.translations = [];
+      this.filePath = "";
+      this.isDirty = false;
+      this.selectedTranslationIndex = -1;
+      this.filters = { name: "", module: "", value: "" };
+      this.allModules = [];
+      this.availableLanguages = [];
+      this.availableModules = [];
+      this.showEditor = false;
+      this.editingIndex = -1;
+    },
+
+    markClean() {
+      this.isDirty = false;
+    },
+
+    // Project settings management
+    addAvailableLanguage(code: string, name: string, flag: string) {
+      if (!this.availableLanguages.some(lang => lang.code === code)) {
+        this.availableLanguages.push({ code, name, flag });
+      }
+    },
+
+    removeAvailableLanguage(code: string) {
+      this.availableLanguages = this.availableLanguages.filter(lang => lang.code !== code);
+    },
+
+    addAvailableModule(module: string) {
+      if (!this.availableModules.includes(module)) {
+        this.availableModules.push(module);
+      }
+    },
+
+    removeAvailableModule(module: string) {
+      this.availableModules = this.availableModules.filter(m => m !== module);
+    },
+  },
+});
