@@ -7,7 +7,7 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
-release
+release/*
 dist-electron
 node_modules
 dist

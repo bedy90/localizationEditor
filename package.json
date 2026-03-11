@@ -7,9 +7,12 @@
     "name": "MBelangerB",
     "email": "mbelangerbeaulieu@gmail.com"
   },
+  "description": "A translation manager application",
   "scripts": {
     "dev": "vite",
-    "build": "vue-tsc && vite build && electron-builder",
+    "compile": "vue-tsc && vite build",
+    "build": "npm run compile",
+    "dist": "npm run compile && electron-builder",
     "preview": "vite preview",
     "eslint": "eslint .",
     "eslint:fix": "eslint . --fix"
@@ -26,7 +29,7 @@
     "@vitejs/plugin-vue": "^5.0.4",
     "@vue/eslint-config-typescript": "^14.7.0",
     "electron": "^30.0.1",
-    "electron-builder": "^24.13.3",
+    "electron-builder": "^26.8.1",
     "eslint": "^10.0.3",
     "typescript": "^5.2.2",
     "vite": "^5.1.6",
