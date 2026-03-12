@@ -1,7 +1,7 @@
-import { ipcMain, app } from "electron";
+import { ipcMain, app } from 'electron';
 
 export function registerAppHandlers() {
-  ipcMain.handle("app:quit", async () => {
+  ipcMain.handle('app:quit', async () => {
     app.quit();
   });
 }

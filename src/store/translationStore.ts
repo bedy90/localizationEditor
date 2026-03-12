@@ -1,19 +1,19 @@
-import { defineStore } from "pinia";
-import { Translation, TranslationValue } from "../models/translation";
-import { FileService } from "../services/fileService";
+import { defineStore } from 'pinia';
+import { Translation, TranslationValue } from '../models/translation';
+import { FileService } from '../services/fileService';
 
-export const useTranslationStore = defineStore("translation", {
+export const useTranslationStore = defineStore('translation', {
   state: () => ({
     translations: [] as Translation[],
-    filePath: "",
-    previousFilePath: "", // To restore file state when returning from settings
+    filePath: '',
+    previousFilePath: '', // To restore file state when returning from settings
     isNewFile: false, // Track if this is a brand new file (not yet saved)
     isDirty: false,
     selectedTranslationIndex: -1,
     filters: {
-      name: "",
-      module: "",
-      value: "",
+      name: '',
+      module: '',
+      value: '',
     },
     allModules: [] as string[],
     availableLanguages: [] as { code: string; name: string; flag?: string }[],
@@ -59,7 +59,7 @@ export const useTranslationStore = defineStore("translation", {
 
         this.updateModules();
       } catch (error) {
-        console.error("Error loading translations:", error);
+        console.error('Error loading translations:', error);
         throw error;
       }
     },
@@ -77,7 +77,7 @@ export const useTranslationStore = defineStore("translation", {
         this.translations,
         name,
         modules,
-        values
+        values,
       );
       this.isDirty = true;
       this.updateModules();
@@ -90,7 +90,7 @@ export const useTranslationStore = defineStore("translation", {
           this.editingIndex,
           name,
           modules,
-          values
+          values,
         );
         this.isDirty = true;
         this.updateModules();
@@ -146,12 +146,12 @@ export const useTranslationStore = defineStore("translation", {
 
     reset() {
       this.translations = [];
-      this.filePath = "";
-      this.previousFilePath = "";
+      this.filePath = '';
+      this.previousFilePath = '';
       this.isNewFile = false;
       this.isDirty = false;
       this.selectedTranslationIndex = -1;
-      this.filters = { name: "", module: "", value: "" };
+      this.filters = { name: '', module: '', value: '' };
       this.allModules = [];
       this.availableLanguages = [];
       this.availableModules = [];
@@ -166,26 +166,26 @@ export const useTranslationStore = defineStore("translation", {
     // Project settings management
     addAvailableLanguage(code: string, name: string, flag?: string) {
       if (!this.availableLanguages.some(lang => lang.code === code)) {
-        this.availableLanguages.push({ code, name, flag })
-        this.isDirty = true
+        this.availableLanguages.push({ code, name, flag });
+        this.isDirty = true;
       }
     },
 
     removeAvailableLanguage(code: string) {
-      this.availableLanguages = this.availableLanguages.filter(lang => lang.code !== code)
-      this.isDirty = true
+      this.availableLanguages = this.availableLanguages.filter(lang => lang.code !== code);
+      this.isDirty = true;
     },
 
     addAvailableModule(module: string) {
       if (!this.availableModules.includes(module)) {
-        this.availableModules.push(module)
-        this.isDirty = true
+        this.availableModules.push(module);
+        this.isDirty = true;
       }
     },
 
     removeAvailableModule(module: string) {
-      this.availableModules = this.availableModules.filter(m => m !== module)
-      this.isDirty = true
+      this.availableModules = this.availableModules.filter(m => m !== module);
+      this.isDirty = true;
     },
 
     openSettings() {

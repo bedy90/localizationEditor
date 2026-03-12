@@ -102,7 +102,7 @@ export class FileService {
       name?: string;
       module?: string;
       value?: string;
-    }
+    },
   ): Translation[] {
     return translations.filter(translation => {
       // Filter by name
@@ -143,12 +143,12 @@ export class FileService {
     translations: Translation[],
     name: string,
     modules: string[],
-    values: TranslationValue[]
+    values: TranslationValue[],
   ): Translation[] {
     const newTranslation: Translation = {
       Name: name,
       Modules: modules,
-      Values: values
+      Values: values,
     };
     const newTranslations = [...translations, newTranslation];
     return newTranslations.sort((a, b) => a.Name.localeCompare(b.Name));
@@ -162,13 +162,13 @@ export class FileService {
     index: number,
     name: string,
     modules: string[],
-    values: TranslationValue[]
+    values: TranslationValue[],
   ): Translation[] {
     const updated = [...translations];
     updated[index] = {
       Name: name,
       Modules: modules,
-      Values: values
+      Values: values,
     };
     return updated.sort((a, b) => a.Name.localeCompare(b.Name));
   }

@@ -1,6 +1,6 @@
 export enum LanguageCode {
-  FR = "fr",
-  EN = "en"
+  FR = 'fr',
+  EN = 'en'
 }
 
 export interface TranslationValue {
