@@ -8,11 +8,14 @@ const translationStore = useTranslationStore()
 // New language/module inputs
 const newLanguageCode = ref('')
 const newLanguageName = ref('')
+const newLanguageFlag = ref('')
 const newModuleName = ref('')
 
 // Computed
 const allModules = computed(() => {
+  // Combine modules from existing translations with available modules
   const modules = new Set(translationStore.allModules)
+  translationStore.availableModules.forEach(m => modules.add(m))
   return Array.from(modules).sort()
 })
 
@@ -31,11 +34,12 @@ function addLanguage() {
   translationStore.addAvailableLanguage(
     newLanguageCode.value,
     newLanguageName.value,
-    '🏳️'
+    newLanguageFlag.value || undefined
   )
 
   newLanguageCode.value = ''
   newLanguageName.value = ''
+  newLanguageFlag.value = ''
 }
 
 function removeLanguage(code: string) {
@@ -72,7 +76,7 @@ function removeModule(moduleName: string) {
 }
 
 function goBack() {
-  translationStore.filePath = ''
+  translationStore.closeSettings()
 }
 </script>
 
@@ -100,7 +104,7 @@ function goBack() {
             class="language-item"
           >
             <div class="language-info">
-              <span class="flag">{{ lang.flag }}</span>
+              <span v-if="lang.flag" class="flag">{{ lang.flag }}</span>
               <span class="code">{{ lang.code }}</span>
               <span class="name">{{ lang.name }}</span>
             </div>
@@ -127,6 +131,12 @@ function goBack() {
               v-model="newLanguageName"
               type="text"
               placeholder="Language name (e.g., Spanish)"
+            />
+            <input
+              v-model="newLanguageFlag"
+              type="text"
+              placeholder="Flag emoji (optional)"
+              maxlength="2"
             />
             <button @click="addLanguage" class="add-btn">Add Language</button>
           </div>

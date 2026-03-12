@@ -15,7 +15,13 @@ async function newFile() {
     if (!confirmed) return
   }
   translationStore.reset()
+  // Initialize with FR and EN as default languages for new file
+  translationStore.availableLanguages = [
+    { code: 'FR', name: 'Français', flag: '🇫🇷' },
+    { code: 'EN', name: 'Anglais', flag: '🇬🇧' },
+  ]
   translationStore.filePath = 'new'
+  translationStore.isNewFile = true
 }
 
 async function openFile() {
@@ -151,13 +157,6 @@ function formatDate(date: Date | string): string {
         </button>
       </div>
     </div>
-
-    <!-- <div class="bottom-actions">
-      <button @click="quitApp" class="btn-quit">
-        <span class="icon">❌</span>
-        Quit
-      </button>
-    </div> -->
   </div>
 </template>
 

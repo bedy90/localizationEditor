@@ -16,6 +16,8 @@ const values = ref<TranslationValue[]>([
 
 const availableModules = computed(() => {
   const all = new Set(translationStore.allModules)
+  // Also include available modules from project settings
+  translationStore.availableModules.forEach(m => all.add(m))
   selectedModules.value.forEach(m => all.add(m))
   return Array.from(all).sort()
 })
@@ -30,13 +32,13 @@ watch(
       selectedModules.value = [...translation.Modules]
       values.value = translation.Values.map(v => ({ ...v }))
     } else if (show) {
-      // Reset for new translation
+      // Reset for new translation - initialize with all available project languages
       name.value = ''
       selectedModules.value = []
-      values.value = [
-        { LangCode: LanguageCode.FR, Value: '' },
-        { LangCode: LanguageCode.EN, Value: '' },
-      ]
+      values.value = translationStore.availableLanguages.map(lang => ({
+        LangCode: lang.code,
+        Value: '',
+      }))
       selectedModule.value = ''
       newModuleName.value = ''
     }
@@ -59,16 +61,6 @@ function addNewModule() {
 
 function removeModule(index: number) {
   selectedModules.value.splice(index, 1)
-}
-
-function addLanguage() {
-  values.value.push({ LangCode: '', Value: '' })
-}
-
-function removeLanguage(index: number) {
-  if (values.value.length > 1) {
-    values.value.splice(index, 1)
-  }
 }
 
 function save() {
@@ -94,14 +86,6 @@ function save() {
   }
 
   translationStore.closeEditor()
-}
-
-function getNormalizedLangCode(value: TranslationValue): string {
-  return value.LangCode ? value.LangCode.toUpperCase() : ''
-}
-
-function setNormalizedLangCode(value: TranslationValue, code: string) {
-  value.LangCode = code ? code.toUpperCase() : ''
 }
 
 function cancel() {
@@ -177,32 +161,20 @@ function cancel() {
         <label>Values</label>
         <div class="values-list">
           <div v-for="(value, index) in values" :key="index" class="value-row">
-            <select :value="getNormalizedLangCode(value)" @input="(event) => setNormalizedLangCode(value, (event.target as HTMLSelectElement).value)" class="lang-select">
-              <option value="">Select language...</option>
-              <option
-                v-for="lang in translationStore.availableLanguages"
-                :key="lang.code"
-                :value="lang.code.toUpperCase()"
-              >
-                {{ lang.flag }} {{ lang.name }} ({{ lang.code }})
-              </option>
-            </select>
+            <div class="lang-label">
+              <span v-if="value.LangCode">{{ 
+                translationStore.availableLanguages.find(l => l.code === value.LangCode)?.flag 
+              }} {{ 
+                translationStore.availableLanguages.find(l => l.code === value.LangCode)?.name 
+              }} ({{ value.LangCode }})</span>
+            </div>
             <input
               v-model="value.Value"
               type="text"
               placeholder="Translation value"
               class="value-input"
             />
-            <button
-              @click="removeLanguage(index)"
-              type="button"
-              :disabled="values.length === 1"
-              class="remove-btn"
-            >
-              Remove
-            </button>
           </div>
-          <button @click="addLanguage" type="button" class="add-btn">Add Language</button>
         </div>
       </div>
 
@@ -357,31 +329,32 @@ header h2 {
   align-items: center;
 }
 
-.lang-select {
+.lang-label {
   width: 180px;
+  padding: 0.4rem;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 0.25rem;
+  border: 1px solid var(--border-color);
+  font-size: 0.9rem;
+  color: var(--muted-color);
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  min-height: 32px;
+}
+
+.lang-label span {
+  display: block;
 }
 
 .value-input {
   flex: 1;
 }
 
-.remove-btn {
-  white-space: nowrap;
-  padding: 0.4rem 0.6rem;
-  font-size: 0.9rem;
-}
-
-.add-btn {
-  width: 100%;
-  margin-top: 0.4rem;
-  padding: 0.6rem;
-  font-size: 0.9rem;
-}
-
 footer {
   display: flex;
   gap: 0.8rem;
-  margin-top: 1.5rem;
+  margin-top: 1.0rem;
   padding-top: 0.8rem;
   border-top: 1px solid var(--border-color);
   justify-content: flex-end;

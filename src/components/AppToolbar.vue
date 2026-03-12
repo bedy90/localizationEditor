@@ -7,15 +7,26 @@ const translationStore = useTranslationStore()
 
 
 async function saveFile() {
-  if (!translationStore.filePath || translationStore.filePath === 'new') {
+  let filePathToUse = translationStore.filePath
+
+  // If we're in settings, use the previous file path to save
+  if (translationStore.filePath === 'settings') {
+    filePathToUse = translationStore.previousFilePath
+  }
+
+  // For new files, always open Save As dialog
+  if (translationStore.isNewFile) {
     const path = await window.api.dialog.saveFile()
     if (!path) return
+    filePathToUse = path
+    translationStore.isNewFile = false
     translationStore.filePath = path
+    translationStore.previousFilePath = path
   }
 
   try {
     const content = translationStore.exportToJson()
-    const result = await window.api.file.write(translationStore.filePath, content)
+    const result = await window.api.file.write(filePathToUse, content)
     if (result.success) {
       translationStore.markClean()
       await window.api.dialog.alert('Success', 'File saved successfully')
@@ -55,7 +66,7 @@ async function closeFile() {
 }
 
 function openSettings() {
-  translationStore.filePath = 'settings'
+  translationStore.openSettings()
 }
 
 async function quitApp() {

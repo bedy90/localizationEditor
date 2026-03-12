@@ -15,7 +15,7 @@ export interface Translation {
 }
 
 export interface ProjectMetadata {
-  supportedLanguages: { code: string; name: string; flag: string }[];
+  supportedLanguages: { code: string; name: string; flag?: string }[];
   availableModules: string[];
 }
 

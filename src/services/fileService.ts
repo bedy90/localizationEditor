@@ -2,7 +2,7 @@ import { Translation, TranslationValue, ProjectMetadata } from '../models/transl
 
 export class FileService {
   /**
-   * Parse JSON file content
+   * Parse JSON file content and generate metadata if missing
    */
   static parseTranslationFile(content: string): { translations: Translation[], metadata?: ProjectMetadata } {
     const data = JSON.parse(content);
@@ -21,7 +21,63 @@ export class FileService {
       translations = [data];
     }
 
+    // If no metadata, generate it from the translations
+    if (!metadata && translations.length > 0) {
+      metadata = this.generateMetadata(translations);
+    }
+
     return { translations, metadata };
+  }
+
+  /**
+   * Generate metadata from translations
+   */
+  static generateMetadata(translations: Translation[]): ProjectMetadata {
+    // Extract all modules used in translations
+    const modules = this.getAllModules(translations);
+
+    // Extract all language codes used in translations
+    const langCodesToUse = new Set<string>();
+    translations.forEach(translation => {
+      translation.Values.forEach(value => {
+        if (value.LangCode) {
+          langCodesToUse.add(value.LangCode.toUpperCase());
+        }
+      });
+    });
+
+    // Define language display names
+    const languageNames: { [key: string]: string } = {
+      FR: 'Français',
+      EN: 'Anglais',
+      ES: 'Español',
+      DE: 'Deutsch',
+      IT: 'Italiano',
+      PT: 'Português',
+      NL: 'Nederlands',
+      RU: 'Русский',
+      JA: '日本語',
+      ZH: '中文',
+    };
+
+    // If no languages found, default to FR and EN
+    if (langCodesToUse.size === 0) {
+      langCodesToUse.add('FR');
+      langCodesToUse.add('EN');
+    }
+
+    // Create supported languages list based on what's used
+    const supportedLanguages = Array.from(langCodesToUse)
+      .sort()
+      .map(code => ({
+        code,
+        name: languageNames[code] || code,
+      }));
+
+    return {
+      supportedLanguages,
+      availableModules: modules,
+    };
   }
 
   /**
