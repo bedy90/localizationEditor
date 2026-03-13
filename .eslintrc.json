@@ -68,6 +68,7 @@
     "dist",
     "dist-electron",
     "node_modules",
-    ".git"
+    ".git",
+    ".github"
   ]
 }

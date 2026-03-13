@@ -5,9 +5,9 @@ import { useTranslationStore } from '../store/translationStore';
 const appStore = useAppStore();
 const translationStore = useTranslationStore();
 
-
 async function saveFile() {
   let filePathToUse = translationStore.filePath;
+  let isNew = false;
 
   // If we're in settings, use the previous file path to save
   if (translationStore.filePath === 'settings') {
@@ -22,6 +22,7 @@ async function saveFile() {
     translationStore.isNewFile = false;
     translationStore.filePath = path;
     translationStore.previousFilePath = path;
+    isNew = true;
   }
 
   try {
@@ -29,6 +30,12 @@ async function saveFile() {
     const result = await window.api.file.write(filePathToUse, content);
     if (result.success) {
       translationStore.markClean();
+
+      if (isNew) {
+        const fileName = filePathToUse.split(/[/\\]/).pop() || filePathToUse;
+        appStore.addToHistory(filePathToUse, fileName);
+      }
+
       await window.api.dialog.alert('Success', 'File saved successfully');
     }
   } catch (error) {
@@ -71,7 +78,7 @@ function openSettings() {
 
 async function quitApp() {
   // always ask before quitting
-  let confirmed = true;
+  let confirmed;
   if (translationStore.isDirty) {
     confirmed = await window.api.dialog.confirm(
       'Unsaved Changes',

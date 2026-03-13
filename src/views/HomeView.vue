@@ -41,6 +41,8 @@ async function openFile() {
     if (result.success) {
       translationStore.loadTranslations(result.content, path);
       appStore.addToHistory(path, result.fileName);
+    } else {
+      await window.api.dialog.error('Error', result.message || 'Failed to open file');
     }
   } catch (error) {
     console.error('Error opening file:', error);
@@ -62,6 +64,11 @@ async function openRecentFile(path: string) {
     if (result.success) {
       translationStore.loadTranslations(result.content, path);
       appStore.addToHistory(path, result.fileName);
+    } else if (result.error === 'ENOENT') {
+      await window.api.dialog.error('File Not Found', 'The file no longer exists. It will be removed from your recent files.');
+      appStore.removeFromHistory(path);
+    } else {
+      await window.api.dialog.error('Error', result.message || 'Failed to open file');
     }
   } catch (error) {
     console.error('Error opening file:', error);
@@ -83,10 +90,12 @@ async function quitApp() {
 }
 
 async function saveFile() {
+  let isNew = false;
   if (!translationStore.filePath || translationStore.filePath === 'new') {
     const path = await window.api.dialog.saveFile();
     if (!path) return;
     translationStore.filePath = path;
+    isNew = true;
   }
 
   try {
@@ -94,6 +103,12 @@ async function saveFile() {
     const result = await window.api.file.write(translationStore.filePath, content);
     if (result.success) {
       translationStore.markClean();
+      
+      if (isNew) {
+        const fileName = translationStore.filePath.split(/[/\\]/).pop() || translationStore.filePath;
+        appStore.addToHistory(translationStore.filePath, fileName);
+      }
+      
       await window.api.dialog.alert('Success', 'File saved successfully');
     }
   } catch (error) {

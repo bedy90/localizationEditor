@@ -84,7 +84,7 @@ export class FileService {
    * Convert translations to JSON string with metadata
    */
   static stringifyTranslations(translations: Translation[], metadata?: ProjectMetadata): string {
-    const data: any = { translations };
+    const data: { translations: Translation[]; _metadata?: ProjectMetadata } = { translations };
 
     if (metadata) {
       data._metadata = metadata;

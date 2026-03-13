@@ -88,3 +88,17 @@ jobs:
           script: |
               const eslintScript = require('./.github/scripts/eslint.cjs');
               await eslintScript({ github, context });
+
+      - name: Run Unit Tests
+        id: unit_tests
+        run: |
+          npx vitest run --reporter=json --outputFile=unit-test-report.json || true
+        continue-on-error: true
+
+      - name: Post Unit Test Comment
+        uses: actions/github-script@v7
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          script: |
+              const testScript = require('./.github/scripts/unit-tests.cjs');
+              await testScript({ github, context });

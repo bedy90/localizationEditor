@@ -164,7 +164,7 @@ function goBack() {
               </button>
               <div
                 v-if="showFlagPicker"
-                    class="emoji-picker"
+                class="emoji-picker"
               >
                 <div
                   v-for="flag in commonFlags"

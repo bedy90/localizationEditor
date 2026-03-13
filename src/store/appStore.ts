@@ -79,7 +79,7 @@ function loadPreferences(): AppPreferences {
     try {
       const prefs = JSON.parse(stored);
       // Convert date strings back to Date objects
-      prefs.fileHistory = prefs.fileHistory.map((entry: any) => ({
+      prefs.fileHistory = prefs.fileHistory.map((entry: FileHistoryEntry) => ({
         ...entry,
         lastOpened: new Date(entry.lastOpened),
       }));

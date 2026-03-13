@@ -5,6 +5,13 @@ import path from 'path';
 export function registerFileHandlers() {
   ipcMain.handle('file:read', async (_, filePath: string) => {
     try {
+      if (!fs.existsSync(filePath)) {
+        return {
+          success: false,
+          error: 'ENOENT',
+          message: 'File does not exist',
+        };
+      }
       const data = fs.readFileSync(filePath, 'utf-8');
       return {
         success: true,
@@ -13,7 +20,11 @@ export function registerFileHandlers() {
       };
     } catch (error) {
       console.error('Error reading file:', error);
-      throw error;
+      return {
+        success: false,
+        error: 'READ_ERROR',
+        message: error instanceof Error ? error.message : String(error),
+      };
     }
   });
 

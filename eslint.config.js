@@ -22,7 +22,7 @@ export default tseslint.config(
     },
   },
   {
-    ignores: ['dist', 'dist-electron', 'node_modules', '.git'],
+    ignores: ['dist', 'dist-electron', 'node_modules', '.git', '.github'],
   },
   {
     rules: {
