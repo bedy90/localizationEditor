@@ -13,7 +13,9 @@
 | ❌ Erreurs | {{errorCount}} |
 | ⚠️ Avertissements | {{warningCount}} |
 
-### 🔍 Détails des erreurs (Top 50)
+<details>
+<summary>🔍 Cliquez pour voir les détails des erreurs (Top 50)</summary>
+
 | Fichier | Ligne | Règle | Message |
 |---------|-------|-------|---------|
 {{#detail}}
@@ -23,6 +25,7 @@
 {{#truncated}}
 *... et {{remainingCount}} autres problèmes non affichés.*
 {{/truncated}}
+</details>
 
 ---
 💡 *Astuce : Vous pouvez corriger automatiquement la plupart de ces problèmes en local avec :*
