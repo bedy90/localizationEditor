@@ -6,11 +6,11 @@ function groupBySeverity(vulnerabilities) {
     Critical: [],
     High: [],
     Moderate: [],
-    Low: []
+    Low: [],
   };
 
   vulnerabilities.forEach(vuln => {
-    let severityRaw = vuln.severity || (vuln.cvss_score ? (
+    const severityRaw = vuln.severity || (vuln.cvss_score ? (
       vuln.cvss_score >= 9 ? 'critical' :
         vuln.cvss_score >= 7 ? 'high' :
           vuln.cvss_score >= 4 ? 'moderate' : 'low'
@@ -19,18 +19,18 @@ function groupBySeverity(vulnerabilities) {
     let severity;
 
     switch (severityRaw.toString().toLowerCase()) {
-      case "critical":
-        severity = "Critical";
+      case 'critical':
+        severity = 'Critical';
         break;
-      case "high":
-        severity = "High";
+      case 'high':
+        severity = 'High';
         break;
-      case "moderate":
-        severity = "Moderate";
+      case 'moderate':
+        severity = 'Moderate';
         break;
-      case "low":
+      case 'low':
       default:
-        severity = "Low";
+        severity = 'Low';
         break;
     }
 
@@ -42,7 +42,7 @@ function groupBySeverity(vulnerabilities) {
       cvss: vuln.cvss?.score !== undefined ? vuln.cvss.score : vuln.cvss_score,
       range: vuln.vulnerable_versions || '',
       url: vuln.url || '',
-      severity: severityRaw
+      severity: severityRaw,
     });
   });
 
@@ -96,10 +96,10 @@ module.exports = async ({ github, context }) => {
     const grouped = groupBySeverity(vulnerabilitiesDetailed);
 
     groupedArray = [
-      { severity: "Critique", vulnerabilities: grouped.Critical },
-      { severity: "Élevée", vulnerabilities: grouped.High },
-      { severity: "Modérée", vulnerabilities: grouped.Moderate },
-      { severity: "Faible", vulnerabilities: grouped.Low }
+      { severity: 'Critique', vulnerabilities: grouped.Critical },
+      { severity: 'Élevée', vulnerabilities: grouped.High },
+      { severity: 'Modérée', vulnerabilities: grouped.Moderate },
+      { severity: 'Faible', vulnerabilities: grouped.Low },
     ].filter(g => g.vulnerabilities.length > 0);
   }
 
@@ -109,7 +109,7 @@ module.exports = async ({ github, context }) => {
   const IDENTIFIER = '<!-- audit-comment -->';
   const commentBody = IDENTIFIER + '\n' + Mustache.render(templateRaw, {
     grouped: groupedArray,
-    noVulnerabilities: noVulnerabilities
+    noVulnerabilities: noVulnerabilities,
   });
 
   // Trouver un commentaire existant du bot
@@ -126,14 +126,14 @@ module.exports = async ({ github, context }) => {
       owner: context.repo.owner,
       repo: context.repo.repo,
       comment_id: commentToUpdate.id,
-      body: commentBody
+      body: commentBody,
     });
   } else {
     await github.rest.issues.createComment({
       owner: context.repo.owner,
       repo: context.repo.repo,
       issue_number: context.issue.number,
-      body: commentBody
+      body: commentBody,
     });
   }
 };

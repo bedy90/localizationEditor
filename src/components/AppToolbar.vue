@@ -1,39 +1,39 @@
 <script setup lang="ts">
-import { useAppStore } from '../store/appStore'
-import { useTranslationStore } from '../store/translationStore'
+import { useAppStore } from '../store/appStore';
+import { useTranslationStore } from '../store/translationStore';
 
-const appStore = useAppStore()
-const translationStore = useTranslationStore()
+const appStore = useAppStore();
+const translationStore = useTranslationStore();
 
 
 async function saveFile() {
-  let filePathToUse = translationStore.filePath
+  let filePathToUse = translationStore.filePath;
 
   // If we're in settings, use the previous file path to save
   if (translationStore.filePath === 'settings') {
-    filePathToUse = translationStore.previousFilePath
+    filePathToUse = translationStore.previousFilePath;
   }
 
   // For new files, always open Save As dialog
   if (translationStore.isNewFile) {
-    const path = await window.api.dialog.saveFile()
-    if (!path) return
-    filePathToUse = path
-    translationStore.isNewFile = false
-    translationStore.filePath = path
-    translationStore.previousFilePath = path
+    const path = await window.api.dialog.saveFile();
+    if (!path) return;
+    filePathToUse = path;
+    translationStore.isNewFile = false;
+    translationStore.filePath = path;
+    translationStore.previousFilePath = path;
   }
 
   try {
-    const content = translationStore.exportToJson()
-    const result = await window.api.file.write(filePathToUse, content)
+    const content = translationStore.exportToJson();
+    const result = await window.api.file.write(filePathToUse, content);
     if (result.success) {
-      translationStore.markClean()
-      await window.api.dialog.alert('Success', 'File saved successfully')
+      translationStore.markClean();
+      await window.api.dialog.alert('Success', 'File saved successfully');
     }
   } catch (error) {
-    console.error('Error saving file:', error)
-    await window.api.dialog.error('Error', 'Failed to save file')
+    console.error('Error saving file:', error);
+    await window.api.dialog.error('Error', 'Failed to save file');
   }
 }
 
@@ -42,14 +42,14 @@ function goHome() {
   if (translationStore.isDirty) {
     window.api.dialog.confirm(
       'Unsaved Changes',
-      'You have unsaved changes. Going home will discard them. Continue?'
+      'You have unsaved changes. Going home will discard them. Continue?',
     ).then(confirmed => {
       if (confirmed) {
-        translationStore.reset()
+        translationStore.reset();
       }
-    })
+    });
   } else {
-    translationStore.reset()
+    translationStore.reset();
   }
 }
 
@@ -58,36 +58,36 @@ async function closeFile() {
   if (translationStore.isDirty) {
     const confirmed = await window.api.dialog.confirm(
       'Unsaved Changes',
-      'You have unsaved changes. Closing will discard them. Continue?'
-    )
-    if (!confirmed) return
+      'You have unsaved changes. Closing will discard them. Continue?',
+    );
+    if (!confirmed) return;
   }
-  translationStore.reset()
+  translationStore.reset();
 }
 
 function openSettings() {
-  translationStore.openSettings()
+  translationStore.openSettings();
 }
 
 async function quitApp() {
   // always ask before quitting
-  let confirmed = true
+  let confirmed = true;
   if (translationStore.isDirty) {
     confirmed = await window.api.dialog.confirm(
       'Unsaved Changes',
-      'You have unsaved changes. Do you want to save them before quitting?'
-    )
+      'You have unsaved changes. Do you want to save them before quitting?',
+    );
     if (confirmed) {
-      await saveFile()
+      await saveFile();
     }
   } else {
     confirmed = await window.api.dialog.confirm(
       'Quit Application',
-      'Are you sure you want to exit?'
-    )
+      'Are you sure you want to exit?',
+    );
   }
   if (confirmed) {
-    appStore.confirmQuit(false)
+    appStore.confirmQuit(false);
   }
 }
 
@@ -102,11 +102,16 @@ async function quitApp() {
     <div class="left-section">
       <h1>📋 Translation Manager</h1>
       <div class="nav-buttons">
-        <button @click="goHome" class="nav-btn">🏠 Home</button>
+        <button
+          class="nav-btn"
+          @click="goHome"
+        >
+          🏠 Home
+        </button>
         <button
           v-if="translationStore.filePath && translationStore.filePath !== 'settings'"
-          @click="openSettings"
           class="nav-btn"
+          @click="openSettings"
         >
           ⚙️ Settings
         </button>
@@ -116,20 +121,29 @@ async function quitApp() {
     <div class="actions">
       <!-- when a file is open the useful actions appear -->
       <button
-        @click="saveFile"
         :disabled="!translationStore.isDirty"
         class="btn-action"
+        @click="saveFile"
       >
         💾 Save
       </button>
       <button
-        @click="closeFile"
         class="btn-action"
+        @click="closeFile"
       >
         🗙 Close
       </button>
-      <button @click="quitApp" class="btn-action btn-quit">❌ Quit</button>
-      <span v-if="translationStore.isDirty" class="dirty-indicator" title="Unsaved changes">●</span>
+      <button
+        class="btn-action btn-quit"
+        @click="quitApp"
+      >
+        ❌ Quit
+      </button>
+      <span
+        v-if="translationStore.isDirty"
+        class="dirty-indicator"
+        title="Unsaved changes"
+      >●</span>
     </div>
   </div>
 </template>

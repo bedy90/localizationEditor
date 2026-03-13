@@ -19,7 +19,7 @@ module.exports = async ({ github, context }) => {
   // Préparer les données pour le template
   const packageList = {
     data: [],
-    noOutdated: noOutdated
+    noOutdated: noOutdated,
   };
 
   if (!noOutdated) {
@@ -40,7 +40,7 @@ module.exports = async ({ github, context }) => {
         current: depInfo.current,
         wanted: depInfo.wanted,
         latest: depInfo.latest,
-        changeType: getChangeType(depInfo.current, depInfo.latest)
+        changeType: getChangeType(depInfo.current, depInfo.latest),
       });
     });
   }
@@ -68,7 +68,7 @@ module.exports = async ({ github, context }) => {
       owner: context.repo.owner,
       repo: context.repo.repo,
       comment_id: commentToUpdate.id,
-      body: commentBody
+      body: commentBody,
     });
   } else {
     // On ne crée le commentaire que s'il y a des packages obsolètes
@@ -78,7 +78,7 @@ module.exports = async ({ github, context }) => {
       owner: context.repo.owner,
       repo: context.repo.repo,
       issue_number: context.issue.number,
-      body: commentBody
+      body: commentBody,
     });
   }
 };

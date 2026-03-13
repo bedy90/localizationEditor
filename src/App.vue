@@ -1,14 +1,17 @@
 <script setup lang="ts">
-import AppToolbar from "./components/AppToolbar.vue"
-import HomeView from "./views/HomeView.vue"
-import MainView from "./views/MainView.vue"
-import { useTranslationStore } from "./store/translationStore"
+import AppToolbar from './components/AppToolbar.vue';
+import HomeView from './views/HomeView.vue';
+import MainView from './views/MainView.vue';
+import { useTranslationStore } from './store/translationStore';
 
-const translationStore = useTranslationStore()
+const translationStore = useTranslationStore();
 </script>
 
 <template>
-  <div id="app" class="app-container">
+  <div
+    id="app"
+    class="app-container"
+  >
     <AppToolbar />
     <HomeView v-if="!translationStore.filePath" />
     <MainView v-else />

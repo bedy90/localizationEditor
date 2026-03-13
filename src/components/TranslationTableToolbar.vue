@@ -1,41 +1,54 @@
 <script setup lang="ts">
-import { useTranslationStore } from '../store/translationStore'
+import { useTranslationStore } from '../store/translationStore';
 
-const translationStore = useTranslationStore()
+const translationStore = useTranslationStore();
 
 async function addNew() {
-  translationStore.startNewTranslation()
+  translationStore.startNewTranslation();
 }
 
 function edit() {
   if (translationStore.selectedTranslationIndex >= 0) {
-    translationStore.startEditingTranslation(translationStore.selectedTranslationIndex)
+    translationStore.startEditingTranslation(translationStore.selectedTranslationIndex);
   }
 }
 
 async function deleteTranslation() {
   if (translationStore.selectedTranslationIndex < 0) {
-    return
+    return;
   }
 
   const confirmed = await window.api.dialog.confirm(
     'Delete Translation?',
-    `Are you sure you want to delete "${translationStore.selectedTranslation?.Name}"? This action cannot be undone.`
-  )
+    `Are you sure you want to delete "${translationStore.selectedTranslation?.Name}"? This action cannot be undone.`,
+  );
 
   if (confirmed) {
-    translationStore.deleteTranslation(translationStore.selectedTranslationIndex)
+    translationStore.deleteTranslation(translationStore.selectedTranslationIndex);
   }
 }
 </script>
 
 <template>
   <div class="toolbar-table">
-    <button @click="addNew" class="action-btn">+ Add Translation</button>
-    <button @click="edit" :disabled="translationStore.selectedTranslationIndex < 0" class="action-btn">
+    <button
+      class="action-btn"
+      @click="addNew"
+    >
+      + Add Translation
+    </button>
+    <button
+      :disabled="translationStore.selectedTranslationIndex < 0"
+      class="action-btn"
+      @click="edit"
+    >
       ✎ Edit
     </button>
-    <button @click="deleteTranslation" :disabled="translationStore.selectedTranslationIndex < 0" class="action-btn danger">
+    <button
+      :disabled="translationStore.selectedTranslationIndex < 0"
+      class="action-btn danger"
+      @click="deleteTranslation"
+    >
       🗑 Delete
     </button>
   </div>

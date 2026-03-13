@@ -45,7 +45,7 @@ html {
 ::-webkit-scrollbar-thumb:hover {
   background: var(--muted-color);
 }
-}
+
 button:focus,
 button:focus-visible {
   outline: 4px auto -webkit-focus-ring-color;
