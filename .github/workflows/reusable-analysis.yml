@@ -1,0 +1,14 @@
+name: Global Analysis
+
+on:
+  pull_request:
+    branches: [main, dev, "prod"]
+
+jobs:
+  security-and-quality:
+    uses: bedy90/Shared-Workflow/.github/workflows/PR Analysis.yml@dev
+    permissions:
+      contents: read
+      pull-requests: write
+      checks: write
+    secrets: inherit
