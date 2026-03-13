@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import { watch } from 'vue'
-import { useTranslationStore } from '../store/translationStore'
-import { useAppStore } from '../store/appStore'
+import { watch } from 'vue';
+import { useTranslationStore } from '../store/translationStore';
+import { useAppStore } from '../store/appStore';
 
-const translationStore = useTranslationStore()
-const appStore = useAppStore()
+const translationStore = useTranslationStore();
+const appStore = useAppStore();
 
 watch(
   () => ({
@@ -13,9 +13,9 @@ watch(
     value: translationStore.filters.value,
   }),
   (newVal) => {
-    appStore.setFilterState(newVal)
-  }
-)
+    appStore.setFilterState(newVal);
+  },
+);
 </script>
 
 <template>
@@ -29,7 +29,7 @@ watch(
           v-model="translationStore.filters.name"
           type="text"
           placeholder="Search by name..."
-        />
+        >
       </div>
       <div class="field">
         <!-- <label for="search-module">Module</label> -->
@@ -38,7 +38,7 @@ watch(
           v-model="translationStore.filters.module"
           type="text"
           placeholder="Search by module..."
-        />
+        >
       </div>
       <div class="field">
         <!-- <label for="search-value">Value</label> -->
@@ -47,7 +47,7 @@ watch(
           v-model="translationStore.filters.value"
           type="text"
           placeholder="Search by value..."
-        />
+        >
       </div>
     </div>
   </div>

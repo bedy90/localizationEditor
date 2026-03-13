@@ -35,7 +35,7 @@ module.exports = async ({ github, context }) => {
                     line: msg.line,
                     column: msg.column,
                     ruleId: msg.ruleId,
-                    message: msg.message
+                    message: msg.message,
                 });
             }
         });
@@ -48,7 +48,7 @@ module.exports = async ({ github, context }) => {
         warningCount,
         detail,
         truncated: totalIssues > 50,
-        remainingCount: totalIssues - 50
+        remainingCount: totalIssues - 50,
     };
 
     const template = fs.readFileSync(templatePath, 'utf8');
@@ -67,14 +67,14 @@ module.exports = async ({ github, context }) => {
             owner: context.repo.owner,
             repo: context.repo.repo,
             comment_id: existingComment.id,
-            body: message
+            body: message,
         });
     } else {
         await github.rest.issues.createComment({
             owner: context.repo.owner,
             repo: context.repo.repo,
             issue_number: context.issue.number,
-            body: message
+            body: message,
         });
     }
 };

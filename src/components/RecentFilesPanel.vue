@@ -1,49 +1,68 @@
 <script setup lang="ts">
-import { useAppStore } from '../store/appStore'
-import { useTranslationStore } from '../store/translationStore'
+import { useAppStore } from '../store/appStore';
+import { useTranslationStore } from '../store/translationStore';
 
-const appStore = useAppStore()
-const translationStore = useTranslationStore()
+const appStore = useAppStore();
+const translationStore = useTranslationStore();
 
 async function openRecentFile(path: string) {
   try {
-    const result = await window.api.file.read(path)
+    const result = await window.api.file.read(path);
     if (result.success) {
-      translationStore.loadTranslations(result.content, path)
-      appStore.addToHistory(path, result.fileName)
+      translationStore.loadTranslations(result.content, path);
+      appStore.addToHistory(path, result.fileName);
+    } else if (result.error === 'ENOENT') {
+      await window.api.dialog.error('File Not Found', 'The file no longer exists. It will be removed from your recent files.');
+      appStore.removeFromHistory(path);
+    } else {
+      await window.api.dialog.error('Error', result.message || 'Failed to open file');
     }
   } catch (error) {
-    console.error('Error opening file:', error)
-    await window.api.dialog.error('Error', 'Failed to open file')
+    console.error('Error opening file:', error);
+    await window.api.dialog.error('Error', 'Failed to open file');
   }
 }
 
 function formatDate(date: Date | string): string {
   try {
-    const d = typeof date === 'string' ? new Date(date) : date
-    return d.toLocaleString()
+    const d = typeof date === 'string' ? new Date(date) : date;
+    return d.toLocaleString();
   } catch {
-    return 'unknown'
+    return 'unknown';
   }
 }
 
 async function removeFromHistory(path: string) {
-  appStore.removeFromHistory(path)
+  appStore.removeFromHistory(path);
 }
 </script>
 
 <template>
-  <div v-if="appStore.fileHistory.length > 0" class="recent-files">
+  <div
+    v-if="appStore.fileHistory.length > 0"
+    class="recent-files"
+  >
     <h3>Recent Files</h3>
     <ul class="file-list">
-      <li v-for="entry in appStore.fileHistory" :key="entry.path" class="file-item">
+      <li
+        v-for="entry in appStore.fileHistory"
+        :key="entry.path"
+        class="file-item"
+      >
         <div class="file-info">
-          <button @click="openRecentFile(entry.path)" class="file-name">
+          <button
+            class="file-name"
+            @click="openRecentFile(entry.path)"
+          >
             {{ entry.name }}
           </button>
           <span class="file-time">{{ formatDate(entry.lastOpened) }}</span>
         </div>
-        <button @click="removeFromHistory(entry.path)" class="remove-btn" title="Remove from history">
+        <button
+          class="remove-btn"
+          title="Remove from history"
+          @click="removeFromHistory(entry.path)"
+        >
           ×
         </button>
       </li>

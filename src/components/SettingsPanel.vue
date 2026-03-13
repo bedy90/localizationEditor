@@ -1,85 +1,99 @@
 <script setup lang="ts">
-import { ref, computed } from 'vue'
-import { useTranslationStore } from '../store/translationStore'
-import { LanguageCode } from '../models/translation'
+import { ref, computed } from 'vue';
+import { useTranslationStore } from '../store/translationStore';
+import { LanguageCode } from '../models/translation';
 
-const translationStore = useTranslationStore()
+const translationStore = useTranslationStore();
 
 // New language/module inputs
-const newLanguageCode = ref('')
-const newLanguageName = ref('')
-const newModuleName = ref('')
+const newLanguageCode = ref('');
+const newLanguageName = ref('');
+const newLanguageFlag = ref('');
+const newModuleName = ref('');
+const showFlagPicker = ref(false);
+
+const commonFlags = [
+  '🇫🇷', '🇬🇧', '🇺🇸', '🇩🇪', '🇮🇹', '🇪🇸', '🇵🇹', '🇳🇱', '🇧🇪', '🇨🇭',
+  '🇨🇦', '🇯🇵', '🇰🇷', '🇨🇳', '🇷🇺', '🇧🇷', '🇲🇽', '🇮🇳', '🇦🇺', '🇹🇷',
+  '🇵🇱', '🇸🇪', '🇳🇴', '🇩🇰', '🇫🇮', '🇮🇪', '🇦🇹', '🇬🇷', '🇨🇿', '🇭🇺',
+];
 
 // Computed
 const allModules = computed(() => {
-  const modules = new Set(translationStore.allModules)
-  return Array.from(modules).sort()
-})
+  // Combine modules from existing translations with available modules
+  const modules = new Set(translationStore.allModules);
+  translationStore.availableModules.forEach(m => modules.add(m));
+  return Array.from(modules).sort();
+});
 
 // Methods
 function addLanguage() {
   if (!newLanguageCode.value.trim() || !newLanguageName.value.trim()) {
-    window.api.dialog.error('Error', 'Language code and name are required')
-    return
+    window.api.dialog.error('Error', 'Language code and name are required');
+    return;
   }
 
   if (translationStore.availableLanguages.some(lang => lang.code === newLanguageCode.value)) {
-    window.api.dialog.error('Error', 'Language code already exists')
-    return
+    window.api.dialog.error('Error', 'Language code already exists');
+    return;
   }
 
   translationStore.addAvailableLanguage(
     newLanguageCode.value,
     newLanguageName.value,
-    '🏳️'
-  )
+    newLanguageFlag.value || undefined,
+  );
 
-  newLanguageCode.value = ''
-  newLanguageName.value = ''
+  newLanguageCode.value = '';
+  newLanguageName.value = '';
+  newLanguageFlag.value = '';
 }
 
 function removeLanguage(code: string) {
   if (code === LanguageCode.FR || code === LanguageCode.EN) {
-    window.api.dialog.error('Error', 'Cannot remove default languages (FR, EN)')
-    return
+    window.api.dialog.error('Error', 'Cannot remove default languages (FR, EN)');
+    return;
   }
 
-  translationStore.removeAvailableLanguage(code)
+  translationStore.removeAvailableLanguage(code);
 }
 
 function addModule() {
   if (!newModuleName.value.trim()) {
-    window.api.dialog.error('Error', 'Module name is required')
-    return
+    window.api.dialog.error('Error', 'Module name is required');
+    return;
   }
 
   if (translationStore.availableModules.includes(newModuleName.value)) {
-    window.api.dialog.error('Error', 'Module already exists')
-    return
+    window.api.dialog.error('Error', 'Module already exists');
+    return;
   }
 
-  translationStore.addAvailableModule(newModuleName.value)
-  newModuleName.value = ''
+  translationStore.addAvailableModule(newModuleName.value);
+  newModuleName.value = '';
 }
 
 function removeModule(moduleName: string) {
-  translationStore.removeAvailableModule(moduleName)
+  translationStore.removeAvailableModule(moduleName);
   // Also remove from existing translations
   translationStore.translations.forEach(translation => {
-    translation.Modules = translation.Modules.filter(m => m !== moduleName)
-  })
-  translationStore.updateModules()
+    translation.Modules = translation.Modules.filter(m => m !== moduleName);
+  });
+  translationStore.updateModules();
 }
 
 function goBack() {
-  translationStore.filePath = ''
+  translationStore.closeSettings();
 }
 </script>
 
 <template>
   <div class="settings-panel">
     <div class="settings-header">
-      <button @click="goBack" class="back-btn">
+      <button
+        class="back-btn"
+        @click="goBack"
+      >
         ← Back to Translations
       </button>
       <h1>Settings</h1>
@@ -100,14 +114,17 @@ function goBack() {
             class="language-item"
           >
             <div class="language-info">
-              <span class="flag">{{ lang.flag }}</span>
+              <span
+                v-if="lang.flag"
+                class="flag"
+              >{{ lang.flag }}</span>
               <span class="code">{{ lang.code }}</span>
               <span class="name">{{ lang.name }}</span>
             </div>
             <button
-              @click="removeLanguage(lang.code)"
               :disabled="lang.code === 'fr' || lang.code === 'en'"
               class="remove-btn"
+              @click="removeLanguage(lang.code)"
             >
               Remove
             </button>
@@ -122,13 +139,49 @@ function goBack() {
               type="text"
               placeholder="Language code (e.g., es)"
               maxlength="5"
-            />
+            >
             <input
               v-model="newLanguageName"
               type="text"
               placeholder="Language name (e.g., Spanish)"
-            />
-            <button @click="addLanguage" class="add-btn">Add Language</button>
+            >
+            <div class="flag-input-container">
+              <input
+                v-model="newLanguageFlag"
+                type="text"
+                placeholder=""
+                maxlength="2"
+                class="flag-input"
+                readonly
+              >
+              <button
+                type="button"
+                class="flag-picker-btn"
+                title="Open flag picker"
+                @click="showFlagPicker = !showFlagPicker"
+              >
+                🚩
+              </button>
+              <div
+                v-if="showFlagPicker"
+                class="emoji-picker"
+              >
+                <div
+                  v-for="flag in commonFlags"
+                  :key="flag"
+                  class="emoji-item"
+                  @click="newLanguageFlag = flag; showFlagPicker = false"
+                >
+                  {{ flag }}
+                </div>
+              </div>
+            </div>
+            <button
+              class="add-btn"
+              @click="addLanguage"
+            >
+              Add Language
+            </button>
           </div>
         </div>
       </section>
@@ -147,7 +200,10 @@ function goBack() {
             class="module-item"
           >
             <span class="module-name">{{ module }}</span>
-            <button @click="removeModule(module)" class="remove-btn">
+            <button
+              class="remove-btn"
+              @click="removeModule(module)"
+            >
               Remove
             </button>
           </div>
@@ -160,8 +216,13 @@ function goBack() {
               v-model="newModuleName"
               type="text"
               placeholder="Module name (e.g., Admin)"
-            />
-            <button @click="addModule" class="add-btn">Add Module</button>
+            >
+            <button
+              class="add-btn"
+              @click="addModule"
+            >
+              Add Module
+            </button>
           </div>
         </div>
       </section>
@@ -312,7 +373,65 @@ function goBack() {
   padding: 0.5rem;
   border: 1px solid var(--border-color);
   border-radius: 0.25rem;
+  background: var(--form-element-background-color);
+  color: var(--form-element-color);
   flex: 1;
+}
+
+.flag-input-container {
+  position: relative;
+  display: flex;
+  gap: 0.2rem;
+  width: 100px;
+}
+
+.flag-input {
+  width: 50px !important;
+  text-align: center;
+}
+
+.flag-picker-btn {
+  padding: 0 0.5rem;
+  border: 1px solid var(--border-color);
+  border-radius: 0.25rem;
+  background: var(--button-background-color);
+  cursor: pointer;
+}
+
+.emoji-picker {
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  margin-bottom: 0.5rem;
+  background: var(--primary-inverse, #ffffff);
+  border: 1px solid var(--border-color);
+  border-radius: 0.5rem;
+  padding: 0.5rem;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 0.3rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  z-index: 1000;
+  width: max-content;
+  min-width: 220px;
+}
+
+html[data-theme="dark"] .emoji-picker {
+  background: #2a2a2a;
+}
+
+.emoji-item {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0.3rem;
+  cursor: pointer;
+  border-radius: 0.25rem;
+  font-size: 1.2rem;
+}
+
+.emoji-item:hover {
+  background: var(--button-hover-background-color);
 }
 
 .add-btn {

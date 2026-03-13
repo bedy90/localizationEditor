@@ -1,6 +1,6 @@
 export enum LanguageCode {
-  FR = "fr",
-  EN = "en"
+  FR = 'fr',
+  EN = 'en'
 }
 
 export interface TranslationValue {
@@ -15,7 +15,7 @@ export interface Translation {
 }
 
 export interface ProjectMetadata {
-  supportedLanguages: { code: string; name: string; flag: string }[];
+  supportedLanguages: { code: string; name: string; flag?: string }[];
   availableModules: string[];
 }
 

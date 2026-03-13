@@ -1,44 +1,52 @@
 <script setup lang="ts">
-import { useAppStore } from '../store/appStore'
-import { useTranslationStore } from '../store/translationStore'
-import { format } from 'date-fns'
+import { useAppStore } from '../store/appStore';
+import { useTranslationStore } from '../store/translationStore';
+import { format } from 'date-fns';
 
-const appStore = useAppStore()
-const translationStore = useTranslationStore()
+const appStore = useAppStore();
+const translationStore = useTranslationStore();
 
 async function newFile() {
   if (translationStore.isDirty) {
     const confirmed = await window.api.dialog.confirm(
       'Unsaved Changes',
-      'You have unsaved changes. Do you want to discard them?'
-    )
-    if (!confirmed) return
+      'You have unsaved changes. Do you want to discard them?',
+    );
+    if (!confirmed) return;
   }
-  translationStore.reset()
-  translationStore.filePath = 'new'
+  translationStore.reset();
+  // Initialize with FR and EN as default languages for new file
+  translationStore.availableLanguages = [
+    { code: 'FR', name: 'Français', flag: '🇫🇷' },
+    { code: 'EN', name: 'Anglais', flag: '🇬🇧' },
+  ];
+  translationStore.filePath = 'new';
+  translationStore.isNewFile = true;
 }
 
 async function openFile() {
   if (translationStore.isDirty) {
     const confirmed = await window.api.dialog.confirm(
       'Unsaved Changes',
-      'You have unsaved changes. Do you want to discard them?'
-    )
-    if (!confirmed) return
+      'You have unsaved changes. Do you want to discard them?',
+    );
+    if (!confirmed) return;
   }
 
-  const path = await window.api.dialog.openFile()
-  if (!path) return
+  const path = await window.api.dialog.openFile();
+  if (!path) return;
 
   try {
-    const result = await window.api.file.read(path)
+    const result = await window.api.file.read(path);
     if (result.success) {
-      translationStore.loadTranslations(result.content, path)
-      appStore.addToHistory(path, result.fileName)
+      translationStore.loadTranslations(result.content, path);
+      appStore.addToHistory(path, result.fileName);
+    } else {
+      await window.api.dialog.error('Error', result.message || 'Failed to open file');
     }
   } catch (error) {
-    console.error('Error opening file:', error)
-    await window.api.dialog.error('Error', 'Failed to open file')
+    console.error('Error opening file:', error);
+    await window.api.dialog.error('Error', 'Failed to open file');
   }
 }
 
@@ -46,20 +54,25 @@ async function openRecentFile(path: string) {
   if (translationStore.isDirty) {
     const confirmed = await window.api.dialog.confirm(
       'Unsaved Changes',
-      'You have unsaved changes. Do you want to discard them?'
-    )
-    if (!confirmed) return
+      'You have unsaved changes. Do you want to discard them?',
+    );
+    if (!confirmed) return;
   }
 
   try {
-    const result = await window.api.file.read(path)
+    const result = await window.api.file.read(path);
     if (result.success) {
-      translationStore.loadTranslations(result.content, path)
-      appStore.addToHistory(path, result.fileName)
+      translationStore.loadTranslations(result.content, path);
+      appStore.addToHistory(path, result.fileName);
+    } else if (result.error === 'ENOENT') {
+      await window.api.dialog.error('File Not Found', 'The file no longer exists. It will be removed from your recent files.');
+      appStore.removeFromHistory(path);
+    } else {
+      await window.api.dialog.error('Error', result.message || 'Failed to open file');
     }
   } catch (error) {
-    console.error('Error opening file:', error)
-    await window.api.dialog.error('Error', 'Failed to open file')
+    console.error('Error opening file:', error);
+    await window.api.dialog.error('Error', 'Failed to open file');
   }
 }
 
@@ -67,41 +80,49 @@ async function quitApp() {
   if (translationStore.isDirty) {
     const confirmed = await window.api.dialog.confirm(
       'Unsaved Changes',
-      'You have unsaved changes. Do you want to save them before quitting?'
-    )
+      'You have unsaved changes. Do you want to save them before quitting?',
+    );
     if (confirmed) {
-      await saveFile()
+      await saveFile();
     }
   }
-  appStore.confirmQuit(false)
+  appStore.confirmQuit(false);
 }
 
 async function saveFile() {
+  let isNew = false;
   if (!translationStore.filePath || translationStore.filePath === 'new') {
-    const path = await window.api.dialog.saveFile()
-    if (!path) return
-    translationStore.filePath = path
+    const path = await window.api.dialog.saveFile();
+    if (!path) return;
+    translationStore.filePath = path;
+    isNew = true;
   }
 
   try {
-    const content = translationStore.exportToJson()
-    const result = await window.api.file.write(translationStore.filePath, content)
+    const content = translationStore.exportToJson();
+    const result = await window.api.file.write(translationStore.filePath, content);
     if (result.success) {
-      translationStore.markClean()
-      await window.api.dialog.alert('Success', 'File saved successfully')
+      translationStore.markClean();
+      
+      if (isNew) {
+        const fileName = translationStore.filePath.split(/[/\\]/).pop() || translationStore.filePath;
+        appStore.addToHistory(translationStore.filePath, fileName);
+      }
+      
+      await window.api.dialog.alert('Success', 'File saved successfully');
     }
   } catch (error) {
-    console.error('Error saving file:', error)
-    await window.api.dialog.error('Error', 'Failed to save file')
+    console.error('Error saving file:', error);
+    await window.api.dialog.error('Error', 'Failed to save file');
   }
 }
 
 function formatDate(date: Date | string): string {
   try {
-    const d = typeof date === 'string' ? new Date(date) : date
-    return format(d, 'MMM dd, yyyy HH:mm')
+    const d = typeof date === 'string' ? new Date(date) : date;
+    return format(d, 'MMM dd, yyyy HH:mm');
   } catch {
-    return 'unknown'
+    return 'unknown';
   }
 }
 </script>
@@ -118,15 +139,24 @@ function formatDate(date: Date | string): string {
           Manage your translation files with ease
         </p>
         <div class="hero-actions">
-          <button @click="newFile" class="btn-primary">
+          <button
+            class="btn-primary"
+            @click="newFile"
+          >
             <span class="icon">📄</span>
             New File
           </button>
-          <button @click="openFile" class="btn-secondary">
+          <button
+            class="btn-secondary"
+            @click="openFile"
+          >
             <span class="icon">📂</span>
             Open File
           </button>
-          <button @click="quitApp" class="btn-quit">
+          <button
+            class="btn-quit"
+            @click="quitApp"
+          >
             <span class="icon">❌</span>
             Exit
           </button>
@@ -134,14 +164,17 @@ function formatDate(date: Date | string): string {
       </div>
     </div>
 
-    <div v-if="appStore.fileHistory.length > 0" class="recent-files">
+    <div
+      v-if="appStore.fileHistory.length > 0"
+      class="recent-files"
+    >
       <h3>Recent Files</h3>
       <div class="file-list">
         <button
           v-for="entry in appStore.fileHistory"
           :key="entry.path"
-          @click="openRecentFile(entry.path)"
           class="file-item"
+          @click="openRecentFile(entry.path)"
         >
           <div class="file-info">
             <span class="file-name">{{ entry.name }}</span>
@@ -151,13 +184,6 @@ function formatDate(date: Date | string): string {
         </button>
       </div>
     </div>
-
-    <!-- <div class="bottom-actions">
-      <button @click="quitApp" class="btn-quit">
-        <span class="icon">❌</span>
-        Quit
-      </button>
-    </div> -->
   </div>
 </template>
 

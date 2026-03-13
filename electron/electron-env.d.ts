@@ -1,4 +1,4 @@
-/// <reference types="vite-plugin-electron/electron-env" />
+// / <reference types="vite-plugin-electron/electron-env" />
 
 declare namespace NodeJS {
   interface ProcessEnv {
@@ -37,7 +37,7 @@ interface Window {
       write: (path: string, content: string) => Promise<{ success: boolean }>
     }
     app: {
-      quit: (withoutSave: boolean) => Promise<void>
+      quit: () => Promise<void>
     }
   }
 }

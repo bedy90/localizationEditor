@@ -27,9 +27,9 @@ module.exports = async ({ github, context }) => {
                 InstalledVersion: v.InstalledVersion,
                 FixedVersion: v.FixedVersion || 'N/A',
                 Title: v.Title,
-                PrimaryURL: v.PrimaryURL
-            }))
-        }))
+                PrimaryURL: v.PrimaryURL,
+            })),
+        })),
     };
 
     const IDENTIFIER = '<!-- trivy-comment -->';
@@ -50,14 +50,14 @@ module.exports = async ({ github, context }) => {
             owner: context.repo.owner,
             repo: context.repo.repo,
             comment_id: commentToUpdate.id,
-            body: message
+            body: message,
         });
     } else {
         await github.rest.issues.createComment({
             owner: context.repo.owner,
             repo: context.repo.repo,
             issue_number: context.issue.number,
-            body: message
+            body: message,
         });
     }
 };

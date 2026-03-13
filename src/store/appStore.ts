@@ -1,10 +1,10 @@
-import { defineStore } from "pinia";
-import { AppPreferences, FileHistoryEntry } from "../models/translation";
+import { defineStore } from 'pinia';
+import { AppPreferences, FileHistoryEntry } from '../models/translation';
 
-const STORAGE_KEY = "app-preferences";
+const STORAGE_KEY = 'app-preferences';
 const MAX_HISTORY = 10;
 
-export const useAppStore = defineStore("app", {
+export const useAppStore = defineStore('app', {
   state: () => ({
     prefs: loadPreferences(),
     showQuitConfirm: false,
@@ -21,21 +21,21 @@ export const useAppStore = defineStore("app", {
     addToHistory(path: string, name: string) {
       // Remove if already exists
       this.prefs.fileHistory = this.prefs.fileHistory.filter(f => f.path !== path);
-      
+
       // Add to beginning
       const entry: FileHistoryEntry = {
         path,
         name,
         lastOpened: new Date(),
       };
-      
+
       this.prefs.fileHistory.unshift(entry);
-      
+
       // Keep only last 10
       if (this.prefs.fileHistory.length > MAX_HISTORY) {
         this.prefs.fileHistory.pop();
       }
-      
+
       this.prefs.lastOpenedFile = path;
       this.savePreferences();
     },
@@ -79,7 +79,7 @@ function loadPreferences(): AppPreferences {
     try {
       const prefs = JSON.parse(stored);
       // Convert date strings back to Date objects
-      prefs.fileHistory = prefs.fileHistory.map((entry: any) => ({
+      prefs.fileHistory = prefs.fileHistory.map((entry: FileHistoryEntry) => ({
         ...entry,
         lastOpened: new Date(entry.lastOpened),
       }));
@@ -87,26 +87,24 @@ function loadPreferences(): AppPreferences {
       applyDarkMode(prefs.darkMode);
       return prefs;
     } catch (e) {
-      console.error("Error loading preferences:", e);
+      console.error('Error loading preferences:', e);
     }
   }
 
   const defaultPrefs: AppPreferences = {
     fileHistory: [],
     darkMode: false,
-    filterState: { name: "", module: "", value: "" },
+    filterState: { name: '', module: '', value: '' },
   };
-  
+
   return defaultPrefs;
 }
 
 function applyDarkMode(enabled: boolean) {
   if (enabled) {
-    document.documentElement.setAttribute("data-theme", "dark");
+    document.documentElement.setAttribute('data-theme', 'dark');
   } else {
-    document.documentElement.removeAttribute("data-theme");
+    document.documentElement.removeAttribute('data-theme');
   }
 }
-
-
 

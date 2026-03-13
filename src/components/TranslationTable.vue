@@ -1,32 +1,32 @@
 <script setup lang="ts">
-import { ref } from 'vue'
-import { useTranslationStore } from '../store/translationStore'
-import { Translation } from '../models/translation'
+import { ref } from 'vue';
+import { useTranslationStore } from '../store/translationStore';
+import { Translation } from '../models/translation';
 
-const translationStore = useTranslationStore()
-const lastClickTime = ref(0)
+const translationStore = useTranslationStore();
+const lastClickTime = ref(0);
 
 function selectRow(_filteredIndex: number, translation: Translation) {
-  const now = Date.now()
-  const actualIndex = translationStore.translations.indexOf(translation)
+  const now = Date.now();
+  const actualIndex = translationStore.translations.indexOf(translation);
 
   // Double-click detection
   if (translationStore.selectedTranslationIndex === actualIndex && now - lastClickTime.value < 300) {
-    translationStore.startEditingTranslation(actualIndex)
+    translationStore.startEditingTranslation(actualIndex);
   }
 
   // update store selection so toolbar reacts
-  translationStore.selectTranslation(actualIndex)
-  lastClickTime.value = now
+  translationStore.selectTranslation(actualIndex);
+  lastClickTime.value = now;
 }
 
 function getModulesList(translation: Translation): string {
-  return translation.Modules.join(', ')
+  return translation.Modules.join(', ');
 }
 
 function getValuePreview(translation: Translation): string {
-  if (translation.Values.length === 0) return '(no values)'
-  return translation.Values.map(v => `${v.LangCode}: ${v.Value}`).join(' | ')
+  if (translation.Values.length === 0) return '(no values)';
+  return translation.Values.map(v => `${v.LangCode}: ${v.Value}`).join(' | ');
 }
 </script>
 
@@ -49,16 +49,25 @@ function getValuePreview(translation: Translation): string {
             'zebra-odd': index % 2 === 1,
             selected: translationStore.selectedTranslationIndex === translationStore.translations.indexOf(translation)
           }"
-          @click="selectRow(index, translation)"
           class="clickable-row"
+          @click="selectRow(index, translation)"
         >
-          <td class="name-cell">{{ translation.Name }}</td>
-          <td class="module-cell">{{ getModulesList(translation) }}</td>
-          <td class="value-cell">{{ getValuePreview(translation) }}</td>
+          <td class="name-cell">
+            {{ translation.Name }}
+          </td>
+          <td class="module-cell">
+            {{ getModulesList(translation) }}
+          </td>
+          <td class="value-cell">
+            {{ getValuePreview(translation) }}
+          </td>
         </tr>
       </tbody>
     </table>
-    <div v-if="translationStore.filteredTranslations.length === 0" class="empty-state">
+    <div
+      v-if="translationStore.filteredTranslations.length === 0"
+      class="empty-state"
+    >
       <p>No translations found</p>
     </div>
   </div>

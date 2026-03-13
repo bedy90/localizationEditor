@@ -1,120 +1,113 @@
 <script setup lang="ts">
-import { ref, computed, watch } from 'vue'
-import { useTranslationStore } from '../store/translationStore'
-import { LanguageCode, TranslationValue } from '../models/translation'
+import { ref, computed, watch } from 'vue';
+import { useTranslationStore } from '../store/translationStore';
+import { LanguageCode, TranslationValue } from '../models/translation';
 
-const translationStore = useTranslationStore()
+const translationStore = useTranslationStore();
 
-const name = ref('')
-const selectedModules = ref<string[]>([])
-const selectedModule = ref('')
-const newModuleName = ref('')
+const name = ref('');
+const selectedModules = ref<string[]>([]);
+const selectedModule = ref('');
+const newModuleName = ref('');
 const values = ref<TranslationValue[]>([
   { LangCode: LanguageCode.FR, Value: '' },
   { LangCode: LanguageCode.EN, Value: '' },
-])
+]);
 
 const availableModules = computed(() => {
-  const all = new Set(translationStore.allModules)
-  selectedModules.value.forEach(m => all.add(m))
-  return Array.from(all).sort()
-})
+  const all = new Set(translationStore.allModules);
+  // Also include available modules from project settings
+  translationStore.availableModules.forEach(m => all.add(m));
+  selectedModules.value.forEach(m => all.add(m));
+  return Array.from(all).sort();
+});
 
 watch(
   () => translationStore.showEditor,
   (show) => {
     if (show && translationStore.editingIndex >= 0) {
       // Load existing translation
-      const translation = translationStore.translations[translationStore.editingIndex]
-      name.value = translation.Name
-      selectedModules.value = [...translation.Modules]
-      values.value = translation.Values.map(v => ({ ...v }))
+      const translation = translationStore.translations[translationStore.editingIndex];
+      name.value = translation.Name;
+      selectedModules.value = [...translation.Modules];
+      values.value = translation.Values.map(v => ({ ...v }));
     } else if (show) {
-      // Reset for new translation
-      name.value = ''
-      selectedModules.value = []
-      values.value = [
-        { LangCode: LanguageCode.FR, Value: '' },
-        { LangCode: LanguageCode.EN, Value: '' },
-      ]
-      selectedModule.value = ''
-      newModuleName.value = ''
+      // Reset for new translation - initialize with all available project languages
+      name.value = '';
+      selectedModules.value = [];
+      values.value = translationStore.availableLanguages.map(lang => ({
+        LangCode: lang.code,
+        Value: '',
+      }));
+      selectedModule.value = '';
+      newModuleName.value = '';
     }
-  }
-)
+  },
+);
 
 function addModule() {
   if (selectedModule.value && !selectedModules.value.includes(selectedModule.value)) {
-    selectedModules.value.push(selectedModule.value)
-    selectedModule.value = ''
+    selectedModules.value.push(selectedModule.value);
+    selectedModule.value = '';
   }
 }
 
 function addNewModule() {
   if (newModuleName.value && !selectedModules.value.includes(newModuleName.value)) {
-    selectedModules.value.push(newModuleName.value)
-    newModuleName.value = ''
+    selectedModules.value.push(newModuleName.value);
+    newModuleName.value = '';
   }
 }
 
 function removeModule(index: number) {
-  selectedModules.value.splice(index, 1)
-}
-
-function addLanguage() {
-  values.value.push({ LangCode: '', Value: '' })
-}
-
-function removeLanguage(index: number) {
-  if (values.value.length > 1) {
-    values.value.splice(index, 1)
-  }
+  selectedModules.value.splice(index, 1);
 }
 
 function save() {
   if (!name.value.trim()) {
-    window.api.dialog.error('Error', 'Translation name is required')
-    return
+    window.api.dialog.error('Error', 'Translation name is required');
+    return;
   }
 
   if (selectedModules.value.length === 0) {
-    window.api.dialog.error('Error', 'At least one module must be selected')
-    return
+    window.api.dialog.error('Error', 'At least one module must be selected');
+    return;
   }
 
   if (values.value.some(v => !v.LangCode || !v.Value)) {
-    window.api.dialog.error('Error', 'All language codes and values must be filled')
-    return
+    window.api.dialog.error('Error', 'All language codes and values must be filled');
+    return;
   }
 
   if (translationStore.isNewTranslation) {
-    translationStore.addTranslation(name.value, selectedModules.value, values.value)
+    translationStore.addTranslation(name.value, selectedModules.value, values.value);
   } else {
-    translationStore.updateTranslation(name.value, selectedModules.value, values.value)
+    translationStore.updateTranslation(name.value, selectedModules.value, values.value);
   }
 
-  translationStore.closeEditor()
-}
-
-function getNormalizedLangCode(value: TranslationValue): string {
-  return value.LangCode ? value.LangCode.toUpperCase() : ''
-}
-
-function setNormalizedLangCode(value: TranslationValue, code: string) {
-  value.LangCode = code ? code.toUpperCase() : ''
+  translationStore.closeEditor();
 }
 
 function cancel() {
-  translationStore.closeEditor()
+  translationStore.closeEditor();
 }
 </script>
 
 <template>
-  <dialog v-if="translationStore.showEditor" open class="editor-modal">
+  <dialog
+    v-if="translationStore.showEditor"
+    open
+    class="editor-modal"
+  >
     <article>
       <header>
         <h2>{{ translationStore.isNewTranslation ? 'New Translation' : 'Edit Translation' }}</h2>
-        <button @click="cancel" class="close-btn">&times;</button>
+        <button
+          class="close-btn"
+          @click="cancel"
+        >
+          &times;
+        </button>
       </header>
 
       <div class="form-group">
@@ -125,15 +118,20 @@ function cancel() {
           type="text"
           placeholder="e.g., HELLO_WORLD"
           required
-        />
+        >
       </div>
 
       <div class="form-group">
         <label>Modules</label>
         <div class="modules-section">
           <div class="add-module-section">
-            <select v-model="selectedModule" class="module-select">
-              <option value="">Select a module...</option>
+            <select
+              v-model="selectedModule"
+              class="module-select"
+            >
+              <option value="">
+                Select a module...
+              </option>
               <option
                 v-for="module in availableModules"
                 :key="module"
@@ -142,7 +140,13 @@ function cancel() {
                 {{ module }}
               </option>
             </select>
-            <button @click="addModule" type="button" :disabled="!selectedModule">Add</button>
+            <button
+              type="button"
+              :disabled="!selectedModule"
+              @click="addModule"
+            >
+              Add
+            </button>
           </div>
 
           <div class="add-new-module">
@@ -150,23 +154,38 @@ function cancel() {
               v-model="newModuleName"
               type="text"
               placeholder="Or create new module..."
-            />
-            <button @click="addNewModule" type="button" :disabled="!newModuleName">Create</button>
+            >
+            <button
+              type="button"
+              :disabled="!newModuleName"
+              @click="addNewModule"
+            >
+              Create
+            </button>
           </div>
 
           <div class="selected-modules">
             <h4>Selected Modules:</h4>
-            <div v-if="selectedModules.length === 0" class="no-modules">
+            <div
+              v-if="selectedModules.length === 0"
+              class="no-modules"
+            >
               No modules selected
             </div>
-            <div v-else class="module-tags">
+            <div
+              v-else
+              class="module-tags"
+            >
               <span
                 v-for="(module, index) in selectedModules"
                 :key="module"
                 class="module-tag"
               >
                 {{ module }}
-                <button @click="removeModule(index)" class="remove-tag">&times;</button>
+                <button
+                  class="remove-tag"
+                  @click="removeModule(index)"
+                >&times;</button>
               </span>
             </div>
           </div>
@@ -176,39 +195,42 @@ function cancel() {
       <div class="form-group">
         <label>Values</label>
         <div class="values-list">
-          <div v-for="(value, index) in values" :key="index" class="value-row">
-            <select :value="getNormalizedLangCode(value)" @input="(event) => setNormalizedLangCode(value, (event.target as HTMLSelectElement).value)" class="lang-select">
-              <option value="">Select language...</option>
-              <option
-                v-for="lang in translationStore.availableLanguages"
-                :key="lang.code"
-                :value="lang.code.toUpperCase()"
-              >
-                {{ lang.flag }} {{ lang.name }} ({{ lang.code }})
-              </option>
-            </select>
+          <div
+            v-for="(value, index) in values"
+            :key="index"
+            class="value-row"
+          >
+            <div class="lang-label">
+              <span v-if="value.LangCode">{{
+                translationStore.availableLanguages.find(l => l.code === value.LangCode)?.flag
+              }} {{
+                translationStore.availableLanguages.find(l => l.code === value.LangCode)?.name
+              }} ({{ value.LangCode }})</span>
+            </div>
             <input
               v-model="value.Value"
               type="text"
               placeholder="Translation value"
               class="value-input"
-            />
-            <button
-              @click="removeLanguage(index)"
-              type="button"
-              :disabled="values.length === 1"
-              class="remove-btn"
             >
-              Remove
-            </button>
           </div>
-          <button @click="addLanguage" type="button" class="add-btn">Add Language</button>
         </div>
       </div>
 
       <footer>
-        <button @click="save" type="button" class="primary">Save</button>
-        <button @click="cancel" type="button">Cancel</button>
+        <button
+          type="button"
+          class="primary"
+          @click="save"
+        >
+          Save
+        </button>
+        <button
+          type="button"
+          @click="cancel"
+        >
+          Cancel
+        </button>
       </footer>
     </article>
   </dialog>
@@ -232,15 +254,15 @@ dialog::backdrop {
 
 article {
   margin: 0;
-  padding: 1.5rem;
+  padding: 1rem;
 }
 
 header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 1rem;
-  padding-bottom: 0.5rem;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.4rem;
   border-bottom: 1px solid var(--border-color);
 }
 
@@ -265,7 +287,7 @@ header h2 {
 }
 
 .form-group {
-  margin-bottom: 1rem;
+  margin-bottom: 0.75rem;
 }
 
 .form-group label {
@@ -288,13 +310,13 @@ header h2 {
 }
 
 .module-select, .lang-select {
-  padding: 0.4rem;
+  padding: 0.3rem 0.5rem;
   border: 1px solid var(--border-color);
   border-radius: 0.25rem;
   background: var(--form-element-background-color);
   color: var(--form-element-color);
   flex: 1;
-  font-size: 0.9rem;
+  font-size: 0.85rem;
 }
 
 .selected-modules {
@@ -348,7 +370,7 @@ header h2 {
 .values-list {
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: 0.5rem;
 }
 
 .value-row {
@@ -357,32 +379,33 @@ header h2 {
   align-items: center;
 }
 
-.lang-select {
-  width: 180px;
+.lang-label {
+  width: 160px;
+  padding: 0.25rem 0.5rem;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 0.25rem;
+  border: 1px solid var(--border-color);
+  font-size: 0.85rem;
+  color: var(--muted-color);
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  min-height: 28px;
+}
+
+.lang-label span {
+  display: block;
 }
 
 .value-input {
   flex: 1;
 }
 
-.remove-btn {
-  white-space: nowrap;
-  padding: 0.4rem 0.6rem;
-  font-size: 0.9rem;
-}
-
-.add-btn {
-  width: 100%;
-  margin-top: 0.4rem;
-  padding: 0.6rem;
-  font-size: 0.9rem;
-}
-
 footer {
   display: flex;
   gap: 0.8rem;
-  margin-top: 1.5rem;
-  padding-top: 0.8rem;
+  margin-top: 0.75rem;
+  padding-top: 0.6rem;
   border-top: 1px solid var(--border-color);
   justify-content: flex-end;
 }
@@ -393,14 +416,14 @@ button:disabled {
 }
 
 button {
-  padding: 0.4rem 0.8rem;
+  padding: 0.3rem 0.7rem;
   border: 1px solid var(--border-color);
   border-radius: 0.25rem;
   background: var(--button-background-color);
   color: var(--button-color);
   cursor: pointer;
   transition: background-color 0.2s;
-  font-size: 0.9rem;
+  font-size: 0.85rem;
   font-weight: 500;
 }
 
