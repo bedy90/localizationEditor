@@ -3,7 +3,6 @@ name: Global Analysis
 on:
   pull_request:
     branches: [main, dev, "prod"]
-  workflow_dispatch:
 
 permissions:
   contents: read
