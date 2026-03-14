@@ -52,3 +52,18 @@ Le workflow génère automatiquement :
 
 - Le Tag Git correspondant à la version de `package.json`.
 - La GitHub Release avec l'installateur Windows et la version portable.
+Il utilise le workflow partagé bedy90/shared-workflows/.github/workflows/pr-analysis.yml@dev
+
+# GIt
+
+## Sync
+
+```bash
+git fetch -p --prune
+```
+
+## Liste branche "gone"
+
+```bash
+git branch -vv
+```
