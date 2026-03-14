@@ -3,22 +3,21 @@ name: Global Analysis
 on:
   pull_request:
     branches: [main, dev, "prod"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: write
+  checks: write
 
 jobs:
   security-and-quality:
     uses: bedy90/Shared-Workflow/.github/workflows/pr-analysis.yml@dev
-    permissions:
-      contents: read
-      pull-requests: write
-      checks: write
     secrets: inherit
 
   unit-tests:
     name: Unit Tests
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      pull-requests: write
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
