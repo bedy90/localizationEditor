@@ -103,12 +103,12 @@ async function saveFile() {
     const result = await window.api.file.write(translationStore.filePath, content);
     if (result.success) {
       translationStore.markClean();
-      
+
       if (isNew) {
         const fileName = translationStore.filePath.split(/[/\\]/).pop() || translationStore.filePath;
         appStore.addToHistory(translationStore.filePath, fileName);
       }
-      
+
       await window.api.dialog.alert('Success', 'File saved successfully');
     }
   } catch (error) {
