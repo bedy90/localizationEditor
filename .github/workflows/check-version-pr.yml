@@ -1,0 +1,79 @@
+name: 🔍 Check PR PROD (Version & Analysis)
+
+on:
+  pull_request:
+    branches:
+      - PROD
+
+permissions:
+  contents: read
+  pull-requests: write
+  checks: write
+
+jobs:
+  # 1. Analyse de sécurité et qualité (via workflow partagé)
+  security-and-quality:
+    name: 🛡️ Sécurité & Qualité
+    uses: bedy90/shared-workflows/.github/workflows/pr-analysis.yml@dev
+    secrets: inherit
+
+  # 2. Validation de la version dans package.json
+  check-version:
+    name: 🚩 Validation de la version
+    runs-on: ubuntu-latest
+    steps:
+      - name: 📥 Checkout du code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: 🏷️ Lecture de la version package.json
+        id: pkg
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          echo "VERSION=v$VERSION" >> $GITHUB_OUTPUT
+          echo "Version actuelle dans package.json : v$VERSION"
+
+      - name: 🔎 Vérification de l'existence du Tag
+        run: |
+          TAG=${{ steps.pkg.outputs.VERSION }}
+          if git rev-parse "$TAG" >/dev/null 2>&1; then
+            echo "❌ Erreur : Le tag '$TAG' existe déjà sur le dépôt."
+            echo "Veuillez incrémenter la version dans package.json avant de merger vers PROD."
+            exit 1
+          else
+            echo "✅ Succès : La version '$TAG' est nouvelle."
+          fi
+
+  # 3. Tests Unitaires (depuis reusable-analysis.yml)
+  unit-tests:
+    name: 🧪 Tests Unitaires
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Use Node 22.x
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22.x"
+
+      - name: Install dependencies
+        run: npm ci --legacy-peer-deps
+
+      - name: Install mustache
+        run: npm install mustache
+
+      - name: Run Unit Tests
+        id: unit_tests
+        run: |
+          npx vitest run --reporter=json --outputFile=unit-test-report.json || true
+        continue-on-error: true
+
+      - name: Post Unit Test Comment
+        uses: actions/github-script@v7
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          script: |
+            const testScript = require('./.github/scripts/unit-tests.cjs');
+            await testScript({ github, context });
