@@ -10,7 +10,10 @@ interface Window {
       error: (message: string, detail?: string) => Promise<void>;
     };
     file: {
-      read: (path: string) => Promise<{ success: boolean; content: string; fileName: string }>;
+      read: (path: string) => Promise<
+        | { success: true; content: string; fileName: string }
+        | { success: false; error: string; message: string }
+      >;
       write: (path: string, content: string) => Promise<{ success: boolean }>;
     };
     app: {
