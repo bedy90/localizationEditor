@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   security-and-quality:
-    uses: bedy90/Shared-Workflow/.github/workflows/pr-analysis.yml@dev
+    uses: bedy90/shared-workflows/.github/workflows/pr-analysis.yml@dev
     secrets: inherit
 
   unit-tests:
