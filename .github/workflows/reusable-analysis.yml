@@ -6,7 +6,7 @@ on:
 
 jobs:
   security-and-quality:
-    uses: bedy90/Shared-Workflow/.github/workflows/PR Analysis.yml@dev
+    uses: bedy90/Shared-Workflow/.github/workflows/pr-analysis.yml@dev
     permissions:
       contents: read
       pull-requests: write
