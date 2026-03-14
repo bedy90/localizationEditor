@@ -21,18 +21,22 @@ module.exports = async ({ github, context }) => {
     }
 
     const failedTests = [];
-    report.testResults.forEach(fileResult => {
-        fileResult.assertionResults.forEach(test => {
-            if (test.status === 'failed') {
-                failedTests.push({
-                    name: test.fullName || test.title,
-                    error: test.failureMessages.join('\n').substring(0, 500) + (test.failureMessages.join('\n').length > 500 ? '...' : '')
+    if (report.testResults) {
+        report.testResults.forEach(fileResult => {
+            if (fileResult.assertionResults) {
+                fileResult.assertionResults.forEach(test => {
+                    if (test.status === 'failed') {
+                        failedTests.push({
+                            name: test.fullName || test.title,
+                            error: test.failureMessages.join('\n').substring(0, 500) + (test.failureMessages.join('\n').length > 500 ? '...' : '')
+                        });
+                    }
                 });
             }
         });
-    });
+    }
 
-    const duration = report.testResults.reduce((acc, file) => acc + (file.endTime - file.startTime), 0);
+    const duration = report.testResults ? report.testResults.reduce((acc, file) => acc + (file.endTime - file.startTime), 0) : 0;
 
     const data = {
         success: report.numFailedTests === 0,
