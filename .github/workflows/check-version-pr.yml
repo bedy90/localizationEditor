@@ -3,7 +3,7 @@ name: 🔍 Check PR PROD (Version & Analysis)
 on:
   pull_request:
     branches:
-      - PROD
+      - prod
 
 permissions:
   contents: read
