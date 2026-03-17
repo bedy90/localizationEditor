@@ -1,7 +1,9 @@
 <script setup lang="ts">
+import { useI18n } from 'vue-i18n';
 import { useAppStore } from '../store/appStore';
 import { useTranslationStore } from '../store/translationStore';
 
+const { t } = useI18n();
 const appStore = useAppStore();
 const translationStore = useTranslationStore();
 
@@ -12,14 +14,14 @@ async function openRecentFile(path: string) {
       translationStore.loadTranslations(result.content, path);
       appStore.addToHistory(path, result.fileName);
     } else if (result.error === 'ENOENT') {
-      await window.api.dialog.error('File Not Found', 'The file no longer exists. It will be removed from your recent files.');
+      await window.api.dialog.error(t('titleFileNotFound'), t('lblFileRemovedFromRecent'));
       appStore.removeFromHistory(path);
     } else {
-      await window.api.dialog.error('Error', result.message || 'Failed to open file');
+      await window.api.dialog.error(t('titleError'), result.message || t('errFailedToOpenFile'));
     }
   } catch (error) {
     console.error('Error opening file:', error);
-    await window.api.dialog.error('Error', 'Failed to open file');
+    await window.api.dialog.error(t('titleError'), t('errFailedToOpenFile'));
   }
 }
 
@@ -28,7 +30,7 @@ function formatDate(date: Date | string): string {
     const d = typeof date === 'string' ? new Date(date) : date;
     return d.toLocaleString();
   } catch {
-    return 'unknown';
+    return t('lblUnknown');
   }
 }
 
@@ -42,7 +44,9 @@ async function removeFromHistory(path: string) {
     v-if="appStore.fileHistory.length > 0"
     class="recent-files"
   >
-    <h3>Recent Files</h3>
+    <div class="panel-header">
+      <h3>{{ t('titleRecentFiles') }}</h3>
+    </div>
     <ul class="file-list">
       <li
         v-for="entry in appStore.fileHistory"
@@ -70,81 +74,4 @@ async function removeFromHistory(path: string) {
   </div>
 </template>
 
-<style scoped>
-.recent-files {
-  padding: 1rem;
-  background: var(--form-element-background-color);
-  border-radius: 0.5rem;
-  margin-bottom: 1rem;
-}
-
-.recent-files h3 {
-  margin-top: 0;
-  margin-bottom: 0.75rem;
-  font-size: 0.95rem;
-}
-
-.file-list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-
-.file-item {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.5rem;
-  background: var(--body-background);
-  border-radius: 0.25rem;
-  border-left: 3px solid var(--link-color);
-}
-
-.file-info {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-  min-width: 0;
-}
-
-.file-name {
-  background: none;
-  border: none;
-  color: var(--link-color);
-  cursor: pointer;
-  padding: 0;
-  text-align: left;
-  font-weight: 600;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.file-name:hover {
-  text-decoration: underline;
-}
-
-.file-time {
-  font-size: 0.8rem;
-  color: var(--muted-color);
-}
-
-.remove-btn {
-  background: none;
-  border: none;
-  color: var(--muted-color);
-  cursor: pointer;
-  padding: 0;
-  font-size: 1.2rem;
-  flex-shrink: 0;
-}
-
-.remove-btn:hover {
-  color: #dc3545;
-}
-</style>
+<style scoped src="../assets/styles/recent-files-panel.css"></style>

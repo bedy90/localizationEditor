@@ -1,4 +1,4 @@
-### 🧪 Unit Tests Report
+<!-- ### 🧪 Unit Tests Report
 
 {{#success}}
 ✅ **All tests passed!**
@@ -24,4 +24,4 @@
 | {{name}} | {{error}} |
 {{/failedTests}}
 </details>
-{{/failedTests.length}}
+{{/failedTests.length}} -->

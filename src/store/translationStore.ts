@@ -58,6 +58,11 @@ export const useTranslationStore = defineStore('translation', {
         }
 
         this.updateModules();
+
+        // Auto-fill availableModules from translations if empty
+        if (this.availableModules.length === 0 && this.allModules.length > 0) {
+          this.availableModules = [...this.allModules];
+        }
       } catch (error) {
         console.error('Error loading translations:', error);
         throw error;
@@ -185,6 +190,23 @@ export const useTranslationStore = defineStore('translation', {
 
     removeAvailableModule(module: string) {
       this.availableModules = this.availableModules.filter(m => m !== module);
+      this.isDirty = true;
+    },
+
+    renameModule(oldName: string, newName: string) {
+      // Update in availableModules
+      const idx = this.availableModules.indexOf(oldName);
+      if (idx >= 0) {
+        this.availableModules[idx] = newName;
+      }
+      // Cascade to all translations
+      this.translations.forEach(translation => {
+        const mIdx = translation.Modules.indexOf(oldName);
+        if (mIdx >= 0) {
+          translation.Modules[mIdx] = newName;
+        }
+      });
+      this.updateModules();
       this.isDirty = true;
     },
 

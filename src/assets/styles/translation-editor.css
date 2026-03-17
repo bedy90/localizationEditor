@@ -1,0 +1,232 @@
+dialog {
+  border: none;
+  border-radius: 0.5rem;
+  padding: 0;
+  max-width: 700px;
+  width: 95vw;
+  max-height: 90vh;
+  overflow-y: auto;
+  z-index: 2000;
+}
+
+dialog::backdrop {
+  z-index: 1999;
+}
+
+article {
+  margin: 0;
+  padding: 1rem;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+header h2 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  font-size: 1.2rem;
+  cursor: pointer;
+  color: var(--muted-color);
+  padding: 0.2rem;
+  border-radius: 0.2rem;
+}
+
+.close-btn:hover {
+  background: var(--button-background-color);
+  color: var(--button-color);
+}
+
+.form-group {
+  margin-bottom: 0.75rem;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.modules-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.add-module-section, .add-new-module {
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+}
+
+.module-select, .lang-select {
+  padding: 0.3rem 0.5rem;
+  flex: 1;
+  font-size: 0.85rem;
+  background-color: #2a2a2a !important; /* Prevent transparency */
+  color: #ffffff !important;
+  appearance: none; /* Ensure single arrow from app.css */
+}
+
+/* Ensure Chromium knows we are in dark mode for the native list */
+html[data-theme="dark"] .module-select,
+html[data-theme="dark"] .lang-select {
+  color-scheme: dark !important;
+}
+
+.selected-modules {
+  margin-top: 0.5rem;
+}
+
+.selected-modules h4 {
+  margin: 0 0 0.5rem 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--heading-color);
+}
+
+.no-modules {
+  color: var(--muted-color);
+  font-style: italic;
+  padding: 0.5rem;
+}
+
+.module-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.module-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.25rem 0.5rem;
+  background: var(--link-color);
+  color: white;
+  border-radius: 0.25rem;
+  font-size: 0.85rem;
+}
+
+.remove-tag {
+  background: none;
+  border: none;
+  color: white;
+  cursor: pointer;
+  padding: 0;
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.remove-tag:hover {
+  opacity: 0.8;
+}
+
+.values-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.value-row {
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+}
+
+.lang-label {
+  width: 160px;
+  padding: 0.25rem 0.5rem;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 0.25rem;
+  border: 1px solid var(--border-color);
+  font-size: 0.85rem;
+  color: var(--muted-color);
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  min-height: 28px;
+}
+
+.lang-label span {
+  display: block;
+}
+
+.value-input {
+  flex: 1;
+}
+
+footer {
+  display: flex;
+  gap: 0.8rem;
+  margin-top: 0.75rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--border-color);
+  justify-content: flex-end;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+button {
+  padding: 0.3rem 0.7rem;
+  border: 1px solid var(--border-color);
+  border-radius: 0.25rem;
+  background: var(--button-background-color);
+  color: var(--button-color);
+  cursor: pointer;
+  transition: background-color 0.2s;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+button:hover:not(:disabled) {
+  background: var(--button-hover-background-color);
+}
+
+.primary {
+  background: var(--link-color);
+  color: white;
+}
+
+.primary:hover:not(:disabled) {
+  background: var(--link-color);
+  opacity: 0.9;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  article {
+    padding: 1rem;
+  }
+
+  .value-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .lang-select {
+    width: 100%;
+  }
+
+  .add-module-section, .add-new-module {
+    flex-direction: column;
+  }
+
+  .module-select {
+    width: 100%;
+  }
+}
