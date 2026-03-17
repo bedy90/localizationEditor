@@ -1,8 +1,10 @@
 <script setup lang="ts">
 import { watch } from 'vue';
+import { useI18n } from 'vue-i18n';
 import { useTranslationStore } from '../store/translationStore';
 import { useAppStore } from '../store/appStore';
 
+const { t } = useI18n();
 const translationStore = useTranslationStore();
 const appStore = useAppStore();
 
@@ -20,7 +22,9 @@ watch(
 
 <template>
   <div class="search-panel">
-    <h3>Search Translations</h3>
+    <header class="panel-header">
+      <h3>{{ t('titleSearchTranslations') }}</h3>
+    </header>
     <div class="search-fields">
       <div class="field">
         <!-- <label for="search-name">Name</label> -->
@@ -28,7 +32,8 @@ watch(
           id="search-name"
           v-model="translationStore.filters.name"
           type="text"
-          placeholder="Search by name..."
+          :placeholder="t('phSearchByName')"
+          class="filter-input"
         >
       </div>
       <div class="field">
@@ -37,7 +42,8 @@ watch(
           id="search-module"
           v-model="translationStore.filters.module"
           type="text"
-          placeholder="Search by module..."
+          :placeholder="t('phSearchByModule')"
+          class="filter-input"
         >
       </div>
       <div class="field">
@@ -46,47 +52,12 @@ watch(
           id="search-value"
           v-model="translationStore.filters.value"
           type="text"
-          placeholder="Search by value..."
+          :placeholder="t('phSearchByValue')"
+          class="filter-input"
         >
       </div>
     </div>
   </div>
 </template>
 
-<style scoped>
-.search-panel {
-  /* padding: 1rem; */
-  background: var(--form-element-background-color);
-  border-radius: 0.5rem;
-  margin-bottom: 0.5rem;
-}
-
-.search-panel h3 {
-  margin-top: 0;
-  margin-bottom: 0.5rem;
-  font-size: 0.95rem;
-}
-
-.search-fields {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 1rem;
-}
-
-.field {
-  display: flex;
-  flex-direction: column;
-  gap: 0.3rem;
-}
-
-.field label {
-  font-size: 0.85rem;
-  font-weight: 600;
-}
-
-.field input {
-  padding: 0.5rem;
-  border: 1px solid var(--border-color);
-  border-radius: 0.25rem;
-}
-</style>
+<style scoped src="../assets/styles/translation-search.css"></style>
