@@ -1,0 +1,46 @@
+name: 🔍 Check PR PROD (Version & Analysis)
+
+on:
+  pull_request:
+    branches:
+      - prod
+
+permissions:
+  contents: read
+  pull-requests: write
+  checks: write
+
+jobs:
+  # 1. Analyse de sécurité et qualité (via workflow partagé)
+  security-and-quality:
+    name: 🛡️ Sécurité & Qualité
+    uses: bedy90/shared-workflows/.github/workflows/pr-analysis.yml@dev
+    secrets: inherit
+
+  # 2. Validation de la version dans package.json
+  check-version:
+    name: 🚩 Validation de la version
+    runs-on: ubuntu-latest
+    steps:
+      - name: 📥 Checkout du code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: 🏷️ Lecture de la version package.json
+        id: pkg
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          echo "VERSION=v$VERSION" >> $GITHUB_OUTPUT
+          echo "Version actuelle dans package.json : v$VERSION"
+
+      - name: 🔎 Vérification de l'existence du Tag
+        run: |
+          TAG=${{ steps.pkg.outputs.VERSION }}
+          if git rev-parse "$TAG" >/dev/null 2>&1; then
+            echo "❌ Erreur : Le tag '$TAG' existe déjà sur le dépôt."
+            echo "Veuillez incrémenter la version dans package.json avant de merger vers PROD."
+            exit 1
+          else
+            echo "✅ Succès : La version '$TAG' est nouvelle."
+          fi

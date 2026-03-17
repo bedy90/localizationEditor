@@ -1,0 +1,75 @@
+@import "@picocss/pico";
+
+:root {
+  color-scheme: light;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark !important;
+  --form-element-background-color: #2a2a2a;
+  --form-element-color: #ffffff;
+  --form-element-active-background-color: #3a3a3a;
+  --form-element-focus-color: rgba(255, 255, 255, 0.2);
+  --border-color: #555;
+  --background-color: #1a1a1a;
+  --text-color: #ffffff;
+}
+
+/* Base select styling (shared) */
+select, 
+select:focus, 
+select:active,
+.module-select,
+.lang-select {
+  background-color: #2a2a2a !important; /* Default to darkish for the component context */
+  background-color: var(--form-element-background-color, #2a2a2a) !important;
+  color: #ffffff !important;
+  color: var(--form-element-color, #ffffff) !important;
+  border: 1px solid var(--border-color, #555) !important;
+  background-image: var(--icon-chevron) !important;
+  background-position: center right 0.75rem !important;
+  background-size: 1rem auto !important;
+  background-repeat: no-repeat !important;
+  padding-right: 2rem !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+html[data-theme="dark"] select,
+html[data-theme="dark"] .module-select,
+html[data-theme="dark"] .lang-select {
+  color-scheme: dark !important;
+  background-color: #2a2a2a !important;
+  color: #ffffff !important;
+}
+
+select option {
+  background-color: var(--form-element-background-color, #2a2a2a) !important;
+  color: var(--form-element-color, #ffffff) !important;
+}
+
+html[data-theme="dark"] select option {
+  background-color: #2a2a2a !important;
+  color: #ffffff !important;
+}
+
+.welcome-footer {
+  text-align: center;
+  padding: 1.5rem;
+  font-size: 0.9rem;
+  opacity: 0.7;
+  color: #ffffff;
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(4px);
+  z-index: 10;
+}
+
+.app-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}

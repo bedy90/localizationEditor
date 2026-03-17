@@ -1,0 +1,83 @@
+name: 🚀 Release PROD
+
+on:
+  workflow_dispatch: # Déclenchement manuel uniquement (fait office d'approbation)
+    inputs:
+      confirm:
+        description: 'Tapez "OUI" pour confirmer la release'
+        required: true
+        default: 'NON'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: 📦 Build & Publish Release
+    runs-on: windows-latest
+    if: github.event.inputs.confirm == 'OUI' # Sécurité supplémentaire
+
+    steps:
+      - name: 📥 Checkout du code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: 🟢 Setup Node.js 22.x
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22.x"
+          cache: "npm"
+
+      - name: 📦 Installation des dépendances
+        run: npm ci --legacy-peer-deps
+
+      - name: 🏷️ Lecture de la version
+        id: version
+        shell: pwsh
+        run: |
+          $version = (Get-Content package.json | ConvertFrom-Json).version
+          $tag = "v$version"
+          echo "VERSION=$version" >> $env:GITHUB_OUTPUT
+          echo "TAG=$tag" >> $env:GITHUB_OUTPUT
+          Write-Host "Version détectée : $version  →  Tag : $tag"
+
+      - name: 🔎 Vérification du tag
+        shell: pwsh
+        run: |
+          $tag = "${{ steps.version.outputs.TAG }}"
+          $exists = git tag --list $tag
+          if ($exists) {
+            Write-Error "❌ Le tag '$tag' existe déjà. Mettez à jour la version dans package.json avant de lancer la release."
+            exit 1
+          }
+          Write-Host "✅ Tag '$tag' disponible."
+
+      - name: 🔨 Build – npm run dist
+        run: npm run dist
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: 🏷️ Création du tag Git
+        shell: pwsh
+        run: |
+          $tag = "${{ steps.version.outputs.TAG }}"
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git tag $tag
+          git push origin $tag
+          Write-Host "✅ Tag '$tag' créé et poussé."
+
+      - name: 🚀 Création de la GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name:   ${{ steps.version.outputs.TAG }}
+          name:       "Release ${{ steps.version.outputs.TAG }}"
+          draft:      false
+          prerelease: false
+          body: |
+            ## 🚀 Release ${{ steps.version.outputs.TAG }}
+            Générée manuellement après validation.
+          files: release/${{ steps.version.outputs.VERSION }}/*.exe
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
