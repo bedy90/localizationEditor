@@ -1,6 +1,14 @@
 # Guide Intégration GitHub & Azure DevOps (Azure Boards)
 
-Ce document explique comment lier votre dépôt GitHub à une instance Azure DevOps pour permettre le suivi automatique des WorkItems (Tickets) directement depuis vos Commits et Pull Requests.
+Ce document explique comment lier votre dépôt GitHub à une instance Azure DevOps pour permettre le suivi automatique des WorkItems (Tickets) via **Azure Boards**.
+
+> [!NOTE]
+> Il existe deux applications Azure DevOps distinctes sur le GitHub Marketplace :
+>
+> - **Azure Boards** : Pour la gestion de projet (tickets, Kanban, liens commits/PR vers les WorkItems). C'est ce que nous documentons ici.
+> - **Azure Pipelines** : Pour l'automatisation (CI/CD). Elle sert à lancer des builds et des tests sur Azure DevOps à chaque modification sur GitHub.
+>
+> Dans ce projet, nous utilisons **GitHub Actions** pour ce rôle, donc l'application Azure Pipelines n'est pas strictement nécessaire.
 
 ## 1. Installation de l'application Azure Boards sur GitHub
 
@@ -63,10 +71,10 @@ Dans un cas (1 Organisation Azure DevOps contenant plusieurs projets, chacun li�
 
 1. **Côté GitHub** : Installez l'application "Azure Boards" sur **chaque** organisation GitHub concernée.
 2. **Côté Azure DevOps** :
-    - Allez dans le **Projet A**.
-    - Dans **Project Settings** > **GitHub connections**, créez une nouvelle connexion vers l'**Organisation GitHub A**.
-    - Répétez l'opération pour le **Projet B** vers l'**Organisation GitHub B**, et ainsi de suite.
-3.  **Flexibilité** : Azure DevOps permet à un même projet de se connecter à plusieurs organisations GitHub si nécessaire, et inversement, chaque projet peut avoir sa propre isolation.
+   - Allez dans le **Projet A**.
+   - Dans **Project Settings** > **GitHub connections**, créez une nouvelle connexion vers l'**Organisation GitHub A**.
+   - Répétez l'opération pour le **Projet B** vers l'**Organisation GitHub B**, et ainsi de suite.
+3. **Flexibilité** : Azure DevOps permet à un même projet de se connecter à plusieurs organisations GitHub si nécessaire.
 
 ### Comment ajouter de nouveaux dépôts après l'installation ?
 
