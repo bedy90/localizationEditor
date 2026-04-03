@@ -2,12 +2,12 @@
   "_metadata": {
     "supportedLanguages": [
       {
-        "code": "FR",
-        "name": "Français"
+        "code": "fr-CA",
+        "name": "Français (Canada)"
       },
       {
-        "code": "EN",
-        "name": "English"
+        "code": "en-US",
+        "name": "Anglais (États-Unis)"
       }
     ],
     "availableModules": [
@@ -22,11 +22,11 @@
       ],
       "Values": [
         {
-          "LangCode": "FR",
+          "LangCode": "fr-CA",
           "Value": "Aucun fichier ouvert"
         },
         {
-          "LangCode": "EN",
+          "LangCode": "en-US",
           "Value": "No file opened"
         }
       ]
@@ -38,11 +38,11 @@
       ],
       "Values": [
         {
-          "LangCode": "FR",
+          "LangCode": "fr-CA",
           "Value": "Paramètres"
         },
         {
-          "LangCode": "EN",
+          "LangCode": "en-US",
           "Value": "Settings"
         }
       ]
@@ -54,11 +54,11 @@
       ],
       "Values": [
         {
-          "LangCode": "FR",
+          "LangCode": "fr-CA",
           "Value": "Langues disponibles"
         },
         {
-          "LangCode": "EN",
+          "LangCode": "en-US",
           "Value": "Available Languages"
         }
       ]
@@ -70,11 +70,11 @@
       ],
       "Values": [
         {
-          "LangCode": "FR",
+          "LangCode": "fr-CA",
           "Value": "Ajouter une nouvelle langue"
         },
         {
-          "LangCode": "EN",
+          "LangCode": "en-US",
           "Value": "Add New Language"
         }
       ]
@@ -86,11 +86,11 @@
       ],
       "Values": [
         {
-          "LangCode": "FR",
+          "LangCode": "fr-CA",
           "Value": "Modules disponibles"
         },
         {
-          "LangCode": "EN",
+          "LangCode": "en-US",
           "Value": "Available Modules"
         }
       ]
@@ -102,11 +102,11 @@
       ],
       "Values": [
         {
-          "LangCode": "FR",
+          "LangCode": "fr-CA",
           "Value": "Ajouter un nouveau module"
         },
         {
-          "LangCode": "EN",
+          "LangCode": "en-US",
           "Value": "Add New Module"
         }
       ]
@@ -118,11 +118,11 @@
       ],
       "Values": [
         {
-          "LangCode": "FR",
+          "LangCode": "fr-CA",
           "Value": "Nouvelle traduction"
         },
         {
-          "LangCode": "EN",
+          "LangCode": "en-US",
           "Value": "New Translation"
         }
       ]
@@ -134,11 +134,11 @@
       ],
       "Values": [
         {
-          "LangCode": "FR",
+          "LangCode": "fr-CA",
           "Value": "Modifier la traduction"
         },
         {
-          "LangCode": "EN",
+          "LangCode": "en-US",
           "Value": "Edit Translation"
         }
       ]
@@ -150,11 +150,11 @@
       ],
       "Values": [
         {
-          "LangCode": "FR",
+          "LangCode": "fr-CA",
           "Value": "Rechercher des traductions"
         },
         {
-          "LangCode": "EN",
+          "LangCode": "en-US",
           "Value": "Search Translations"
         }
       ]
@@ -166,11 +166,11 @@
       ],
       "Values": [
         {
-          "LangCode": "FR",
+          "LangCode": "fr-CA",
           "Value": "Supprimer la traduction ?"
         },
         {
-          "LangCode": "EN",
+          "LangCode": "en-US",
           "Value": "Delete Translation?"
         }
       ]
@@ -182,11 +182,11 @@
       ],
       "Values": [
         {
-          "LangCode": "FR",
+          "LangCode": "fr-CA",
           "Value": "Fichier non trouvé"
         },
         {
-          "LangCode": "EN",
+          "LangCode": "en-US",
           "Value": "File Not Found"
         }
       ]
@@ -198,11 +198,11 @@
       ],
       "Values": [
         {
-          "LangCode": "FR",
+          "LangCode": "fr-CA",
           "Value": "Erreur"
         },
         {
-          "LangCode": "EN",
+          "LangCode": "en-US",
           "Value": "Error"
         }
       ]
@@ -214,11 +214,11 @@
       ],
       "Values": [
         {
-          "LangCode": "FR",
+          "LangCode": "fr-CA",
           "Value": "Succès"
         },
         {
-          "LangCode": "EN",
+          "LangCode": "en-US",
           "Value": "Success"
         }
       ]
@@ -230,11 +230,11 @@
       ],
       "Values": [
         {
-          "LangCode": "FR",
+          "LangCode": "fr-CA",
           "Value": "Changements non sauvegardés"
         },
         {
-          "LangCode": "EN",
+          "LangCode": "en-US",
           "Value": "Unsaved Changes"
         }
       ]
@@ -246,11 +246,11 @@
       ],
       "Values": [
         {
-          "LangCode": "FR",
+          "LangCode": "fr-CA",
           "Value": "Fichiers récents"
         },
         {
-          "LangCode": "EN",
+          "LangCode": "en-US",
           "Value": "Recent Files"
         }
       ]
@@ -262,11 +262,11 @@
       ],
       "Values": [
         {
-          "LangCode": "FR",
+          "LangCode": "fr-CA",
           "Value": "Utilisez la barre d'outils pour créer ou ouvrir un fichier de traduction"
         },
         {
-          "LangCode": "EN",
+          "LangCode": "en-US",
           "Value": "Use the toolbar to create or open a translation file"
         }
       ]
@@ -278,11 +278,11 @@
       ],
       "Values": [
         {
-          "LangCode": "FR",
+          "LangCode": "fr-CA",
           "Value": "Gérer les langues disponibles pour les traductions"
         },
         {
-          "LangCode": "EN",
+          "LangCode": "en-US",
           "Value": "Manage the languages available for translations"
         }
       ]
@@ -294,11 +294,11 @@
       ],
       "Values": [
         {
-          "LangCode": "FR",
+          "LangCode": "fr-CA",
           "Value": "Gérer les modules utilisés dans les traductions"
         },
         {
-          "LangCode": "EN",
+          "LangCode": "en-US",
           "Value": "Manage the modules used in translations"
         }
       ]
@@ -310,11 +310,11 @@
       ],
       "Values": [
         {
-          "LangCode": "FR",
+          "LangCode": "fr-CA",
           "Value": "Nom de la traduction"
         },
         {
-          "LangCode": "EN",
+          "LangCode": "en-US",
           "Value": "Translation Name"
         }
       ]
@@ -326,11 +326,11 @@
       ],
       "Values": [
         {
-          "LangCode": "FR",
+          "LangCode": "fr-CA",
           "Value": "Modules"
         },
         {
-          "LangCode": "EN",
+          "LangCode": "en-US",
           "Value": "Modules"
         }
       ]
@@ -342,11 +342,11 @@
       ],
       "Values": [
         {
-          "LangCode": "FR",
+          "LangCode": "fr-CA",
           "Value": "Modules sélectionnés :"
         },
         {
-          "LangCode": "EN",
+          "LangCode": "en-US",
           "Value": "Selected Modules:"
         }
       ]
@@ -358,11 +358,11 @@
       ],
       "Values": [
         {
-          "LangCode": "FR",
+          "LangCode": "fr-CA",
           "Value": "Aucun module sélectionné"
         },
         {
-          "LangCode": "EN",
+          "LangCode": "en-US",
           "Value": "No modules selected"
         }
       ]
@@ -374,11 +374,11 @@
       ],
       "Values": [
         {
-          "LangCode": "FR",
+          "LangCode": "fr-CA",
           "Value": "Valeurs"
         },
         {
-          "LangCode": "EN",
+          "LangCode": "en-US",
           "Value": "Values"
         }
       ]
@@ -390,11 +390,11 @@
       ],
       "Values": [
         {
-          "LangCode": "FR",
+          "LangCode": "fr-CA",
           "Value": "(aucune valeur)"
         },
         {
-          "LangCode": "EN",
+          "LangCode": "en-US",
           "Value": "(no values)"
         }
       ]
@@ -406,11 +406,11 @@
       ],
       "Values": [
         {
-          "LangCode": "FR",
+          "LangCode": "fr-CA",
           "Value": "Nom"
         },
         {
-          "LangCode": "EN",
+          "LangCode": "en-US",
           "Value": "Name"
         }
       ]
@@ -422,11 +422,11 @@
       ],
       "Values": [
         {
-          "LangCode": "FR",
+          "LangCode": "fr-CA",
           "Value": "Aucune traduction trouvée"
         },
         {
-          "LangCode": "EN",
+          "LangCode": "en-US",
           "Value": "No translations found"
         }
       ]
@@ -438,11 +438,11 @@
       ],
       "Values": [
         {
-          "LangCode": "FR",
+          "LangCode": "fr-CA",
           "Value": "Êtes-vous sûr de vouloir supprimer \"{name}\" ? Cette action est irréversible."
         },
         {
-          "LangCode": "EN",
+          "LangCode": "en-US",
           "Value": "Are you sure you want to delete \"{name}\"? This action cannot be undone."
         }
       ]
@@ -454,11 +454,11 @@
       ],
       "Values": [
         {
-          "LangCode": "FR",
+          "LangCode": "fr-CA",
           "Value": "Le fichier n'existe plus. Il sera supprimé de vos fichiers récents."
         },
         {
-          "LangCode": "EN",
+          "LangCode": "en-US",
           "Value": "The file no longer exists. It will be removed from your recent files."
         }
       ]
@@ -470,11 +470,11 @@
       ],
       "Values": [
         {
-          "LangCode": "FR",
+          "LangCode": "fr-CA",
           "Value": "inconnu"
         },
         {
-          "LangCode": "EN",
+          "LangCode": "en-US",
           "Value": "unknown"
         }
       ]
@@ -486,11 +486,11 @@
       ],
       "Values": [
         {
-          "LangCode": "FR",
+          "LangCode": "fr-CA",
           "Value": "Vous avez des modifications non enregistrées. Revenir à l'accueil les annulera. Continuer ?"
         },
         {
-          "LangCode": "EN",
+          "LangCode": "en-US",
           "Value": "You have unsaved changes. Going home will discard them. Continue?"
         }
       ]
@@ -502,11 +502,11 @@
       ],
       "Values": [
         {
-          "LangCode": "FR",
+          "LangCode": "fr-CA",
           "Value": "Vous avez des modifications non enregistrées. Fermer le fichier les annulera. Continuer ?"
         },
         {
-          "LangCode": "EN",
+          "LangCode": "en-US",
           "Value": "You have unsaved changes. Closing will discard them. Continue?"
         }
       ]
@@ -518,11 +518,11 @@
       ],
       "Values": [
         {
-          "LangCode": "FR",
+          "LangCode": "fr-CA",
           "Value": "Vous avez des modifications non enregistrées. Voulez-vous les enregistrer avant de quitter ?"
         },
         {
-          "LangCode": "EN",
+          "LangCode": "en-US",
           "Value": "You have unsaved changes. Do you want to save them before quitting?"
         }
       ]
@@ -534,11 +534,11 @@
       ],
       "Values": [
         {
-          "LangCode": "FR",
+          "LangCode": "fr-CA",
           "Value": "Êtes-vous sûr de vouloir quitter ?"
         },
         {
-          "LangCode": "EN",
+          "LangCode": "en-US",
           "Value": "Are you sure you want to exit?"
         }
       ]
@@ -550,11 +550,11 @@
       ],
       "Values": [
         {
-          "LangCode": "FR",
+          "LangCode": "fr-CA",
           "Value": "Gérez vos fichiers de traduction en toute simplicité"
         },
         {
-          "LangCode": "EN",
+          "LangCode": "en-US",
           "Value": "Manage your translation files with ease"
         }
       ]
@@ -566,11 +566,11 @@
       ],
       "Values": [
         {
-          "LangCode": "FR",
+          "LangCode": "fr-CA",
           "Value": "Code langue (ex: es)"
         },
         {
-          "LangCode": "EN",
+          "LangCode": "en-US",
           "Value": "Language code (e.g., es)"
         }
       ]
@@ -582,11 +582,11 @@
       ],
       "Values": [
         {
-          "LangCode": "FR",
+          "LangCode": "fr-CA",
           "Value": "Nom de la langue (ex: Espagnol)"
         },
         {
-          "LangCode": "EN",
+          "LangCode": "en-US",
           "Value": "Language name (e.g., Spanish)"
         }
       ]
@@ -598,11 +598,11 @@
       ],
       "Values": [
         {
-          "LangCode": "FR",
+          "LangCode": "fr-CA",
           "Value": "Nom du module (ex: Admin)"
         },
         {
-          "LangCode": "EN",
+          "LangCode": "en-US",
           "Value": "Module name (e.g., Admin)"
         }
       ]
@@ -614,11 +614,11 @@
       ],
       "Values": [
         {
-          "LangCode": "FR",
+          "LangCode": "fr-CA",
           "Value": "ex: HELLO_WORLD"
         },
         {
-          "LangCode": "EN",
+          "LangCode": "en-US",
           "Value": "e.g., HELLO_WORLD"
         }
       ]
@@ -630,11 +630,11 @@
       ],
       "Values": [
         {
-          "LangCode": "FR",
+          "LangCode": "fr-CA",
           "Value": "Sélectionner un module..."
         },
         {
-          "LangCode": "EN",
+          "LangCode": "en-US",
           "Value": "Select a module..."
         }
       ]
@@ -646,11 +646,11 @@
       ],
       "Values": [
         {
-          "LangCode": "FR",
+          "LangCode": "fr-CA",
           "Value": "Ou créer un nouveau module..."
         },
         {
-          "LangCode": "EN",
+          "LangCode": "en-US",
           "Value": "Or create new module..."
         }
       ]
@@ -662,11 +662,11 @@
       ],
       "Values": [
         {
-          "LangCode": "FR",
+          "LangCode": "fr-CA",
           "Value": "Valeur de la traduction"
         },
         {
-          "LangCode": "EN",
+          "LangCode": "en-US",
           "Value": "Translation value"
         }
       ]
@@ -678,11 +678,11 @@
       ],
       "Values": [
         {
-          "LangCode": "FR",
+          "LangCode": "fr-CA",
           "Value": "Rechercher par nom..."
         },
         {
-          "LangCode": "EN",
+          "LangCode": "en-US",
           "Value": "Search by name..."
         }
       ]
@@ -694,11 +694,11 @@
       ],
       "Values": [
         {
-          "LangCode": "FR",
+          "LangCode": "fr-CA",
           "Value": "Rechercher par module..."
         },
         {
-          "LangCode": "EN",
+          "LangCode": "en-US",
           "Value": "Search by module..."
         }
       ]
@@ -710,11 +710,11 @@
       ],
       "Values": [
         {
-          "LangCode": "FR",
+          "LangCode": "fr-CA",
           "Value": "Rechercher par valeur..."
         },
         {
-          "LangCode": "EN",
+          "LangCode": "en-US",
           "Value": "Search by value..."
         }
       ]
@@ -726,11 +726,11 @@
       ],
       "Values": [
         {
-          "LangCode": "FR",
+          "LangCode": "fr-CA",
           "Value": "← Retour aux traductions"
         },
         {
-          "LangCode": "EN",
+          "LangCode": "en-US",
           "Value": "← Back to Translations"
         }
       ]
@@ -742,11 +742,11 @@
       ],
       "Values": [
         {
-          "LangCode": "FR",
+          "LangCode": "fr-CA",
           "Value": "Supprimer"
         },
         {
-          "LangCode": "EN",
+          "LangCode": "en-US",
           "Value": "Remove"
         }
       ]
@@ -758,11 +758,11 @@
       ],
       "Values": [
         {
-          "LangCode": "FR",
+          "LangCode": "fr-CA",
           "Value": "Ajouter la langue"
         },
         {
-          "LangCode": "EN",
+          "LangCode": "en-US",
           "Value": "Add Language"
         }
       ]
@@ -774,11 +774,11 @@
       ],
       "Values": [
         {
-          "LangCode": "FR",
+          "LangCode": "fr-CA",
           "Value": "Ajouter le module"
         },
         {
-          "LangCode": "EN",
+          "LangCode": "en-US",
           "Value": "Add Module"
         }
       ]
@@ -790,11 +790,11 @@
       ],
       "Values": [
         {
-          "LangCode": "FR",
+          "LangCode": "fr-CA",
           "Value": "Ajouter"
         },
         {
-          "LangCode": "EN",
+          "LangCode": "en-US",
           "Value": "Add"
         }
       ]
@@ -806,11 +806,11 @@
       ],
       "Values": [
         {
-          "LangCode": "FR",
+          "LangCode": "fr-CA",
           "Value": "Renommer"
         },
         {
-          "LangCode": "EN",
+          "LangCode": "en-US",
           "Value": "Rename"
         }
       ]
@@ -822,11 +822,11 @@
       ],
       "Values": [
         {
-          "LangCode": "FR",
+          "LangCode": "fr-CA",
           "Value": "Créer"
         },
         {
-          "LangCode": "EN",
+          "LangCode": "en-US",
           "Value": "Create"
         }
       ]
@@ -838,11 +838,11 @@
       ],
       "Values": [
         {
-          "LangCode": "FR",
+          "LangCode": "fr-CA",
           "Value": "Enregistrer"
         },
         {
-          "LangCode": "EN",
+          "LangCode": "en-US",
           "Value": "Save"
         }
       ]
@@ -854,11 +854,11 @@
       ],
       "Values": [
         {
-          "LangCode": "FR",
+          "LangCode": "fr-CA",
           "Value": "Annuler"
         },
         {
-          "LangCode": "EN",
+          "LangCode": "en-US",
           "Value": "Cancel"
         }
       ]
@@ -870,11 +870,11 @@
       ],
       "Values": [
         {
-          "LangCode": "FR",
+          "LangCode": "fr-CA",
           "Value": "Ajouter une traduction"
         },
         {
-          "LangCode": "EN",
+          "LangCode": "en-US",
           "Value": "Add Translation"
         }
       ]
@@ -886,11 +886,11 @@
       ],
       "Values": [
         {
-          "LangCode": "FR",
+          "LangCode": "fr-CA",
           "Value": "Modifier"
         },
         {
-          "LangCode": "EN",
+          "LangCode": "en-US",
           "Value": "Edit"
         }
       ]
@@ -902,11 +902,11 @@
       ],
       "Values": [
         {
-          "LangCode": "FR",
+          "LangCode": "fr-CA",
           "Value": "Supprimer"
         },
         {
-          "LangCode": "EN",
+          "LangCode": "en-US",
           "Value": "Delete"
         }
       ]
@@ -918,11 +918,11 @@
       ],
       "Values": [
         {
-          "LangCode": "FR",
+          "LangCode": "fr-CA",
           "Value": "Accueil"
         },
         {
-          "LangCode": "EN",
+          "LangCode": "en-US",
           "Value": "Home"
         }
       ]
@@ -934,11 +934,11 @@
       ],
       "Values": [
         {
-          "LangCode": "FR",
+          "LangCode": "fr-CA",
           "Value": "Paramètres"
         },
         {
-          "LangCode": "EN",
+          "LangCode": "en-US",
           "Value": "Settings"
         }
       ]
@@ -950,11 +950,11 @@
       ],
       "Values": [
         {
-          "LangCode": "FR",
+          "LangCode": "fr-CA",
           "Value": "Fermer"
         },
         {
-          "LangCode": "EN",
+          "LangCode": "en-US",
           "Value": "Close"
         }
       ]
@@ -966,11 +966,11 @@
       ],
       "Values": [
         {
-          "LangCode": "FR",
+          "LangCode": "fr-CA",
           "Value": "Quitter"
         },
         {
-          "LangCode": "EN",
+          "LangCode": "en-US",
           "Value": "Quit"
         }
       ]
@@ -982,11 +982,11 @@
       ],
       "Values": [
         {
-          "LangCode": "FR",
+          "LangCode": "fr-CA",
           "Value": "Nouveau fichier"
         },
         {
-          "LangCode": "EN",
+          "LangCode": "en-US",
           "Value": "New File"
         }
       ]
@@ -998,11 +998,11 @@
       ],
       "Values": [
         {
-          "LangCode": "FR",
+          "LangCode": "fr-CA",
           "Value": "Ouvrir un fichier"
         },
         {
-          "LangCode": "EN",
+          "LangCode": "en-US",
           "Value": "Open File"
         }
       ]
@@ -1014,11 +1014,11 @@
       ],
       "Values": [
         {
-          "LangCode": "FR",
+          "LangCode": "fr-CA",
           "Value": "Le code et le nom de la langue sont requis"
         },
         {
-          "LangCode": "EN",
+          "LangCode": "en-US",
           "Value": "Language code and name are required"
         }
       ]
@@ -1030,11 +1030,11 @@
       ],
       "Values": [
         {
-          "LangCode": "FR",
+          "LangCode": "fr-CA",
           "Value": "Le code langue existe déjà"
         },
         {
-          "LangCode": "EN",
+          "LangCode": "en-US",
           "Value": "Language code already exists"
         }
       ]
@@ -1046,12 +1046,12 @@
       ],
       "Values": [
         {
-          "LangCode": "FR",
-          "Value": "Impossible de supprimer les langues par défaut (FR, EN)"
+          "LangCode": "fr-CA",
+          "Value": "Impossible de supprimer les langues par défaut (fr-CA, en-US)"
         },
         {
-          "LangCode": "EN",
-          "Value": "Cannot remove default languages (FR, EN)"
+          "LangCode": "en-US",
+          "Value": "Cannot remove default languages (fr-CA, en-US)"
         }
       ]
     },
@@ -1062,11 +1062,11 @@
       ],
       "Values": [
         {
-          "LangCode": "FR",
+          "LangCode": "fr-CA",
           "Value": "Le nom du module est requis"
         },
         {
-          "LangCode": "EN",
+          "LangCode": "en-US",
           "Value": "Module name is required"
         }
       ]
@@ -1078,11 +1078,11 @@
       ],
       "Values": [
         {
-          "LangCode": "FR",
+          "LangCode": "fr-CA",
           "Value": "Le module existe déjà"
         },
         {
-          "LangCode": "EN",
+          "LangCode": "en-US",
           "Value": "Module already exists"
         }
       ]
@@ -1094,11 +1094,11 @@
       ],
       "Values": [
         {
-          "LangCode": "FR",
+          "LangCode": "fr-CA",
           "Value": "Le nom de la traduction est requis"
         },
         {
-          "LangCode": "EN",
+          "LangCode": "en-US",
           "Value": "Translation name is required"
         }
       ]
@@ -1110,11 +1110,11 @@
       ],
       "Values": [
         {
-          "LangCode": "FR",
+          "LangCode": "fr-CA",
           "Value": "Au moins un module doit être sélectionné"
         },
         {
-          "LangCode": "EN",
+          "LangCode": "en-US",
           "Value": "At least one module must be selected"
         }
       ]
@@ -1126,11 +1126,11 @@
       ],
       "Values": [
         {
-          "LangCode": "FR",
+          "LangCode": "fr-CA",
           "Value": "Tous les codes langues et valeurs doivent être remplis"
         },
         {
-          "LangCode": "EN",
+          "LangCode": "en-US",
           "Value": "All language codes and values must be filled"
         }
       ]
@@ -1142,11 +1142,11 @@
       ],
       "Values": [
         {
-          "LangCode": "FR",
+          "LangCode": "fr-CA",
           "Value": "Échec de l'ouverture du fichier"
         },
         {
-          "LangCode": "EN",
+          "LangCode": "en-US",
           "Value": "Failed to open file"
         }
       ]
@@ -1158,11 +1158,11 @@
       ],
       "Values": [
         {
-          "LangCode": "FR",
+          "LangCode": "fr-CA",
           "Value": "Échec de l'enregistrement du fichier"
         },
         {
-          "LangCode": "EN",
+          "LangCode": "en-US",
           "Value": "Failed to save file"
         }
       ]
@@ -1174,11 +1174,11 @@
       ],
       "Values": [
         {
-          "LangCode": "FR",
+          "LangCode": "fr-CA",
           "Value": "Gestionnaire de Localisation"
         },
         {
-          "LangCode": "EN",
+          "LangCode": "en-US",
           "Value": "Localization Manager"
         }
       ]
@@ -1190,11 +1190,11 @@
       ],
       "Values": [
         {
-          "LangCode": "FR",
+          "LangCode": "fr-CA",
           "Value": "Langue"
         },
         {
-          "LangCode": "EN",
+          "LangCode": "en-US",
           "Value": "Language"
         }
       ]
@@ -1206,11 +1206,11 @@
       ],
       "Values": [
         {
-          "LangCode": "FR",
+          "LangCode": "fr-CA",
           "Value": "Bienvenue dans l'éditeur de localisation"
         },
         {
-          "LangCode": "EN",
+          "LangCode": "en-US",
           "Value": "Welcome to the localization editor"
         }
       ]

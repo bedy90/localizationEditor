@@ -2,7 +2,6 @@
 import { ref, computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useTranslationStore } from '../store/translationStore';
-import { LanguageCode } from '../models/translation';
 
 const { t } = useI18n();
 const translationStore = useTranslationStore();
@@ -16,9 +15,12 @@ const showFlagPicker = ref(false);
 const renamingModule = ref('');
 const renameValue = ref('');
 
+const renamingLanguage = ref('');
+const renameLangValue = ref('');
+
 const commonFlags = [
-  '🇫🇷', '🇬🇧', '🇺🇸', '🇩🇪', '🇮🇹', '🇪🇸', '🇵🇹', '🇳🇱', '🇧🇪', '🇨🇭',
-  '🇨🇦', '🇯🇵', '🇰🇷', '🇨🇳', '🇷🇺', '🇧🇷', '🇲🇽', '🇮🇳', '🇦🇺', '🇹🇷',
+  '🇨🇦', '🇺🇸', '🇫🇷', '🇬🇧', '🇩🇪', '🇮🇹', '🇪🇸', '🇵🇹', '🇳🇱', '🇧🇪', '🇨🇭',
+  '🇯🇵', '🇰🇷', '🇨🇳', '🇷🇺', '🇧🇷', '🇲🇽', '🇮🇳', '🇦🇺', '🇹🇷',
   '🇵🇱', '🇸🇪', '🇳🇴', '🇩🇰', '🇫🇮', '🇮🇪', '🇦🇹', '🇬🇷', '🇨🇿', '🇭🇺',
 ];
 
@@ -54,12 +56,40 @@ function addLanguage() {
 }
 
 function removeLanguage(code: string) {
-  if (code === LanguageCode.FR || code === LanguageCode.EN) {
+  const c = code.toLowerCase();
+  if (c === 'fr-ca' || c === 'en-us') {
     window.api.dialog.error(t('titleError'), t('errCannotRemoveDefaultLang'));
     return;
   }
 
   translationStore.removeAvailableLanguage(code);
+}
+
+function startRenameLanguage(langCode: string) {
+  renamingLanguage.value = langCode;
+  renameLangValue.value = langCode;
+}
+
+function confirmRenameLanguage(oldCode: string) {
+  const newCode = renameLangValue.value.trim();
+  if (!newCode) {
+    window.api.dialog.error(t('titleError'), t('errLangRequired'));
+    return;
+  }
+  if (newCode !== oldCode && translationStore.availableLanguages.some(l => l.code === newCode)) {
+    window.api.dialog.error(t('titleError'), t('errLangExists'));
+    return;
+  }
+  if (newCode !== oldCode) {
+    translationStore.renameLanguage(oldCode, newCode);
+  }
+  renamingLanguage.value = '';
+  renameLangValue.value = '';
+}
+
+function cancelRenameLang() {
+  renamingLanguage.value = '';
+  renameLangValue.value = '';
 }
 
 function addModule() {
@@ -143,21 +173,53 @@ function cancelRename() {
             :key="lang.code"
             class="language-item"
           >
-            <div class="language-info">
-              <span
-                v-if="lang.flag"
-                class="flag"
-              >{{ lang.flag }}</span>
-              <span class="code">{{ lang.code }}</span>
-              <span class="name">{{ lang.name }}</span>
-            </div>
-            <button
-              :disabled="lang.code === 'fr' || lang.code === 'en'"
-              class="remove-btn"
-              @click="removeLanguage(lang.code)"
-            >
-              {{ t('btnRemove') }}
-            </button>
+            <template v-if="renamingLanguage === lang.code">
+              <div class="rename-form">
+                <input
+                  v-model="renameLangValue"
+                  type="text"
+                  @keyup.enter="confirmRenameLanguage(lang.code)"
+                  @keyup.esc="cancelRenameLang"
+                >
+                <button
+                  class="confirm-btn"
+                  @click="confirmRenameLanguage(lang.code)"
+                >
+                  ✓
+                </button>
+                <button
+                  class="cancel-btn"
+                  @click="cancelRenameLang"
+                >
+                  ✕
+                </button>
+              </div>
+            </template>
+            <template v-else>
+              <div class="language-info">
+                <span
+                  v-if="lang.flag"
+                  class="flag"
+                >{{ lang.flag }}</span>
+                <span class="code">{{ lang.code }}</span>
+                <span class="name">{{ lang.name }}</span>
+              </div>
+              <div class="module-actions">
+                <button
+                  class="rename-btn"
+                  @click="startRenameLanguage(lang.code)"
+                >
+                  {{ t('btnRename') }}
+                </button>
+                <button
+                  :disabled="lang.code.toLowerCase() === 'fr-ca' || lang.code.toLowerCase() === 'en-us'"
+                  class="remove-btn"
+                  @click="removeLanguage(lang.code)"
+                >
+                  {{ t('btnRemove') }}
+                </button>
+              </div>
+            </template>
           </div>
         </div>
 
@@ -168,7 +230,6 @@ function cancelRename() {
               v-model="newLanguageCode"
               type="text"
               :placeholder="t('phLangCode')"
-              maxlength="5"
             >
             <input
               v-model="newLanguageName"

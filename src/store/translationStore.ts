@@ -139,11 +139,11 @@ export const useTranslationStore = defineStore('translation', {
     },
 
     initializeProjectSettings() {
-      // When loading a file without metadata, default to FR + EN only
+      // When loading a file without metadata, default to fr-CA + en-US
       if (this.availableLanguages.length === 0) {
         this.availableLanguages = [
-          { code: 'FR', name: 'Français', flag: '🇫🇷' },
-          { code: 'EN', name: 'Anglais', flag: '🇬🇧' },
+          { code: 'fr-CA', name: 'Français (Canada)', flag: '🇨🇦' },
+          { code: 'en-US', name: 'Anglais (États-Unis)', flag: '🇺🇸' },
         ];
       }
       // Do NOT initialize modules - leave empty for user to add as needed
@@ -207,6 +207,22 @@ export const useTranslationStore = defineStore('translation', {
         }
       });
       this.updateModules();
+      this.isDirty = true;
+    },
+
+    renameLanguage(oldCode: string, newCode: string) {
+      // Update in availableLanguages
+      const lang = this.availableLanguages.find(l => l.code === oldCode);
+      if (lang) {
+        lang.code = newCode;
+      }
+      // Cascade to all translations values
+      this.translations.forEach(translation => {
+        const val = translation.Values.find(v => v.LangCode === oldCode);
+        if (val) {
+          val.LangCode = newCode;
+        }
+      });
       this.isDirty = true;
     },
 

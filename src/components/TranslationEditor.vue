@@ -2,7 +2,7 @@
 import { ref, computed, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useTranslationStore } from '../store/translationStore';
-import { LanguageCode, TranslationValue } from '../models/translation';
+import { TranslationValue } from '../models/translation';
 
 const { t } = useI18n();
 const translationStore = useTranslationStore();
@@ -12,8 +12,8 @@ const selectedModules = ref<string[]>([]);
 const selectedModule = ref('');
 const newModuleName = ref('');
 const values = ref<TranslationValue[]>([
-  { LangCode: LanguageCode.FR, Value: '' },
-  { LangCode: LanguageCode.EN, Value: '' },
+  { LangCode: 'fr-CA', Value: '' },
+  { LangCode: 'en-US', Value: '' },
 ]);
 
 const availableModules = computed(() => {
