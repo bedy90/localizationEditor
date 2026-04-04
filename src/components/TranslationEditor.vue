@@ -2,7 +2,7 @@
 import { ref, computed, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useTranslationStore } from '../store/translationStore';
-import { LanguageCode, TranslationValue } from '../models/translation';
+import { TranslationValue } from '../models/translation';
 
 const { t } = useI18n();
 const translationStore = useTranslationStore();
@@ -12,8 +12,8 @@ const selectedModules = ref<string[]>([]);
 const selectedModule = ref('');
 const newModuleName = ref('');
 const values = ref<TranslationValue[]>([
-  { LangCode: LanguageCode.FR, Value: '' },
-  { LangCode: LanguageCode.EN, Value: '' },
+  { LangCode: 'fr-CA', Value: '' },
+  { LangCode: 'en-US', Value: '' },
 ]);
 
 const availableModules = computed(() => {
@@ -32,7 +32,15 @@ watch(
       const translation = translationStore.translations[translationStore.editingIndex];
       name.value = translation.Name;
       selectedModules.value = [...translation.Modules];
-      values.value = translation.Values.map(v => ({ ...v }));
+
+      // Ensure we have all current available languages, even if the translation didn't have them
+      values.value = translationStore.availableLanguages.map(lang => {
+        const existingValue = translation.Values.find(v => v.LangCode === lang.code);
+        return {
+          LangCode: lang.code,
+          Value: existingValue ? existingValue.Value : '',
+        };
+      });
     } else if (show) {
       // Reset for new translation - initialize with all available project languages
       name.value = '';
@@ -203,11 +211,7 @@ function cancel() {
             class="value-row"
           >
             <div class="lang-label">
-              <span v-if="value.LangCode">{{
-                translationStore.availableLanguages.find(l => l.code === value.LangCode)?.flag
-              }} {{
-                translationStore.availableLanguages.find(l => l.code === value.LangCode)?.name
-              }} ({{ value.LangCode }})</span>
+              <span v-if="value.LangCode">{{ value.LangCode }}</span>
             </div>
             <input
               v-model="value.Value"

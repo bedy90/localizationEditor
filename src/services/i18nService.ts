@@ -7,14 +7,30 @@ export class I18nService {
   static convertToMessages(data: TranslationFile): Record<string, Record<string, string>> {
     const messages: Record<string, Record<string, string>> = {};
 
+    if (!data || !data.translations) {
+      console.warn('I18nService: Invalid translation data format');
+      return messages;
+    }
+
     data.translations.forEach(translation => {
       const key = translation.Name;
       translation.Values.forEach(val => {
+        if (!val.LangCode) return;
         const lang = val.LangCode.toLowerCase();
+
         if (!messages[lang]) {
           messages[lang] = {};
         }
         messages[lang][key] = val.Value;
+
+        // Also add base language as alias (e.g. fr-ca -> fr)
+        const baseLang = lang.split('-')[0];
+        if (!messages[baseLang]) {
+          messages[baseLang] = {};
+        }
+        if (!messages[baseLang][key]) {
+          messages[baseLang][key] = val.Value;
+        }
       });
     });
 
@@ -28,8 +44,8 @@ export class I18nService {
     return {
       _metadata: {
         supportedLanguages: [
-          { code: 'FR', name: 'Français' },
-          { code: 'EN', name: 'English' },
+          { code: 'fr-CA', name: 'Français (Canada)' },
+          { code: 'en-US', name: 'Anglais (États-Unis)' },
         ],
         availableModules: ['App'],
       },
@@ -38,28 +54,35 @@ export class I18nService {
           Name: 'appTitle',
           Modules: ['App'],
           Values: [
-            { LangCode: 'FR', Value: 'Gestionnaire de Localisation' },
-            { LangCode: 'EN', Value: 'Localization Manager' },
+            { LangCode: 'fr-CA', Value: 'Gestionnaire de Localisation' },
+            { LangCode: 'en-US', Value: 'Localization Manager' },
           ],
         },
         {
           Name: 'appLanguage',
           Modules: ['App'],
           Values: [
-            { LangCode: 'FR', Value: 'Langue' },
-            { LangCode: 'EN', Value: 'Language' },
+            { LangCode: 'fr-CA', Value: 'Langue' },
+            { LangCode: 'en-US', Value: 'Language' },
           ],
         },
         {
           Name: 'appWelcome',
           Modules: ['App'],
           Values: [
-            { LangCode: 'FR', Value: 'Bienvenue dans l\'éditeur de localisation' },
-            { LangCode: 'EN', Value: 'Welcome to the localization editor' },
+            { LangCode: 'fr-CA', Value: 'Bienvenue dans l\'éditeur de localisation' },
+            { LangCode: 'en-US', Value: 'Welcome to the localization editor' },
+          ],
+        },
+        {
+          Name: 'lblManageEase',
+          Modules: ['App'],
+          Values: [
+            { LangCode: 'fr-CA', Value: 'Gérez vos fichiers de traduction en toute simplicité' },
+            { LangCode: 'en-US', Value: 'Manage your translation files with ease' },
           ],
         },
       ],
     };
   }
 }
-

@@ -21,8 +21,8 @@ async function newFile() {
   translationStore.reset();
   // Initialize with FR and EN as default languages for new file
   translationStore.availableLanguages = [
-    { code: 'FR', name: 'Français', flag: '🇫🇷' },
-    { code: 'EN', name: 'Anglais', flag: '🇬🇧' },
+    { code: 'fr-CA', name: 'Français (Canada)', flag: '🇨🇦' },
+    { code: 'en-US', name: 'Anglais (États-Unis)', flag: '🇺🇸' },
   ];
   translationStore.filePath = 'new';
   translationStore.isNewFile = true;

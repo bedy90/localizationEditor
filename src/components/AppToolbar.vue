@@ -38,7 +38,7 @@ async function saveFile() {
         appStore.addToHistory(filePathToUse, fileName);
       }
 
-      await window.api.dialog.alert(t('titleSuccess'), t('titleSuccess')); // Success is both title and message here, maybe add a message?
+      await window.api.dialog.alert(t('titleSuccess'), t('msgSaveSuccessfull')); // Success is both title and message here, maybe add a message?
     }
   } catch (error) {
     console.error('Error saving file:', error);
@@ -91,7 +91,7 @@ async function quitApp() {
     }
   } else {
     confirmed = await window.api.dialog.confirm(
-      t('titleUnsavedChanges'), // Using unsaved changes title or app title? Let's use app title or generic confirm
+      t('appTitle'),
       t('lblQuitConfirmDesc'),
     );
   }
@@ -155,11 +155,11 @@ async function quitApp() {
           id="lang"
           v-model="locale"
         >
-          <option value="fr">
-            FR
+          <option value="fr-ca">
+            fr-CA
           </option>
-          <option value="en">
-            EN
+          <option value="en-us">
+            en-US
           </option>
         </select>
       </div>
@@ -172,4 +172,4 @@ async function quitApp() {
   </div>
 </template>
 
-<style scoped src="../assets/styles/app-toolbar.css"></style>
+<style scoped src="../assets/styles/app-toolbar.css"></style>
