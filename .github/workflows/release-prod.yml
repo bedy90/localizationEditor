@@ -25,6 +25,8 @@ jobs:
   release:
     name: 📦 Build & Publish Release
     runs-on: windows-latest
+    env:
+      FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
     if: github.event.inputs.confirm == 'OUI' # Sécurité supplémentaire
 
     steps:
@@ -39,12 +41,12 @@ jobs:
           Write-Host "✅ Validation réussie : Exécution sur la branche 'prod'."
 
       - name: 📥 Checkout du code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           fetch-depth: 0
 
       - name: 🟢 Setup Node.js 22.x
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v6
         with:
           node-version: "22.x"
           cache: "npm"

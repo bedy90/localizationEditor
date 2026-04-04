@@ -15,15 +15,19 @@ jobs:
   security-and-quality:
     name: 🛡️ Sécurité & Qualité
     uses: bedy90/shared-workflows/.github/workflows/pr-analysis.yml@dev
+    with:
+      gitleaks_license: ${{ secrets.GITLEAKS_LICENSE }}
     secrets: inherit
 
   # 2. Validation de la version dans package.json
   check-version:
     name: 🚩 Validation de la version
     runs-on: ubuntu-latest
+    env:
+      FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
     steps:
       - name: 📥 Checkout du code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           fetch-depth: 0
 
