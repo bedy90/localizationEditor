@@ -21,4 +21,9 @@ export default defineConfig({
     }),
     renderer(),
   ],
+  server: {
+    watch: {
+      ignored: ['**/src/assets/locales/**'],
+    },
+  },
 });

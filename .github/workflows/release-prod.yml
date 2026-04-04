@@ -7,9 +7,19 @@ on:
         description: 'Tapez "OUI" pour confirmer la release'
         required: true
         default: 'NON'
+      custom_patchnote:
+        description: 'Patchnote personnalisé (laisser vide pour utiliser le dernier PR)'
+        required: false
+        default: ''
+      include_details:
+        description: 'Inclure IDs de commits et WorkItems'
+        type: boolean
+        required: true
+        default: true
 
 permissions:
   contents: write
+  pull-requests: read
 
 jobs:
   release:
@@ -68,6 +78,58 @@ jobs:
           git push origin $tag
           Write-Host "✅ Tag '$tag' créé et poussé."
 
+      - name: 📝 Récupération du Patchnote (last PR)
+        id: patchnote
+        shell: pwsh
+        run: |
+          $customNote = "${{ github.event.inputs.custom_patchnote }}"
+          $includeDetails = "${{ github.event.inputs.include_details }}" -eq "true"
+          
+          if ($customNote -ne "") {
+            $finalNote = "## 📝 Patchnote`n$customNote"
+          } else {
+            # Récupérer le dernier PR mergé vers "prod"
+            $prJson = gh pr list --base prod --state merged --limit 1 --json number,title,body | ConvertFrom-Json
+            if ($null -eq $prJson -or $prJson.Count -eq 0) {
+              $finalNote = "## 🚀 Release ${{ steps.version.outputs.TAG }}`nGénérée manuellement."
+            } else {
+              $prNumber = $prJson[0].number
+              $prTitle = $prJson[0].title
+              $prBody = $prJson[0].body
+              $finalNote = "## 🚀 Release ${{ steps.version.outputs.TAG }}`n### 📦 $prTitle`n$prBody"
+              
+              if ($includeDetails) {
+                 # Récupération détaillée (commits + WorkItems via regex)
+                 $prExtended = gh pr view $prNumber --json commits | ConvertFrom-Json
+                 $allText = $prTitle + " " + $prBody
+                 
+                 # Regex pour extraire les #12345 (GitHub/Azure)
+                 $matches = [regex]::Matches($allText, "(?<=^|\s|\[|PR-)#(\d+)")
+                 $workItems = $matches | ForEach-Object { "#$($_.Groups[1].Value)" } | Select-Object -Unique
+                 
+                 if ($workItems) {
+                     $finalNote += "`n`n#### 🔗 WorkItems`n" + ($workItems -join ", ")
+                 }
+                 
+                 if ($prExtended.commits) {
+                     $finalNote += "`n`n#### 🛠️ Commits`n"
+                     foreach ($c in $prExtended.commits) {
+                         $shortSha = $c.oid.Substring(0, 7)
+                         $finalNote += "- ``$shortSha`` : $($c.messageHeadline)`n"
+                     }
+                 }
+              }
+            }
+          }
+          # Échappement pour GITHUB_OUTPUT (cas multiligne)
+          $finalNote = $finalNote -replace '`r', ''
+          $EOF = [System.Guid]::NewGuid().ToString()
+          echo "BODY<<$EOF" >> $env:GITHUB_OUTPUT
+          echo "$finalNote" >> $env:GITHUB_OUTPUT
+          echo "$EOF" >> $env:GITHUB_OUTPUT
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
       - name: 🚀 Création de la GitHub Release
         uses: softprops/action-gh-release@v2
         with:
@@ -75,9 +137,7 @@ jobs:
           name:       "Release ${{ steps.version.outputs.TAG }}"
           draft:      false
           prerelease: false
-          body: |
-            ## 🚀 Release ${{ steps.version.outputs.TAG }}
-            Générée manuellement après validation.
+          body: ${{ steps.patchnote.outputs.BODY }}
           files: release/${{ steps.version.outputs.VERSION }}/*.exe
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

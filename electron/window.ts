@@ -9,9 +9,9 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 export function createWindow() {
 
   const win = new BrowserWindow({
-    width: 960,
+    width: 1000,
     height: 750,
-    minWidth: 980,
+    minWidth: 985,
     minHeight: 700,
     autoHideMenuBar: true,
     icon: path.join(process.env.VITE_PUBLIC!, 'electron-vite.svg'),

@@ -7,8 +7,8 @@ const messages = I18nService.convertToMessages(appTranslations as unknown as Tra
 
 const i18n = createI18n({
   legacy: false, // use Composition API
-  locale: 'fr', // default locale
-  fallbackLocale: 'en',
+  locale: 'fr-ca', // default locale
+  fallbackLocale: 'en-us',
   messages,
 });
 

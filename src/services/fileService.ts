@@ -1,5 +1,15 @@
 import { Translation, TranslationValue, ProjectMetadata } from '../models/translation';
 
+const MIGRATION_MAP: Record<string, string> = {
+  'FR': 'fr-CA',
+  'FR-FR': 'fr-FR',
+  'FR-CA': 'fr-CA',
+  'EN': 'en-US',
+  'US': 'en-US',
+  'EN-US': 'en-US',
+  'EN-CA': 'en-CA',
+};
+
 export class FileService {
   /**
    * Parse JSON file content and generate metadata if missing
@@ -26,7 +36,45 @@ export class FileService {
       metadata = this.generateMetadata(translations);
     }
 
+    // Apply migration to RFC 5646
+    this.migrateToRFC5646(translations, metadata);
+
     return { translations, metadata };
+  }
+
+  /**
+   * Migrate language codes to RFC 5646
+   */
+  private static migrateToRFC5646(translations: Translation[], metadata?: ProjectMetadata) {
+    const migrate = (code: string) => {
+      const upper = code.toUpperCase();
+      return MIGRATION_MAP[upper] || code;
+    };
+
+    if (metadata?.supportedLanguages) {
+      metadata.supportedLanguages.forEach(lang => {
+        lang.code = migrate(lang.code);
+      });
+    }
+
+    translations.forEach(t => {
+      t.Values.forEach(v => {
+        v.LangCode = migrate(v.LangCode);
+      });
+      // After migration, we might have new duplicates (e.g. FR and FR-FR both becoming fr-FR)
+      t.Values = this.deduplicateValues(t.Values);
+    });
+  }
+
+  /**
+   * Deduplicate translation values by LangCode (keep last value)
+   */
+  private static deduplicateValues(values: TranslationValue[]): TranslationValue[] {
+    const uniqueValues = new Map<string, TranslationValue>();
+    values.forEach(v => {
+      uniqueValues.set(v.LangCode, v);
+    });
+    return Array.from(uniqueValues.values());
   }
 
   /**
@@ -41,29 +89,25 @@ export class FileService {
     translations.forEach(translation => {
       translation.Values.forEach(value => {
         if (value.LangCode) {
-          langCodesToUse.add(value.LangCode.toUpperCase());
+          langCodesToUse.add(value.LangCode);
         }
       });
     });
 
     // Define language display names
-    const languageNames: { [key: string]: string } = {
-      FR: 'Français',
-      EN: 'Anglais',
-      ES: 'Español',
-      DE: 'Deutsch',
-      IT: 'Italiano',
-      PT: 'Português',
-      NL: 'Nederlands',
-      RU: 'Русский',
-      JA: '日本語',
-      ZH: '中文',
+    const languageNames: Record<string, string> = {
+      'fr-CA': 'Français (Canada)',
+      'fr-FR': 'Français (France)',
+      'en-US': 'Anglais (États-Unis)',
+      'en-CA': 'Anglais (Canada)',
+      'es-ES': 'Español (Espagne)',
+      'de-DE': 'Deutsch (Allemagne)',
     };
 
-    // If no languages found, default to FR and EN
+    // If no languages found, default to fr-CA and en-US
     if (langCodesToUse.size === 0) {
-      langCodesToUse.add('FR');
-      langCodesToUse.add('EN');
+      langCodesToUse.add('fr-CA');
+      langCodesToUse.add('en-US');
     }
 
     // Create supported languages list based on what's used
@@ -148,7 +192,7 @@ export class FileService {
     const newTranslation: Translation = {
       Name: name,
       Modules: modules,
-      Values: values,
+      Values: this.deduplicateValues(values),
     };
     const newTranslations = [...translations, newTranslation];
     return newTranslations.sort((a, b) => a.Name.localeCompare(b.Name));
@@ -168,7 +212,7 @@ export class FileService {
     updated[index] = {
       Name: name,
       Modules: modules,
-      Values: values,
+      Values: this.deduplicateValues(values),
     };
     return updated.sort((a, b) => a.Name.localeCompare(b.Name));
   }
@@ -178,6 +222,16 @@ export class FileService {
    */
   static deleteTranslation(translations: Translation[], index: number): Translation[] {
     return translations.filter((_, i) => i !== index);
+  }
+
+  /**
+   * Remove a language and its associated values from all translations
+   */
+  static removeLanguage(translations: Translation[], code: string): Translation[] {
+    return translations.map(t => ({
+      ...t,
+      Values: t.Values.filter(v => v.LangCode !== code),
+    }));
   }
 
   /**
