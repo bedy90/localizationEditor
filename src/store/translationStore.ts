@@ -16,7 +16,7 @@ export const useTranslationStore = defineStore('translation', {
       value: '',
     },
     allModules: [] as string[],
-    availableLanguages: [] as { code: string; name: string; flag?: string }[],
+    availableLanguages: [] as { code: string; name: string }[],
     availableModules: [] as string[],
     showEditor: false,
     editingIndex: -1, // -1 for new translation
@@ -51,7 +51,11 @@ export const useTranslationStore = defineStore('translation', {
 
         // Load metadata if available, otherwise initialize defaults
         if (result.metadata) {
-          this.availableLanguages = result.metadata.supportedLanguages;
+          // Clean metadata: Remove any existing 'flag' properties
+          this.availableLanguages = result.metadata.supportedLanguages.map(lang => ({
+            code: lang.code,
+            name: lang.name,
+          }));
           this.availableModules = result.metadata.availableModules;
         } else {
           this.initializeProjectSettings();
@@ -142,8 +146,8 @@ export const useTranslationStore = defineStore('translation', {
       // When loading a file without metadata, default to fr-CA + en-US
       if (this.availableLanguages.length === 0) {
         this.availableLanguages = [
-          { code: 'fr-CA', name: 'Français (Canada)', flag: '🇨🇦' },
-          { code: 'en-US', name: 'Anglais (États-Unis)', flag: '🇺🇸' },
+          { code: 'fr-CA', name: 'Français (Canada)' },
+          { code: 'en-US', name: 'Anglais (États-Unis)' },
         ];
       }
       // Do NOT initialize modules - leave empty for user to add as needed
@@ -169,15 +173,46 @@ export const useTranslationStore = defineStore('translation', {
     },
 
     // Project settings management
-    addAvailableLanguage(code: string, name: string, flag?: string) {
+    addAvailableLanguage(code: string, name: string, sourceLangCode?: string) {
       if (!this.availableLanguages.some(lang => lang.code === code)) {
-        this.availableLanguages.push({ code, name, flag });
+        this.availableLanguages.push({ code, name });
+
+        // Clone values if requested
+        if (sourceLangCode) {
+          this.translations.forEach(translation => {
+            // First, ensure we don't have this code already in Values for some reason
+            translation.Values = translation.Values.filter(v => v.LangCode !== code);
+
+            const sourceVal = translation.Values.find(v => v.LangCode === sourceLangCode);
+            if (sourceVal) {
+              translation.Values.push({
+                LangCode: code,
+                Value: sourceVal.Value,
+              });
+            } else {
+              // Ensure entry is present even if source was missing
+              translation.Values.push({
+                LangCode: code,
+                Value: '',
+              });
+            }
+          });
+        }
+
         this.isDirty = true;
       }
     },
 
     removeAvailableLanguage(code: string) {
+      if (this.availableLanguages.length <= 1) {
+        return; // Safety check - handled by UI as well
+      }
+
       this.availableLanguages = this.availableLanguages.filter(lang => lang.code !== code);
+
+      // Cascade: remove all values associated with this language
+      this.translations = FileService.removeLanguage(this.translations, code);
+
       this.isDirty = true;
     },
 
@@ -224,6 +259,14 @@ export const useTranslationStore = defineStore('translation', {
         }
       });
       this.isDirty = true;
+    },
+
+    updateLanguageMetadata(code: string, newName: string) {
+      const lang = this.availableLanguages.find(l => l.code === code);
+      if (lang) {
+        lang.name = newName;
+        this.isDirty = true;
+      }
     },
 
     openSettings() {

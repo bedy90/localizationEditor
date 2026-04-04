@@ -61,7 +61,20 @@ export class FileService {
       t.Values.forEach(v => {
         v.LangCode = migrate(v.LangCode);
       });
+      // After migration, we might have new duplicates (e.g. FR and FR-FR both becoming fr-FR)
+      t.Values = this.deduplicateValues(t.Values);
     });
+  }
+
+  /**
+   * Deduplicate translation values by LangCode (keep last value)
+   */
+  private static deduplicateValues(values: TranslationValue[]): TranslationValue[] {
+    const uniqueValues = new Map<string, TranslationValue>();
+    values.forEach(v => {
+      uniqueValues.set(v.LangCode, v);
+    });
+    return Array.from(uniqueValues.values());
   }
 
   /**
@@ -179,7 +192,7 @@ export class FileService {
     const newTranslation: Translation = {
       Name: name,
       Modules: modules,
-      Values: values,
+      Values: this.deduplicateValues(values),
     };
     const newTranslations = [...translations, newTranslation];
     return newTranslations.sort((a, b) => a.Name.localeCompare(b.Name));
@@ -199,7 +212,7 @@ export class FileService {
     updated[index] = {
       Name: name,
       Modules: modules,
-      Values: values,
+      Values: this.deduplicateValues(values),
     };
     return updated.sort((a, b) => a.Name.localeCompare(b.Name));
   }
@@ -209,6 +222,16 @@ export class FileService {
    */
   static deleteTranslation(translations: Translation[], index: number): Translation[] {
     return translations.filter((_, i) => i !== index);
+  }
+
+  /**
+   * Remove a language and its associated values from all translations
+   */
+  static removeLanguage(translations: Translation[], code: string): Translation[] {
+    return translations.map(t => ({
+      ...t,
+      Values: t.Values.filter(v => v.LangCode !== code),
+    }));
   }
 
   /**

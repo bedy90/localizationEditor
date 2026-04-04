@@ -32,7 +32,15 @@ watch(
       const translation = translationStore.translations[translationStore.editingIndex];
       name.value = translation.Name;
       selectedModules.value = [...translation.Modules];
-      values.value = translation.Values.map(v => ({ ...v }));
+
+      // Ensure we have all current available languages, even if the translation didn't have them
+      values.value = translationStore.availableLanguages.map(lang => {
+        const existingValue = translation.Values.find(v => v.LangCode === lang.code);
+        return {
+          LangCode: lang.code,
+          Value: existingValue ? existingValue.Value : '',
+        };
+      });
     } else if (show) {
       // Reset for new translation - initialize with all available project languages
       name.value = '';
@@ -203,11 +211,7 @@ function cancel() {
             class="value-row"
           >
             <div class="lang-label">
-              <span v-if="value.LangCode">{{
-                translationStore.availableLanguages.find(l => l.code === value.LangCode)?.flag
-              }} {{
-                translationStore.availableLanguages.find(l => l.code === value.LangCode)?.name
-              }} ({{ value.LangCode }})</span>
+              <span v-if="value.LangCode">{{ value.LangCode }}</span>
             </div>
             <input
               v-model="value.Value"

@@ -5,7 +5,7 @@
   background: var(--body-background-color);
 }
 
-.settings-header {
+.panel-header {
   display: flex;
   align-items: center;
   gap: 1rem;
@@ -54,7 +54,7 @@
   color: var(--heading-color);
 }
 
-.section-description {
+.section-desc {
   color: var(--muted-color);
   margin-bottom: 1.5rem;
 }
@@ -124,9 +124,28 @@
 
 .rename-form {
   display: flex;
-  gap: 0.4rem;
+  gap: 0.5rem;
   align-items: center;
   flex: 1;
+}
+
+.code-readonly {
+  font-weight: 700;
+  color: var(--muted-color);
+  background: rgba(0, 0, 0, 0.1);
+  padding: 0.2rem 0.5rem;
+  border-radius: 0.2rem;
+  font-family: monospace;
+  min-width: 60px;
+  text-align: center;
+}
+
+.small-flag-picker select {
+  padding: 0.2rem;
+  border: 1px solid var(--border-color);
+  border-radius: 0.25rem;
+  background: var(--form-element-background-color);
+  color: var(--form-element-color);
 }
 
 .rename-form input {
@@ -179,26 +198,33 @@
   cursor: not-allowed;
 }
 
-.add-language,
-.add-module {
+.add-new-form {
   border-top: 1px solid var(--border-color);
   padding-top: 1.5rem;
 }
 
-.add-language h3,
-.add-module h3 {
+.add-new-form h4 {
   margin: 0 0 1rem 0;
   font-size: 1rem;
   color: var(--heading-color);
 }
 
-.add-form {
+.form-row {
   display: flex;
   gap: 0.5rem;
   align-items: center;
 }
 
-.add-form input {
+.lang-select {
+  padding: 0.5rem;
+  border: 1px solid var(--border-color);
+  border-radius: 0.25rem;
+  background: var(--form-element-background-color);
+  color: var(--form-element-color);
+  min-width: 150px;
+}
+
+.form-row input {
   padding: 0.5rem;
   border: 1px solid var(--border-color);
   border-radius: 0.25rem;
@@ -264,7 +290,7 @@ html[data-theme="dark"] .emoji-picker {
   background: var(--button-hover-background-color);
 }
 
-.add-btn {
+button.primary {
   padding: 0.5rem 1rem;
   border: 1px solid var(--border-color);
   border-radius: 0.25rem;
@@ -272,11 +298,90 @@ html[data-theme="dark"] .emoji-picker {
   color: white;
   cursor: pointer;
   transition: background-color 0.2s;
+  white-space: nowrap;
 }
 
-.add-btn:hover {
+button.primary:hover {
   background: var(--link-color);
   opacity: 0.8;
+}
+
+.clone-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 3000;
+  backdrop-filter: blur(4px);
+}
+
+.clone-modal {
+  background: #2c2c2c; /* Slightly lighter than overlay */
+  padding: 2rem;
+  border-radius: 0.75rem;
+  border: 1px solid #444;
+  width: 90%;
+  max-width: 450px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.clone-modal h4 {
+  margin: 0;
+  font-size: 1.25rem;
+  color: #fff;
+}
+
+.clone-modal p {
+  margin: 0;
+  color: #ccc;
+  font-size: 0.95rem;
+}
+
+.clone-modal select {
+  padding: 0.75rem;
+  border-radius: 0.4rem;
+  border: 1px solid #555;
+  background: #1a1a1a;
+  color: #fff;
+  font-size: 1rem;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+
+.modal-actions button {
+  padding: 0.6rem 1.2rem;
+  border-radius: 0.4rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid var(--border-color);
+}
+
+.modal-actions button.primary {
+  background: var(--link-color);
+  color: white;
+  border-color: var(--link-color);
+}
+
+.modal-actions button.secondary {
+  background: var(--button-background-color);
+  color: var(--button-color);
+}
+
+.modal-actions button:hover {
+  opacity: 0.9;
 }
 
 /* Responsive */

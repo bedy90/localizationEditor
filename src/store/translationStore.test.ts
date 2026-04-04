@@ -59,9 +59,11 @@ describe('Translation Store - Scénarios Complets', () => {
 
     it('Settings >> Retirer une langue', () => {
       const store = useTranslationStore();
+      store.addAvailableLanguage('fr-CA', 'French');
       store.addAvailableLanguage('de-DE', 'German');
       store.removeAvailableLanguage('de-DE');
       expect(store.availableLanguages.find(l => l.code === 'de-DE')).toBeUndefined();
+      expect(store.availableLanguages).toHaveLength(1);
     });
 
     it('Settings >> Retirer en-US - Enregistrer - Ajouter en-US', () => {

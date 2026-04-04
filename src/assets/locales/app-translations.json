@@ -1,38 +1,343 @@
 {
-  "_metadata": {
-    "supportedLanguages": [
-      {
-        "code": "fr-CA",
-        "name": "Français (Canada)"
-      },
-      {
-        "code": "en-US",
-        "name": "Anglais (États-Unis)"
-      }
-    ],
-    "availableModules": [
-      "App"
-    ]
-  },
   "translations": [
     {
-      "Name": "titleNoFileOpened",
+      "Name": "appLanguage",
       "Modules": [
         "App"
       ],
       "Values": [
         {
           "LangCode": "fr-CA",
-          "Value": "Aucun fichier ouvert"
+          "Value": "Langue"
         },
         {
           "LangCode": "en-US",
-          "Value": "No file opened"
+          "Value": "Language"
         }
       ]
     },
     {
-      "Name": "titleSettings",
+      "Name": "appTitle",
+      "Modules": [
+        "App"
+      ],
+      "Values": [
+        {
+          "LangCode": "fr-CA",
+          "Value": "Gestionnaire de Localisation"
+        },
+        {
+          "LangCode": "en-US",
+          "Value": "Localization Manager"
+        }
+      ]
+    },
+    {
+      "Name": "appWelcome",
+      "Modules": [
+        "App"
+      ],
+      "Values": [
+        {
+          "LangCode": "fr-CA",
+          "Value": "Bienvenue dans l'éditeur de localisation"
+        },
+        {
+          "LangCode": "en-US",
+          "Value": "Welcome to the localization editor"
+        }
+      ]
+    },
+    {
+      "Name": "btnAdd",
+      "Modules": [
+        "App"
+      ],
+      "Values": [
+        {
+          "LangCode": "fr-CA",
+          "Value": "Ajouter"
+        },
+        {
+          "LangCode": "en-US",
+          "Value": "Add"
+        }
+      ]
+    },
+    {
+      "Name": "btnAddLanguage",
+      "Modules": [
+        "App"
+      ],
+      "Values": [
+        {
+          "LangCode": "fr-CA",
+          "Value": "Ajouter la langue"
+        },
+        {
+          "LangCode": "en-US",
+          "Value": "Add Language"
+        }
+      ]
+    },
+    {
+      "Name": "btnAddModule",
+      "Modules": [
+        "App"
+      ],
+      "Values": [
+        {
+          "LangCode": "fr-CA",
+          "Value": "Ajouter le module"
+        },
+        {
+          "LangCode": "en-US",
+          "Value": "Add Module"
+        }
+      ]
+    },
+    {
+      "Name": "btnAddTranslation",
+      "Modules": [
+        "App"
+      ],
+      "Values": [
+        {
+          "LangCode": "fr-CA",
+          "Value": "Ajouter une traduction"
+        },
+        {
+          "LangCode": "en-US",
+          "Value": "Add Translation"
+        }
+      ]
+    },
+    {
+      "Name": "btnBackToTranslations",
+      "Modules": [
+        "App"
+      ],
+      "Values": [
+        {
+          "LangCode": "fr-CA",
+          "Value": "← Retour aux traductions"
+        },
+        {
+          "LangCode": "en-US",
+          "Value": "← Back to Translations"
+        }
+      ]
+    },
+    {
+      "Name": "btnCancel",
+      "Modules": [
+        "App"
+      ],
+      "Values": [
+        {
+          "LangCode": "fr-CA",
+          "Value": "Annuler"
+        },
+        {
+          "LangCode": "en-US",
+          "Value": "Cancel"
+        }
+      ]
+    },
+    {
+      "Name": "btnCancel",
+      "Modules": [
+        "App"
+      ],
+      "Values": [
+        {
+          "LangCode": "fr-CA",
+          "Value": "Annuler"
+        },
+        {
+          "LangCode": "en-US",
+          "Value": "Cancel"
+        }
+      ]
+    },
+    {
+      "Name": "btnClose",
+      "Modules": [
+        "App"
+      ],
+      "Values": [
+        {
+          "LangCode": "fr-CA",
+          "Value": "Fermer"
+        },
+        {
+          "LangCode": "en-US",
+          "Value": "Close"
+        }
+      ]
+    },
+    {
+      "Name": "btnCreate",
+      "Modules": [
+        "App"
+      ],
+      "Values": [
+        {
+          "LangCode": "fr-CA",
+          "Value": "Créer"
+        },
+        {
+          "LangCode": "en-US",
+          "Value": "Create"
+        }
+      ]
+    },
+    {
+      "Name": "btnDelete",
+      "Modules": [
+        "App"
+      ],
+      "Values": [
+        {
+          "LangCode": "fr-CA",
+          "Value": "Supprimer"
+        },
+        {
+          "LangCode": "en-US",
+          "Value": "Delete"
+        }
+      ]
+    },
+    {
+      "Name": "btnEdit",
+      "Modules": [
+        "App"
+      ],
+      "Values": [
+        {
+          "LangCode": "fr-CA",
+          "Value": "Modifier"
+        },
+        {
+          "LangCode": "en-US",
+          "Value": "Edit"
+        }
+      ]
+    },
+    {
+      "Name": "btnHome",
+      "Modules": [
+        "App"
+      ],
+      "Values": [
+        {
+          "LangCode": "fr-CA",
+          "Value": "Accueil"
+        },
+        {
+          "LangCode": "en-US",
+          "Value": "Home"
+        }
+      ]
+    },
+    {
+      "Name": "btnNewFile",
+      "Modules": [
+        "App"
+      ],
+      "Values": [
+        {
+          "LangCode": "fr-CA",
+          "Value": "Nouveau fichier"
+        },
+        {
+          "LangCode": "en-US",
+          "Value": "New File"
+        }
+      ]
+    },
+    {
+      "Name": "btnOpenFile",
+      "Modules": [
+        "App"
+      ],
+      "Values": [
+        {
+          "LangCode": "fr-CA",
+          "Value": "Ouvrir un fichier"
+        },
+        {
+          "LangCode": "en-US",
+          "Value": "Open File"
+        }
+      ]
+    },
+    {
+      "Name": "btnQuit",
+      "Modules": [
+        "App"
+      ],
+      "Values": [
+        {
+          "LangCode": "fr-CA",
+          "Value": "Quitter"
+        },
+        {
+          "LangCode": "en-US",
+          "Value": "Quit"
+        }
+      ]
+    },
+    {
+      "Name": "btnRemove",
+      "Modules": [
+        "App"
+      ],
+      "Values": [
+        {
+          "LangCode": "fr-CA",
+          "Value": "Supprimer"
+        },
+        {
+          "LangCode": "en-US",
+          "Value": "Remove"
+        }
+      ]
+    },
+    {
+      "Name": "btnRename",
+      "Modules": [
+        "App"
+      ],
+      "Values": [
+        {
+          "LangCode": "fr-CA",
+          "Value": "Renommer"
+        },
+        {
+          "LangCode": "en-US",
+          "Value": "Rename"
+        }
+      ]
+    },
+    {
+      "Name": "btnSave",
+      "Modules": [
+        "App"
+      ],
+      "Values": [
+        {
+          "LangCode": "fr-CA",
+          "Value": "Enregistrer"
+        },
+        {
+          "LangCode": "en-US",
+          "Value": "Save"
+        }
+      ]
+    },
+    {
+      "Name": "btnSettings",
       "Modules": [
         "App"
       ],
@@ -48,386 +353,242 @@
       ]
     },
     {
-      "Name": "titleAvailableLanguages",
+      "Name": "btnValidate",
       "Modules": [
         "App"
       ],
       "Values": [
         {
           "LangCode": "fr-CA",
-          "Value": "Langues disponibles"
+          "Value": "Valider"
         },
         {
           "LangCode": "en-US",
-          "Value": "Available Languages"
+          "Value": "Validate"
         }
       ]
     },
     {
-      "Name": "titleAddNewLanguage",
+      "Name": "errCannotRemoveDefaultLang",
       "Modules": [
         "App"
       ],
       "Values": [
         {
           "LangCode": "fr-CA",
-          "Value": "Ajouter une nouvelle langue"
+          "Value": "Impossible de supprimer les langues par défaut (fr-CA, en-US)"
         },
         {
           "LangCode": "en-US",
-          "Value": "Add New Language"
+          "Value": "Cannot remove default languages (fr-CA, en-US)"
         }
       ]
     },
     {
-      "Name": "titleAvailableModules",
+      "Name": "errCannotRemoveLastLang",
       "Modules": [
         "App"
       ],
       "Values": [
         {
           "LangCode": "fr-CA",
-          "Value": "Modules disponibles"
+          "Value": "Impossible de supprimer la dernière langue. Le projet doit contenir au moins une langue."
         },
         {
           "LangCode": "en-US",
-          "Value": "Available Modules"
+          "Value": "Cannot remove the last language. The project must contain at least one language."
         }
       ]
     },
     {
-      "Name": "titleAddNewModule",
+      "Name": "errFailedToOpenFile",
       "Modules": [
         "App"
       ],
       "Values": [
         {
           "LangCode": "fr-CA",
-          "Value": "Ajouter un nouveau module"
+          "Value": "Échec de l'ouverture du fichier"
         },
         {
           "LangCode": "en-US",
-          "Value": "Add New Module"
+          "Value": "Failed to open file"
         }
       ]
     },
     {
-      "Name": "titleNewTranslation",
+      "Name": "errFailedToSaveFile",
       "Modules": [
         "App"
       ],
       "Values": [
         {
           "LangCode": "fr-CA",
-          "Value": "Nouvelle traduction"
+          "Value": "Échec de l'enregistrement du fichier"
         },
         {
           "LangCode": "en-US",
-          "Value": "New Translation"
+          "Value": "Failed to save file"
         }
       ]
     },
     {
-      "Name": "titleEditTranslation",
+      "Name": "errFillAllLanguages",
       "Modules": [
         "App"
       ],
       "Values": [
         {
           "LangCode": "fr-CA",
-          "Value": "Modifier la traduction"
+          "Value": "Tous les codes langues et valeurs doivent être remplis"
         },
         {
           "LangCode": "en-US",
-          "Value": "Edit Translation"
+          "Value": "All language codes and values must be filled"
         }
       ]
     },
     {
-      "Name": "titleSearchTranslations",
+      "Name": "errLangExists",
       "Modules": [
         "App"
       ],
       "Values": [
         {
           "LangCode": "fr-CA",
-          "Value": "Rechercher des traductions"
+          "Value": "Le code langue existe déjà"
         },
         {
           "LangCode": "en-US",
-          "Value": "Search Translations"
+          "Value": "Language code already exists"
         }
       ]
     },
     {
-      "Name": "titleDeleteTranslationConfirm",
+      "Name": "errLangRequired",
       "Modules": [
         "App"
       ],
       "Values": [
         {
           "LangCode": "fr-CA",
-          "Value": "Supprimer la traduction ?"
+          "Value": "Le code et le nom de la langue sont requis"
         },
         {
           "LangCode": "en-US",
-          "Value": "Delete Translation?"
+          "Value": "Language code and name are required"
         }
       ]
     },
     {
-      "Name": "titleFileNotFound",
+      "Name": "errModuleExists",
       "Modules": [
         "App"
       ],
       "Values": [
         {
           "LangCode": "fr-CA",
-          "Value": "Fichier non trouvé"
+          "Value": "Le module existe déjà"
         },
         {
           "LangCode": "en-US",
-          "Value": "File Not Found"
+          "Value": "Module already exists"
         }
       ]
     },
     {
-      "Name": "titleError",
+      "Name": "errModuleRequired",
       "Modules": [
         "App"
       ],
       "Values": [
         {
           "LangCode": "fr-CA",
-          "Value": "Erreur"
+          "Value": "Le nom du module est requis"
         },
         {
           "LangCode": "en-US",
-          "Value": "Error"
+          "Value": "Module name is required"
         }
       ]
     },
     {
-      "Name": "titleSuccess",
+      "Name": "errModuleSelectionRequired",
       "Modules": [
         "App"
       ],
       "Values": [
         {
           "LangCode": "fr-CA",
-          "Value": "Succès"
+          "Value": "Au moins un module doit être sélectionné"
         },
         {
           "LangCode": "en-US",
-          "Value": "Success"
+          "Value": "At least one module must be selected"
         }
       ]
     },
     {
-      "Name": "titleUnsavedChanges",
+      "Name": "errTranslationNameRequired",
       "Modules": [
         "App"
       ],
       "Values": [
         {
           "LangCode": "fr-CA",
-          "Value": "Changements non sauvegardés"
+          "Value": "Le nom de la traduction est requis"
         },
         {
           "LangCode": "en-US",
-          "Value": "Unsaved Changes"
+          "Value": "Translation name is required"
         }
       ]
     },
     {
-      "Name": "titleRecentFiles",
+      "Name": "lblCloseFileDesc",
       "Modules": [
         "App"
       ],
       "Values": [
         {
           "LangCode": "fr-CA",
-          "Value": "Fichiers récents"
+          "Value": "Vous avez des modifications non enregistrées. Fermer le fichier les annulera. Continuer ?"
         },
         {
           "LangCode": "en-US",
-          "Value": "Recent Files"
+          "Value": "You have unsaved changes. Closing will discard them. Continue?"
         }
       ]
     },
     {
-      "Name": "lblUseToolbarToOpen",
+      "Name": "lblConfirmCloneDesc",
       "Modules": [
         "App"
       ],
       "Values": [
         {
           "LangCode": "fr-CA",
-          "Value": "Utilisez la barre d'outils pour créer ou ouvrir un fichier de traduction"
+          "Value": "Voulez-vous copier les valeurs d'une langue existante vers cette nouvelle langue ?"
         },
         {
           "LangCode": "en-US",
-          "Value": "Use the toolbar to create or open a translation file"
+          "Value": "Do you want to copy values from an existing language to this new language?"
         }
       ]
     },
     {
-      "Name": "lblManageLanguagesDesc",
+      "Name": "lblDeleteLangConfirm",
       "Modules": [
         "App"
       ],
       "Values": [
         {
           "LangCode": "fr-CA",
-          "Value": "Gérer les langues disponibles pour les traductions"
+          "Value": "Attention, supprimer cette langue supprimera aussi toutes les valeurs de traduction associées dans ce fichier. Continuer ?"
         },
         {
           "LangCode": "en-US",
-          "Value": "Manage the languages available for translations"
-        }
-      ]
-    },
-    {
-      "Name": "lblManageModulesDesc",
-      "Modules": [
-        "App"
-      ],
-      "Values": [
-        {
-          "LangCode": "fr-CA",
-          "Value": "Gérer les modules utilisés dans les traductions"
-        },
-        {
-          "LangCode": "en-US",
-          "Value": "Manage the modules used in translations"
-        }
-      ]
-    },
-    {
-      "Name": "lblTranslationName",
-      "Modules": [
-        "App"
-      ],
-      "Values": [
-        {
-          "LangCode": "fr-CA",
-          "Value": "Nom de la traduction"
-        },
-        {
-          "LangCode": "en-US",
-          "Value": "Translation Name"
-        }
-      ]
-    },
-    {
-      "Name": "lblModules",
-      "Modules": [
-        "App"
-      ],
-      "Values": [
-        {
-          "LangCode": "fr-CA",
-          "Value": "Modules"
-        },
-        {
-          "LangCode": "en-US",
-          "Value": "Modules"
-        }
-      ]
-    },
-    {
-      "Name": "lblSelectedModules",
-      "Modules": [
-        "App"
-      ],
-      "Values": [
-        {
-          "LangCode": "fr-CA",
-          "Value": "Modules sélectionnés :"
-        },
-        {
-          "LangCode": "en-US",
-          "Value": "Selected Modules:"
-        }
-      ]
-    },
-    {
-      "Name": "lblNoModulesSelected",
-      "Modules": [
-        "App"
-      ],
-      "Values": [
-        {
-          "LangCode": "fr-CA",
-          "Value": "Aucun module sélectionné"
-        },
-        {
-          "LangCode": "en-US",
-          "Value": "No modules selected"
-        }
-      ]
-    },
-    {
-      "Name": "lblValues",
-      "Modules": [
-        "App"
-      ],
-      "Values": [
-        {
-          "LangCode": "fr-CA",
-          "Value": "Valeurs"
-        },
-        {
-          "LangCode": "en-US",
-          "Value": "Values"
-        }
-      ]
-    },
-    {
-      "Name": "lblNoValues",
-      "Modules": [
-        "App"
-      ],
-      "Values": [
-        {
-          "LangCode": "fr-CA",
-          "Value": "(aucune valeur)"
-        },
-        {
-          "LangCode": "en-US",
-          "Value": "(no values)"
-        }
-      ]
-    },
-    {
-      "Name": "lblName",
-      "Modules": [
-        "App"
-      ],
-      "Values": [
-        {
-          "LangCode": "fr-CA",
-          "Value": "Nom"
-        },
-        {
-          "LangCode": "en-US",
-          "Value": "Name"
-        }
-      ]
-    },
-    {
-      "Name": "lblNoTranslationsFound",
-      "Modules": [
-        "App"
-      ],
-      "Values": [
-        {
-          "LangCode": "fr-CA",
-          "Value": "Aucune traduction trouvée"
-        },
-        {
-          "LangCode": "en-US",
-          "Value": "No translations found"
+          "Value": "Warning, removing this language will also delete all associated translation values in this file. Continue?"
         }
       ]
     },
@@ -464,6 +625,214 @@
       ]
     },
     {
+      "Name": "lblManageEase",
+      "Modules": [
+        "App"
+      ],
+      "Values": [
+        {
+          "LangCode": "fr-CA",
+          "Value": "Gérez vos fichiers de traduction en toute simplicité"
+        },
+        {
+          "LangCode": "en-US",
+          "Value": "Manage your translation files with ease"
+        }
+      ]
+    },
+    {
+      "Name": "lblManageLanguagesDesc",
+      "Modules": [
+        "App"
+      ],
+      "Values": [
+        {
+          "LangCode": "fr-CA",
+          "Value": "Gérer les langues disponibles pour les traductions"
+        },
+        {
+          "LangCode": "en-US",
+          "Value": "Manage the languages available for translations"
+        }
+      ]
+    },
+    {
+      "Name": "lblManageModulesDesc",
+      "Modules": [
+        "App"
+      ],
+      "Values": [
+        {
+          "LangCode": "fr-CA",
+          "Value": "Gérer les modules utilisés dans les traductions"
+        },
+        {
+          "LangCode": "en-US",
+          "Value": "Manage the modules used in translations"
+        }
+      ]
+    },
+    {
+      "Name": "lblModules",
+      "Modules": [
+        "App"
+      ],
+      "Values": [
+        {
+          "LangCode": "fr-CA",
+          "Value": "Modules"
+        },
+        {
+          "LangCode": "en-US",
+          "Value": "Modules"
+        }
+      ]
+    },
+    {
+      "Name": "lblName",
+      "Modules": [
+        "App"
+      ],
+      "Values": [
+        {
+          "LangCode": "fr-CA",
+          "Value": "Nom"
+        },
+        {
+          "LangCode": "en-US",
+          "Value": "Name"
+        }
+      ]
+    },
+    {
+      "Name": "lblNoModulesSelected",
+      "Modules": [
+        "App"
+      ],
+      "Values": [
+        {
+          "LangCode": "fr-CA",
+          "Value": "Aucun module sélectionné"
+        },
+        {
+          "LangCode": "en-US",
+          "Value": "No modules selected"
+        }
+      ]
+    },
+    {
+      "Name": "lblNoTranslationsFound",
+      "Modules": [
+        "App"
+      ],
+      "Values": [
+        {
+          "LangCode": "fr-CA",
+          "Value": "Aucune traduction trouvée"
+        },
+        {
+          "LangCode": "en-US",
+          "Value": "No translations found"
+        }
+      ]
+    },
+    {
+      "Name": "lblNoValues",
+      "Modules": [
+        "App"
+      ],
+      "Values": [
+        {
+          "LangCode": "fr-CA",
+          "Value": "(aucune valeur)"
+        },
+        {
+          "LangCode": "en-US",
+          "Value": "(no values)"
+        }
+      ]
+    },
+    {
+      "Name": "lblQuitConfirmDesc",
+      "Modules": [
+        "App"
+      ],
+      "Values": [
+        {
+          "LangCode": "fr-CA",
+          "Value": "Êtes-vous sûr de vouloir quitter ?"
+        },
+        {
+          "LangCode": "en-US",
+          "Value": "Are you sure you want to exit?"
+        }
+      ]
+    },
+    {
+      "Name": "lblQuitSaveDesc",
+      "Modules": [
+        "App"
+      ],
+      "Values": [
+        {
+          "LangCode": "fr-CA",
+          "Value": "Vous avez des modifications non enregistrées. Voulez-vous les enregistrer avant de quitter ?"
+        },
+        {
+          "LangCode": "en-US",
+          "Value": "You have unsaved changes. Do you want to save them before quitting?"
+        }
+      ]
+    },
+    {
+      "Name": "lblSelectedModules",
+      "Modules": [
+        "App"
+      ],
+      "Values": [
+        {
+          "LangCode": "fr-CA",
+          "Value": "Modules sélectionnés :"
+        },
+        {
+          "LangCode": "en-US",
+          "Value": "Selected Modules:"
+        }
+      ]
+    },
+    {
+      "Name": "lblSelectSourceLanguageDesc",
+      "Modules": [
+        "App"
+      ],
+      "Values": [
+        {
+          "LangCode": "fr-CA",
+          "Value": "Sélectionnez la langue dont vous voulez cloner les traductions :"
+        },
+        {
+          "LangCode": "en-US",
+          "Value": "Select the language from which you want to clone translations:"
+        }
+      ]
+    },
+    {
+      "Name": "lblTranslationName",
+      "Modules": [
+        "App"
+      ],
+      "Values": [
+        {
+          "LangCode": "fr-CA",
+          "Value": "Nom de la traduction"
+        },
+        {
+          "LangCode": "en-US",
+          "Value": "Translation Name"
+        }
+      ]
+    },
+    {
       "Name": "lblUnknown",
       "Modules": [
         "App"
@@ -496,66 +865,82 @@
       ]
     },
     {
-      "Name": "lblCloseFileDesc",
+      "Name": "lblUseToolbarToOpen",
       "Modules": [
         "App"
       ],
       "Values": [
         {
           "LangCode": "fr-CA",
-          "Value": "Vous avez des modifications non enregistrées. Fermer le fichier les annulera. Continuer ?"
+          "Value": "Utilisez la barre d'outils pour créer ou ouvrir un fichier de traduction"
         },
         {
           "LangCode": "en-US",
-          "Value": "You have unsaved changes. Closing will discard them. Continue?"
+          "Value": "Use the toolbar to create or open a translation file"
         }
       ]
     },
     {
-      "Name": "lblQuitSaveDesc",
+      "Name": "lblValues",
       "Modules": [
         "App"
       ],
       "Values": [
         {
           "LangCode": "fr-CA",
-          "Value": "Vous avez des modifications non enregistrées. Voulez-vous les enregistrer avant de quitter ?"
+          "Value": "Valeurs"
         },
         {
           "LangCode": "en-US",
-          "Value": "You have unsaved changes. Do you want to save them before quitting?"
+          "Value": "Values"
         }
       ]
     },
     {
-      "Name": "lblQuitConfirmDesc",
+      "Name": "msgLangAddedWithoutClone",
       "Modules": [
         "App"
       ],
       "Values": [
         {
           "LangCode": "fr-CA",
-          "Value": "Êtes-vous sûr de vouloir quitter ?"
+          "Value": "La langue a été ajoutée, mais aucune valeur n'a été copiée."
         },
         {
           "LangCode": "en-US",
-          "Value": "Are you sure you want to exit?"
+          "Value": "The language has been added, but no values were copied."
         }
       ]
     },
     {
-      "Name": "lblManageEase",
+      "Name": "msgSaveSuccessfull",
       "Modules": [
         "App"
       ],
       "Values": [
         {
           "LangCode": "fr-CA",
-          "Value": "Gérez vos fichiers de traduction en toute simplicité"
+          "Value": "Le fichier a été enregistré avec succès."
         },
         {
           "LangCode": "en-US",
-          "Value": "Manage your translation files with ease"
+          "Value": "The file has been saved successfully."
+        }
+      ]
+    },
+    {
+      "Name": "phCreateNewModule",
+      "Modules": [
+        "App"
+      ],
+      "Values": [
+        {
+          "LangCode": "fr-CA",
+          "Value": "Ou créer un nouveau module..."
+        },
+        {
+          "LangCode": "en-US",
+          "Value": "Or create new module..."
         }
       ]
     },
@@ -608,66 +993,18 @@
       ]
     },
     {
-      "Name": "phTranslationNameExample",
+      "Name": "phSearchByModule",
       "Modules": [
         "App"
       ],
       "Values": [
         {
           "LangCode": "fr-CA",
-          "Value": "ex: HELLO_WORLD"
+          "Value": "Rechercher par module..."
         },
         {
           "LangCode": "en-US",
-          "Value": "e.g., HELLO_WORLD"
-        }
-      ]
-    },
-    {
-      "Name": "phSelectModule",
-      "Modules": [
-        "App"
-      ],
-      "Values": [
-        {
-          "LangCode": "fr-CA",
-          "Value": "Sélectionner un module..."
-        },
-        {
-          "LangCode": "en-US",
-          "Value": "Select a module..."
-        }
-      ]
-    },
-    {
-      "Name": "phCreateNewModule",
-      "Modules": [
-        "App"
-      ],
-      "Values": [
-        {
-          "LangCode": "fr-CA",
-          "Value": "Ou créer un nouveau module..."
-        },
-        {
-          "LangCode": "en-US",
-          "Value": "Or create new module..."
-        }
-      ]
-    },
-    {
-      "Name": "phTranslationValue",
-      "Modules": [
-        "App"
-      ],
-      "Values": [
-        {
-          "LangCode": "fr-CA",
-          "Value": "Valeur de la traduction"
-        },
-        {
-          "LangCode": "en-US",
-          "Value": "Translation value"
+          "Value": "Search by module..."
         }
       ]
     },
@@ -688,22 +1025,6 @@
       ]
     },
     {
-      "Name": "phSearchByModule",
-      "Modules": [
-        "App"
-      ],
-      "Values": [
-        {
-          "LangCode": "fr-CA",
-          "Value": "Rechercher par module..."
-        },
-        {
-          "LangCode": "en-US",
-          "Value": "Search by module..."
-        }
-      ]
-    },
-    {
       "Name": "phSearchByValue",
       "Modules": [
         "App"
@@ -720,215 +1041,295 @@
       ]
     },
     {
-      "Name": "btnBackToTranslations",
+      "Name": "phSelectModule",
       "Modules": [
         "App"
       ],
       "Values": [
         {
           "LangCode": "fr-CA",
-          "Value": "← Retour aux traductions"
+          "Value": "Sélectionner un module..."
         },
         {
           "LangCode": "en-US",
-          "Value": "← Back to Translations"
+          "Value": "Select a module..."
         }
       ]
     },
     {
-      "Name": "btnRemove",
+      "Name": "phTranslationNameExample",
       "Modules": [
         "App"
       ],
       "Values": [
         {
           "LangCode": "fr-CA",
-          "Value": "Supprimer"
+          "Value": "ex: HELLO_WORLD"
         },
         {
           "LangCode": "en-US",
-          "Value": "Remove"
+          "Value": "e.g., HELLO_WORLD"
         }
       ]
     },
     {
-      "Name": "btnAddLanguage",
+      "Name": "phTranslationValue",
       "Modules": [
         "App"
       ],
       "Values": [
         {
           "LangCode": "fr-CA",
-          "Value": "Ajouter la langue"
+          "Value": "Valeur de la traduction"
         },
         {
           "LangCode": "en-US",
-          "Value": "Add Language"
+          "Value": "Translation value"
         }
       ]
     },
     {
-      "Name": "btnAddModule",
+      "Name": "titleAddNewLanguage",
       "Modules": [
         "App"
       ],
       "Values": [
         {
           "LangCode": "fr-CA",
-          "Value": "Ajouter le module"
+          "Value": "Ajouter une nouvelle langue"
         },
         {
           "LangCode": "en-US",
-          "Value": "Add Module"
+          "Value": "Add New Language"
         }
       ]
     },
     {
-      "Name": "btnAdd",
+      "Name": "titleAddNewModule",
       "Modules": [
         "App"
       ],
       "Values": [
         {
           "LangCode": "fr-CA",
-          "Value": "Ajouter"
+          "Value": "Ajouter un nouveau module"
         },
         {
           "LangCode": "en-US",
-          "Value": "Add"
+          "Value": "Add New Module"
         }
       ]
     },
     {
-      "Name": "btnRename",
+      "Name": "titleAvailableLanguages",
       "Modules": [
         "App"
       ],
       "Values": [
         {
           "LangCode": "fr-CA",
-          "Value": "Renommer"
+          "Value": "Langues disponibles"
         },
         {
           "LangCode": "en-US",
-          "Value": "Rename"
+          "Value": "Available Languages"
         }
       ]
     },
     {
-      "Name": "btnCreate",
+      "Name": "titleAvailableModules",
       "Modules": [
         "App"
       ],
       "Values": [
         {
           "LangCode": "fr-CA",
-          "Value": "Créer"
+          "Value": "Modules disponibles"
         },
         {
           "LangCode": "en-US",
-          "Value": "Create"
+          "Value": "Available Modules"
         }
       ]
     },
     {
-      "Name": "btnSave",
+      "Name": "titleConfirmClone",
       "Modules": [
         "App"
       ],
       "Values": [
         {
           "LangCode": "fr-CA",
-          "Value": "Enregistrer"
+          "Value": "Copier les données ?"
         },
         {
           "LangCode": "en-US",
-          "Value": "Save"
+          "Value": "Copy data?"
         }
       ]
     },
     {
-      "Name": "btnCancel",
+      "Name": "titleConfirmDelete",
       "Modules": [
         "App"
       ],
       "Values": [
         {
           "LangCode": "fr-CA",
-          "Value": "Annuler"
+          "Value": "Confirmer la suppression"
         },
         {
           "LangCode": "en-US",
-          "Value": "Cancel"
+          "Value": "Confirm Deletion"
         }
       ]
     },
     {
-      "Name": "btnAddTranslation",
+      "Name": "titleDeleteTranslationConfirm",
       "Modules": [
         "App"
       ],
       "Values": [
         {
           "LangCode": "fr-CA",
-          "Value": "Ajouter une traduction"
+          "Value": "Supprimer la traduction ?"
         },
         {
           "LangCode": "en-US",
-          "Value": "Add Translation"
+          "Value": "Delete Translation?"
         }
       ]
     },
     {
-      "Name": "btnEdit",
+      "Name": "titleEditTranslation",
       "Modules": [
         "App"
       ],
       "Values": [
         {
           "LangCode": "fr-CA",
-          "Value": "Modifier"
+          "Value": "Modifier la traduction"
         },
         {
           "LangCode": "en-US",
-          "Value": "Edit"
+          "Value": "Edit Translation"
         }
       ]
     },
     {
-      "Name": "btnDelete",
+      "Name": "titleError",
       "Modules": [
         "App"
       ],
       "Values": [
         {
           "LangCode": "fr-CA",
-          "Value": "Supprimer"
+          "Value": "Erreur"
         },
         {
           "LangCode": "en-US",
-          "Value": "Delete"
+          "Value": "Error"
         }
       ]
     },
     {
-      "Name": "btnHome",
+      "Name": "titleFileNotFound",
       "Modules": [
         "App"
       ],
       "Values": [
         {
           "LangCode": "fr-CA",
-          "Value": "Accueil"
+          "Value": "Fichier non trouvé"
         },
         {
           "LangCode": "en-US",
-          "Value": "Home"
+          "Value": "File Not Found"
         }
       ]
     },
     {
-      "Name": "btnSettings",
+      "Name": "titleNewTranslation",
+      "Modules": [
+        "App"
+      ],
+      "Values": [
+        {
+          "LangCode": "fr-CA",
+          "Value": "Nouvelle traduction"
+        },
+        {
+          "LangCode": "en-US",
+          "Value": "New Translation"
+        }
+      ]
+    },
+    {
+      "Name": "titleNoFileOpened",
+      "Modules": [
+        "App"
+      ],
+      "Values": [
+        {
+          "LangCode": "fr-CA",
+          "Value": "Aucun fichier ouvert"
+        },
+        {
+          "LangCode": "en-US",
+          "Value": "No file opened"
+        }
+      ]
+    },
+    {
+      "Name": "titleRecentFiles",
+      "Modules": [
+        "App"
+      ],
+      "Values": [
+        {
+          "LangCode": "fr-CA",
+          "Value": "Fichiers récents"
+        },
+        {
+          "LangCode": "en-US",
+          "Value": "Recent Files"
+        }
+      ]
+    },
+    {
+      "Name": "titleSearchTranslations",
+      "Modules": [
+        "App"
+      ],
+      "Values": [
+        {
+          "LangCode": "fr-CA",
+          "Value": "Rechercher des traductions"
+        },
+        {
+          "LangCode": "en-US",
+          "Value": "Search Translations"
+        }
+      ]
+    },
+    {
+      "Name": "titleSelectSourceLanguage",
+      "Modules": [
+        "App"
+      ],
+      "Values": [
+        {
+          "LangCode": "fr-CA",
+          "Value": "Choisir la source"
+        },
+        {
+          "LangCode": "en-US",
+          "Value": "Choose Source"
+        }
+      ]
+    },
+    {
+      "Name": "titleSettings",
       "Modules": [
         "App"
       ],
@@ -944,276 +1345,51 @@
       ]
     },
     {
-      "Name": "btnClose",
+      "Name": "titleSuccess",
       "Modules": [
         "App"
       ],
       "Values": [
         {
           "LangCode": "fr-CA",
-          "Value": "Fermer"
+          "Value": "Succès"
         },
         {
           "LangCode": "en-US",
-          "Value": "Close"
+          "Value": "Success"
         }
       ]
     },
     {
-      "Name": "btnQuit",
+      "Name": "titleUnsavedChanges",
       "Modules": [
         "App"
       ],
       "Values": [
         {
           "LangCode": "fr-CA",
-          "Value": "Quitter"
+          "Value": "Changements non sauvegardés"
         },
         {
           "LangCode": "en-US",
-          "Value": "Quit"
-        }
-      ]
-    },
-    {
-      "Name": "btnNewFile",
-      "Modules": [
-        "App"
-      ],
-      "Values": [
-        {
-          "LangCode": "fr-CA",
-          "Value": "Nouveau fichier"
-        },
-        {
-          "LangCode": "en-US",
-          "Value": "New File"
-        }
-      ]
-    },
-    {
-      "Name": "btnOpenFile",
-      "Modules": [
-        "App"
-      ],
-      "Values": [
-        {
-          "LangCode": "fr-CA",
-          "Value": "Ouvrir un fichier"
-        },
-        {
-          "LangCode": "en-US",
-          "Value": "Open File"
-        }
-      ]
-    },
-    {
-      "Name": "errLangRequired",
-      "Modules": [
-        "App"
-      ],
-      "Values": [
-        {
-          "LangCode": "fr-CA",
-          "Value": "Le code et le nom de la langue sont requis"
-        },
-        {
-          "LangCode": "en-US",
-          "Value": "Language code and name are required"
-        }
-      ]
-    },
-    {
-      "Name": "errLangExists",
-      "Modules": [
-        "App"
-      ],
-      "Values": [
-        {
-          "LangCode": "fr-CA",
-          "Value": "Le code langue existe déjà"
-        },
-        {
-          "LangCode": "en-US",
-          "Value": "Language code already exists"
-        }
-      ]
-    },
-    {
-      "Name": "errCannotRemoveDefaultLang",
-      "Modules": [
-        "App"
-      ],
-      "Values": [
-        {
-          "LangCode": "fr-CA",
-          "Value": "Impossible de supprimer les langues par défaut (fr-CA, en-US)"
-        },
-        {
-          "LangCode": "en-US",
-          "Value": "Cannot remove default languages (fr-CA, en-US)"
-        }
-      ]
-    },
-    {
-      "Name": "errModuleRequired",
-      "Modules": [
-        "App"
-      ],
-      "Values": [
-        {
-          "LangCode": "fr-CA",
-          "Value": "Le nom du module est requis"
-        },
-        {
-          "LangCode": "en-US",
-          "Value": "Module name is required"
-        }
-      ]
-    },
-    {
-      "Name": "errModuleExists",
-      "Modules": [
-        "App"
-      ],
-      "Values": [
-        {
-          "LangCode": "fr-CA",
-          "Value": "Le module existe déjà"
-        },
-        {
-          "LangCode": "en-US",
-          "Value": "Module already exists"
-        }
-      ]
-    },
-    {
-      "Name": "errTranslationNameRequired",
-      "Modules": [
-        "App"
-      ],
-      "Values": [
-        {
-          "LangCode": "fr-CA",
-          "Value": "Le nom de la traduction est requis"
-        },
-        {
-          "LangCode": "en-US",
-          "Value": "Translation name is required"
-        }
-      ]
-    },
-    {
-      "Name": "errModuleSelectionRequired",
-      "Modules": [
-        "App"
-      ],
-      "Values": [
-        {
-          "LangCode": "fr-CA",
-          "Value": "Au moins un module doit être sélectionné"
-        },
-        {
-          "LangCode": "en-US",
-          "Value": "At least one module must be selected"
-        }
-      ]
-    },
-    {
-      "Name": "errFillAllLanguages",
-      "Modules": [
-        "App"
-      ],
-      "Values": [
-        {
-          "LangCode": "fr-CA",
-          "Value": "Tous les codes langues et valeurs doivent être remplis"
-        },
-        {
-          "LangCode": "en-US",
-          "Value": "All language codes and values must be filled"
-        }
-      ]
-    },
-    {
-      "Name": "errFailedToOpenFile",
-      "Modules": [
-        "App"
-      ],
-      "Values": [
-        {
-          "LangCode": "fr-CA",
-          "Value": "Échec de l'ouverture du fichier"
-        },
-        {
-          "LangCode": "en-US",
-          "Value": "Failed to open file"
-        }
-      ]
-    },
-    {
-      "Name": "errFailedToSaveFile",
-      "Modules": [
-        "App"
-      ],
-      "Values": [
-        {
-          "LangCode": "fr-CA",
-          "Value": "Échec de l'enregistrement du fichier"
-        },
-        {
-          "LangCode": "en-US",
-          "Value": "Failed to save file"
-        }
-      ]
-    },
-    {
-      "Name": "appTitle",
-      "Modules": [
-        "App"
-      ],
-      "Values": [
-        {
-          "LangCode": "fr-CA",
-          "Value": "Gestionnaire de Localisation"
-        },
-        {
-          "LangCode": "en-US",
-          "Value": "Localization Manager"
-        }
-      ]
-    },
-    {
-      "Name": "appLanguage",
-      "Modules": [
-        "App"
-      ],
-      "Values": [
-        {
-          "LangCode": "fr-CA",
-          "Value": "Langue"
-        },
-        {
-          "LangCode": "en-US",
-          "Value": "Language"
-        }
-      ]
-    },
-    {
-      "Name": "appWelcome",
-      "Modules": [
-        "App"
-      ],
-      "Values": [
-        {
-          "LangCode": "fr-CA",
-          "Value": "Bienvenue dans l'éditeur de localisation"
-        },
-        {
-          "LangCode": "en-US",
-          "Value": "Welcome to the localization editor"
+          "Value": "Unsaved Changes"
         }
       ]
     }
-  ]
+  ],
+  "_metadata": {
+    "supportedLanguages": [
+      {
+        "code": "fr-CA",
+        "name": "Français (Canada)"
+      },
+      {
+        "code": "en-US",
+        "name": "Anglais (États-Unis)"
+      }
+    ],
+    "availableModules": [
+      "App"
+    ]
+  }
 }

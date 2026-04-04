@@ -9,19 +9,35 @@ const translationStore = useTranslationStore();
 // New language/module inputs
 const newLanguageCode = ref('');
 const newLanguageName = ref('');
-const newLanguageFlag = ref('');
 const newModuleName = ref('');
-const showFlagPicker = ref(false);
 const renamingModule = ref('');
 const renameValue = ref('');
 
-const renamingLanguage = ref('');
-const renameLangValue = ref('');
+const showCloneModal = ref(false);
+const cloneSourceCode = ref('');
+const pendingLanguage = ref<{ code: string, name: string } | null>(null);
 
-const commonFlags = [
-  '🇨🇦', '🇺🇸', '🇫🇷', '🇬🇧', '🇩🇪', '🇮🇹', '🇪🇸', '🇵🇹', '🇳🇱', '🇧🇪', '🇨🇭',
-  '🇯🇵', '🇰🇷', '🇨🇳', '🇷🇺', '🇧🇷', '🇲🇽', '🇮🇳', '🇦🇺', '🇹🇷',
-  '🇵🇱', '🇸🇪', '🇳🇴', '🇩🇰', '🇫🇮', '🇮🇪', '🇦🇹', '🇬🇷', '🇨🇿', '🇭🇺',
+const renamingLanguage = ref('');
+const renameLangName = ref('');
+
+const RFC_5646_LANGUAGES = [
+  { code: 'fr-CA', name: 'Français (Canada)' },
+  { code: 'fr-FR', name: 'Français (France)' },
+  { code: 'en-US', name: 'English (US)' },
+  { code: 'en-CA', name: 'English (Canada)' },
+  { code: 'en-GB', name: 'English (UK)' },
+  { code: 'es-ES', name: 'Español (España)' },
+  { code: 'es-MX', name: 'Español (México)' },
+  { code: 'de-DE', name: 'Deutsch (Deutschland)' },
+  { code: 'it-IT', name: 'Italiano (Italia)' },
+  { code: 'pt-BR', name: 'Português (Brasil)' },
+  { code: 'pt-PT', name: 'Português (Portugal)' },
+  { code: 'ja-JP', name: '日本語 (日本)' },
+  { code: 'ko-KR', name: '한국어 (대한민국)' },
+  { code: 'zh-CN', name: '中文 (中国)' },
+  { code: 'nl-NL', name: 'Nederlands (Nederland)' },
+  { code: 'pl-PL', name: 'Polski (Polska)' },
+  { code: 'ru-RU', name: 'Русский (Россия)' },
 ];
 
 // Computed
@@ -32,64 +48,134 @@ const allModules = computed(() => {
   return Array.from(modules).sort();
 });
 
-// Methods
-function addLanguage() {
+function onLanguageSelect() {
+  const standard = RFC_5646_LANGUAGES.find(l => l.code === newLanguageCode.value);
+  if (standard) {
+    newLanguageName.value = standard.name;
+  }
+}
+
+async function addLanguage() {
   if (!newLanguageCode.value.trim() || !newLanguageName.value.trim()) {
     window.api.dialog.error(t('titleError'), t('errLangRequired'));
     return;
   }
 
-  if (translationStore.availableLanguages.some(lang => lang.code.toUpperCase() === newLanguageCode.value.toUpperCase())) {
+  if (translationStore.availableLanguages.some(lang => lang.code.toLowerCase() === newLanguageCode.value.toLowerCase())) {
     window.api.dialog.error(t('titleError'), t('errLangExists'));
     return;
   }
 
+  // If there are existing languages, ask to clone
+  if (translationStore.availableLanguages.length > 0) {
+    const wantToClone = await window.api.dialog.confirm(
+      t('titleConfirmClone'),
+      t('lblConfirmCloneDesc'),
+    );
+
+    if (wantToClone) {
+      pendingLanguage.value = {
+        code: newLanguageCode.value,
+        name: newLanguageName.value,
+      };
+      showCloneModal.value = true;
+      cloneSourceCode.value = translationStore.availableLanguages[0].code;
+      return;
+    }
+  }
+
+  // Otherwise or if no, just add empty
   translationStore.addAvailableLanguage(
     newLanguageCode.value,
     newLanguageName.value,
-    newLanguageFlag.value || undefined,
   );
 
-  newLanguageCode.value = '';
-  newLanguageName.value = '';
-  newLanguageFlag.value = '';
+  resetAddLanguageForm();
 }
 
-function removeLanguage(code: string) {
+function resetAddLanguageForm() {
+  newLanguageCode.value = '';
+  newLanguageName.value = '';
+  showCloneModal.value = false;
+  pendingLanguage.value = null;
+}
+
+function confirmClone() {
+  if (!pendingLanguage.value) return;
+
+  translationStore.addAvailableLanguage(
+    pendingLanguage.value.code,
+    pendingLanguage.value.name,
+    cloneSourceCode.value,
+  );
+
+  resetAddLanguageForm();
+}
+
+function cancelClone() {
+  if (!pendingLanguage.value) return;
+
+  // Just add empty if they cancelled the selection but initially said yes to cloning
+  translationStore.addAvailableLanguage(
+    pendingLanguage.value.code,
+    pendingLanguage.value.name,
+  );
+
+  window.api.dialog.alert(
+    t('titleConfirmClone'),
+    t('msgLangAddedWithoutClone'),
+  );
+
+  resetAddLanguageForm();
+}
+
+async function removeLanguage(code: string) {
   const c = code.toLowerCase();
+
+  // Rule: Cannot remove default-required languages (this is a legacy logic, keeping it for now)
   if (c === 'fr-ca' || c === 'en-us') {
     window.api.dialog.error(t('titleError'), t('errCannotRemoveDefaultLang'));
     return;
   }
 
-  translationStore.removeAvailableLanguage(code);
+  // Rule: Cannot remove the last language
+  if (translationStore.availableLanguages.length <= 1) {
+    window.api.dialog.error(t('titleError'), t('errCannotRemoveLastLang'));
+    return;
+  }
+
+  // Safety confirmation for cascading delete
+  const confirmed = await window.api.dialog.confirm(
+    t('titleConfirmDelete'),
+    t('lblDeleteLangConfirm'),
+  );
+
+  if (confirmed) {
+    translationStore.removeAvailableLanguage(code);
+  }
 }
 
-function startRenameLanguage(langCode: string) {
-  renamingLanguage.value = langCode;
-  renameLangValue.value = langCode;
+function startRenameLanguage(lang: { code: string, name: string }) {
+  renamingLanguage.value = lang.code;
+  renameLangName.value = lang.name;
 }
 
-function confirmRenameLanguage(oldCode: string) {
-  const newCode = renameLangValue.value.trim();
-  if (!newCode) {
+function confirmRenameLanguage(code: string) {
+  const newName = renameLangName.value.trim();
+  if (!newName) {
     window.api.dialog.error(t('titleError'), t('errLangRequired'));
     return;
   }
-  if (newCode !== oldCode && translationStore.availableLanguages.some(l => l.code === newCode)) {
-    window.api.dialog.error(t('titleError'), t('errLangExists'));
-    return;
-  }
-  if (newCode !== oldCode) {
-    translationStore.renameLanguage(oldCode, newCode);
-  }
+
+  translationStore.updateLanguageMetadata(code, newName);
+
   renamingLanguage.value = '';
-  renameLangValue.value = '';
+  renameLangName.value = '';
 }
 
 function cancelRenameLang() {
   renamingLanguage.value = '';
-  renameLangValue.value = '';
+  renameLangName.value = '';
 }
 
 function addModule() {
@@ -175,9 +261,11 @@ function cancelRename() {
           >
             <template v-if="renamingLanguage === lang.code">
               <div class="rename-form">
+                <span class="code-readonly">{{ lang.code }}</span>
                 <input
-                  v-model="renameLangValue"
+                  v-model="renameLangName"
                   type="text"
+                  :placeholder="t('phLangName')"
                   @keyup.enter="confirmRenameLanguage(lang.code)"
                   @keyup.esc="cancelRenameLang"
                 >
@@ -197,17 +285,13 @@ function cancelRename() {
             </template>
             <template v-else>
               <div class="language-info">
-                <span
-                  v-if="lang.flag"
-                  class="flag"
-                >{{ lang.flag }}</span>
                 <span class="code">{{ lang.code }}</span>
                 <span class="name">{{ lang.name }}</span>
               </div>
               <div class="module-actions">
                 <button
                   class="rename-btn"
-                  @click="startRenameLanguage(lang.code)"
+                  @click="startRenameLanguage(lang)"
                 >
                   {{ t('btnRename') }}
                 </button>
@@ -226,53 +310,70 @@ function cancelRename() {
         <div class="add-new-form">
           <h4>{{ t('titleAddNewLanguage') }}</h4>
           <div class="form-row">
-            <input
+            <select
               v-model="newLanguageCode"
-              type="text"
-              :placeholder="t('phLangCode')"
+              class="lang-select"
+              @change="onLanguageSelect"
             >
+              <option
+                value=""
+                disabled
+              >
+                Code...
+              </option>
+              <option
+                v-for="l in RFC_5646_LANGUAGES"
+                :key="l.code"
+                :value="l.code"
+              >
+                {{ l.code }} ({{ l.name }})
+              </option>
+            </select>
             <input
               v-model="newLanguageName"
               type="text"
               :placeholder="t('phLangName')"
             >
-            <div class="flag-input-container">
-              <input
-                v-model="newLanguageFlag"
-                type="text"
-                placeholder=""
-                maxlength="2"
-                class="flag-input"
-                readonly
-              >
-              <button
-                type="button"
-                class="flag-picker-btn"
-                title="Open flag picker"
-                @click="showFlagPicker = !showFlagPicker"
-              >
-                🚩
-              </button>
-              <div
-                v-if="showFlagPicker"
-                class="emoji-picker"
-              >
-                <div
-                  v-for="flag in commonFlags"
-                  :key="flag"
-                  class="emoji-item"
-                  @click="newLanguageFlag = flag; showFlagPicker = false"
-                >
-                  {{ flag }}
-                </div>
-              </div>
-            </div>
             <button
               class="primary"
               @click="addLanguage"
             >
               {{ t('btnAddLanguage') }}
             </button>
+          </div>
+
+          <!-- Clone Selection Modal -->
+          <div
+            v-if="showCloneModal"
+            class="clone-overlay"
+          >
+            <div class="clone-modal">
+              <h4>{{ t('titleSelectSourceLanguage') }}</h4>
+              <p>{{ t('lblSelectSourceLanguageDesc') }}</p>
+              <select v-model="cloneSourceCode">
+                <option
+                  v-for="lang in translationStore.availableLanguages"
+                  :key="lang.code"
+                  :value="lang.code"
+                >
+                  {{ lang.name }} ({{ lang.code }})
+                </option>
+              </select>
+              <div class="modal-actions">
+                <button
+                  class="primary"
+                  @click="confirmClone"
+                >
+                  {{ t('btnValidate') }}
+                </button>
+                <button
+                  class="secondary"
+                  @click="cancelClone"
+                >
+                  {{ t('btnCancel') }}
+                </button>
+              </div>
+            </div>
           </div>
         </div>
       </section>

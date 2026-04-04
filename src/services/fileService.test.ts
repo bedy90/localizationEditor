@@ -64,5 +64,46 @@ describe('FileService', () => {
       const modules = FileService.getAllModules(mockTranslations);
       expect(modules).toEqual(['Auth', 'Core']);
     });
+
+    it('déduplique les LangCode lors de l\'ajout', () => {
+      const values = [
+        { LangCode: 'fr-FR', Value: 'A' },
+        { LangCode: 'fr-FR', Value: 'B' },
+      ];
+      const updated = FileService.addTranslation([], 'test', [], values);
+      expect(updated[0].Values).toHaveLength(1);
+      expect(updated[0].Values[0].Value).toBe('B'); // Garde la dernière valeur
+    });
+
+    it('supprime une langue en cascade de toutes les traductions', () => {
+      const translations = [
+        { Name: 't1', Modules: [], Values: [{ LangCode: 'fr-CA', Value: 'a' }, { LangCode: 'en-US', Value: 'b' }] },
+        { Name: 't2', Modules: [], Values: [{ LangCode: 'fr-CA', Value: 'c' }] },
+      ];
+      const updated = FileService.removeLanguage(translations, 'en-US');
+      expect(updated[0].Values).toHaveLength(1);
+      expect(updated[0].Values[0].LangCode).toBe('fr-CA');
+      expect(updated[1].Values).toHaveLength(1);
+    });
+  });
+
+  describe('Dédoublonnage au chargement', () => {
+    it('nettoie les doublons de langue lors de la lecture d\'un fichier', () => {
+      const content = JSON.stringify({
+        translations: [
+          {
+            Name: 'test',
+            Modules: [],
+            Values: [
+              { LangCode: 'fr-FR', Value: 'Première' },
+              { LangCode: 'fr-FR', Value: 'Deuxième' },
+            ],
+          },
+        ],
+      });
+      const result = FileService.parseTranslationFile(content);
+      expect(result.translations[0].Values).toHaveLength(1);
+      expect(result.translations[0].Values[0].Value).toBe('Deuxième');
+    });
   });
 });
