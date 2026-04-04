@@ -18,14 +18,14 @@ describe('Translation Store - Scénarios Complets', () => {
 
       expect(store.translations).toHaveLength(0);
       expect(store.isNewFile).toBe(true);
-      expect(store.availableLanguages).toContainEqual(expect.objectContaining({ code: 'FR' }));
+      expect(store.availableLanguages).toContainEqual(expect.objectContaining({ code: 'fr-CA' }));
     });
 
     it('App >> Ouvrir un fichier', () => {
       const store = useTranslationStore();
       const mockContent = JSON.stringify({
-        translations: [{ Name: 'key1', Modules: [], Values: [{ LangCode: 'FR', Value: 'v1' }] }],
-        _metadata: { supportedLanguages: [{ code: 'FR', name: 'Français' }], availableModules: ['UI'] },
+        translations: [{ Name: 'key1', Modules: [], Values: [{ LangCode: 'fr-CA', Value: 'v1' }] }],
+        _metadata: { supportedLanguages: [{ code: 'fr-CA', name: 'Français (Canada)' }], availableModules: ['UI'] },
       });
 
       store.loadTranslations(mockContent, 'test.json');
@@ -38,11 +38,11 @@ describe('Translation Store - Scénarios Complets', () => {
 
     it('App >> Enregistrer le nouveau fichier', () => {
       const store = useTranslationStore();
-      store.addAvailableLanguage('ES', 'Spanish');
+      store.addAvailableLanguage('es-ES', 'Spanish');
       store.isDirty = true;
 
       const exported = store.exportToJson();
-      expect(exported).toContain('"code": "ES"');
+      expect(exported).toContain('"code": "es-ES"');
 
       store.markClean();
       expect(store.isDirty).toBe(false);
@@ -52,33 +52,33 @@ describe('Translation Store - Scénarios Complets', () => {
   describe('Settings - Configuration du projet', () => {
     it('Settings >> Ajouter une langue', () => {
       const store = useTranslationStore();
-      store.addAvailableLanguage('DE', 'German', '🇩🇪');
-      expect(store.availableLanguages.find(l => l.code === 'DE')).toBeDefined();
+      store.addAvailableLanguage('de-DE', 'German', '🇩🇪');
+      expect(store.availableLanguages.find(l => l.code === 'de-DE')).toBeDefined();
       expect(store.isDirty).toBe(true);
     });
 
     it('Settings >> Retirer une langue', () => {
       const store = useTranslationStore();
-      store.addAvailableLanguage('DE', 'German');
-      store.removeAvailableLanguage('DE');
-      expect(store.availableLanguages.find(l => l.code === 'DE')).toBeUndefined();
+      store.addAvailableLanguage('de-DE', 'German');
+      store.removeAvailableLanguage('de-DE');
+      expect(store.availableLanguages.find(l => l.code === 'de-DE')).toBeUndefined();
     });
 
-    it('Settings >> Retirer EN - Enregistrer - Ajouter EN', () => {
+    it('Settings >> Retirer en-US - Enregistrer - Ajouter en-US', () => {
       const store = useTranslationStore();
-      store.initializeProjectSettings(); // Adds FR and EN
+      store.initializeProjectSettings(); // Adds fr-CA and en-US
 
-      // Retirer EN
-      store.removeAvailableLanguage('EN');
-      expect(store.availableLanguages.find(l => l.code === 'EN')).toBeUndefined();
+      // Retirer en-US
+      store.removeAvailableLanguage('en-US');
+      expect(store.availableLanguages.find(l => l.code === 'en-US')).toBeUndefined();
 
       // Simuler Enregistrer (export)
       const exported = store.exportToJson();
-      expect(exported).not.toContain('"code": "EN"');
+      expect(exported).not.toContain('"code": "en-US"');
 
-      // Ajouter EN à nouveau
-      store.addAvailableLanguage('EN', 'Anglais', '🇬🇧');
-      expect(store.availableLanguages.find(l => l.code === 'EN')).toBeDefined();
+      // Ajouter en-US à nouveau
+      store.addAvailableLanguage('en-US', 'Anglais', '🇺🇸');
+      expect(store.availableLanguages.find(l => l.code === 'en-US')).toBeDefined();
     });
 
     it('Settings >> Ajouter un module', () => {
@@ -99,7 +99,7 @@ describe('Translation Store - Scénarios Complets', () => {
   describe('Liste translation - Actions sur les données', () => {
     it('Liste translation >> Ajouter une traduction', () => {
       const store = useTranslationStore();
-      store.addTranslation('home.title', ['UI'], [{ LangCode: 'FR', Value: 'Accueil' }]);
+      store.addTranslation('home.title', ['UI'], [{ LangCode: 'fr-CA', Value: 'Accueil' }]);
 
       expect(store.translations).toHaveLength(1);
       expect(store.translations[0].Name).toBe('home.title');
@@ -111,7 +111,7 @@ describe('Translation Store - Scénarios Complets', () => {
       store.addTranslation('key', [], []);
       store.editingIndex = 0;
 
-      store.updateTranslation('key.updated', ['Core'], [{ LangCode: 'FR', Value: 'Val' }]);
+      store.updateTranslation('key.updated', ['Core'], [{ LangCode: 'fr-CA', Value: 'Val' }]);
 
       expect(store.translations[0].Name).toBe('key.updated');
       expect(store.translations[0].Modules).toContain('Core');

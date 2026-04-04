@@ -3,15 +3,15 @@ import { FileService } from './fileService';
 
 describe('FileService', () => {
   const mockTranslations = [
-    { Name: 'auth.login', Modules: ['Auth'], Values: [{ LangCode: 'FR', Value: 'Connexion' }, { LangCode: 'EN', Value: 'Login' }] },
-    { Name: 'error.404', Modules: ['Core'], Values: [{ LangCode: 'FR', Value: 'Introuvable' }] },
+    { Name: 'auth.login', Modules: ['Auth'], Values: [{ LangCode: 'fr-CA', Value: 'Connexion' }, { LangCode: 'en-US', Value: 'Login' }] },
+    { Name: 'error.404', Modules: ['Core'], Values: [{ LangCode: 'fr-CA', Value: 'Introuvable' }] },
   ];
 
   describe('Parsing et Stringify', () => {
     it('parse un fichier JSON avec métadonnées', () => {
       const content = JSON.stringify({
         translations: mockTranslations,
-        _metadata: { supportedLanguages: [{ code: 'FR', name: 'Français' }], availableModules: ['Auth', 'Core'] },
+        _metadata: { supportedLanguages: [{ code: 'fr-CA', name: 'Français (Canada)' }], availableModules: ['Auth', 'Core'] },
       });
       const result = FileService.parseTranslationFile(content);
       expect(result.translations).toHaveLength(2);
@@ -22,7 +22,7 @@ describe('FileService', () => {
       const content = JSON.stringify(mockTranslations);
       const result = FileService.parseTranslationFile(content);
       expect(result.metadata).toBeDefined();
-      expect(result.metadata?.supportedLanguages.map(l => l.code)).toContain('FR');
+      expect(result.metadata?.supportedLanguages.map(l => l.code)).toContain('fr-CA');
     });
 
     it('stringify correctement avec métadonnées', () => {
