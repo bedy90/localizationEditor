@@ -56,7 +56,6 @@ Stocke les méta-données relatives au projet de traduction. Si ce champ est abs
 * `supportedLanguages` (Tableau d'objets) : La liste des langues utilisées dans le projet.
   * `code` (Chaîne) : Code de la langue RFC 5646 (ex: `"fr-CA"`, `"en-US"`, `"es-ES"`).
   * `name` (Chaîne) : Nom d'affichage de la langue (ex: `"Français (Canada)"`, `"Anglais (États-Unis)"`).
-  * `flag` (Chaîne, Optionnel) : Identifiant ou chemin d'accès vers l'icône du drapeau de la langue.
 * `availableModules` (Tableau de chaînes) : Les modules disponibles ou utilisés dans le fichier, permettant la catégorisation des traductions.
 
 ### 2. `translations` (Tableau d'objets, Requis)
@@ -70,10 +69,19 @@ Pour chaque objet de traduction :
   * `LangCode` (Chaîne) : Le code de la langue RFC 5646 (ex: `"fr-CA"`). Ce code doit correspondre à l'un des codes définis dans `supportedLanguages`.
   * `Value` (Chaîne) : La chaîne de caractères traduite.
 
+## Règles d'Intégrité (Automatisées)
+
+L'éditeur de localisation assure automatiquement l'intégrité des données via plusieurs mécanismes :
+
+1. **Unicité des Langages** : Dans le tableau `Values` d'une traduction, il ne peut y avoir qu'une seule entrée par `LangCode`. Tout doublon est automatiquement fusionné (dernière valeur gardée) lors du chargement ou de la sauvegarde.
+2. **Minimum Vital** : Un projet doit contenir au moins **une langue**. L'interface bloque la suppression si elle devait aboutir à un projet sans langue.
+3. **Suppression en Cascade** : Lorsqu'une langue est supprimée des paramètres, toutes les entrées correspondantes dans le tableau `Values` de **toutes** les traductions sont immédiatement purgées.
+4. **Tri Alphabétique** : Les traductions sont automatiquement triées par leur propriété `Name` lors de la sauvegarde.
+
 ## Comportement de l'Application (Interopérabilité)
 
 Lors de l'ouverture d'un fichier, le `FileService` est capable de comprendre plusieurs formats pour assurer la rétrocompatibilité ou faciliter l'import :
 1. **Format Natif :** Le format documenté ci-dessus (`{ "translations": [...], "_metadata": {...} }`).
 2. **Format Tableau :** Si le JSON est un simple tableau d'objets (`[...]`), l'application le considérera comme la liste des traductions et autogénérera les `_metadata`.
 3. **Format Objet Simple :** S'il s'agit d'un objet unique avec structure de traduction (contenant `Name` et `Values`), il sera importé comme une unique traduction.
-4. **Migration RFC 5646 :** L'application détecte automatiquement les anciens codes (ex: `FR`, `EN`, `US`) et les migre vers les nouveaux standards (`fr-CA`, `en-US`) lors du chargement.
+4. **Migration & Nettoyage (RFC 5646) :** L'application détecte automatiquement les anciens codes (ex: `FR` -> `fr-CA`) et effectue un nettoyage des données corrompues (doublons de langues). Voir les [exemples de nettoyage](./data_cleanup_examples.md).
