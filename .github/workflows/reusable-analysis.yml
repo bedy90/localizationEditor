@@ -1,4 +1,4 @@
-name: Global Analysis
+name: 🛡️ PR - Global Analysis
 
 on:
   pull_request:
@@ -13,8 +13,6 @@ permissions:
 jobs:
   security-and-quality:
     uses: bedy90/shared-workflows/.github/workflows/pr-analysis.yml@dev
-    # with:
-    #   gitleaks_license: ${{ secrets.GITLEAKS_LICENSE }}
     secrets: inherit
 
   labeler-check:
