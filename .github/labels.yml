@@ -1,0 +1,27 @@
+- name: "area:electron"
+  color: "0052cc"
+  description: "Modifications liées au processus principal Electron, builder et intégration desktop."
+
+- name: "area:i18n"
+  color: "006b75"
+  description: "Modifications liées à la logique de localisation et aux fichiers de traduction."
+
+- name: "area:components"
+  color: "fbca04"
+  description: "Modifications des composants UI Vue."
+
+- name: "area:views"
+  color: "e99695"
+  description: "Modifications des vues (pages) de l'application."
+
+- name: "area:store"
+  color: "c2e0c6"
+  description: "Modifications de la gestion d'état (Pinia)."
+
+- name: "area:services"
+  color: "d4c5f9"
+  description: "Modifications de la logique métier et des services."
+
+- name: "area:models"
+  color: "f9d0c4"
+  description: "Modifications des modèles de données et interfaces TypeScript."

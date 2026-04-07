@@ -12,6 +12,13 @@ permissions:
 jobs:
   security-and-quality:
     uses: bedy90/shared-workflows/.github/workflows/pr-analysis.yml@dev
-    with:
-      gitleaks_license: ${{ secrets.GITLEAKS_LICENSE }}
+    # with:
+    #   gitleaks_license: ${{ secrets.GITLEAKS_LICENSE }}
     secrets: inherit
+
+  labeler-check:
+    name: "Labeler & Org Sync"
+    uses: bedy90/shared-workflows/.github/workflows/labeler-check.yml@dev
+    with:
+      enable_labeler: true
+      delete_other_labels: false

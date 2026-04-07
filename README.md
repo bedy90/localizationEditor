@@ -71,14 +71,22 @@ Il utilise le workflow partagé bedy90/shared-workflows/.github/workflows/pr-ana
 
 # Git
 
-## Comment nettoyer les branches prunes
+## 1. Comment nettoyer les branches prunes
 
 ```bash
 git fetch -p --prune
 ```
 
-## Liste branche "gone"
+## 2. Liste branche "gone"
 
 ```bash
 git branch -vv
+```
+
+### 3. Mettre à jour les règles
+
+Pour récupérer les dernières versions des règles :
+
+```bash
+git submodule update --remote --merge
 ```

@@ -1,0 +1,37 @@
+"area:electron":
+  - changed-files:
+    - any-glob-to-any-file:
+      - 'electron/**/*'
+      - 'electron-builder.json5'
+      - 'customSign.js'
+
+"area:i18n":
+  - changed-files:
+    - any-glob-to-any-file:
+      - 'src/i18n/**/*'
+
+"area:components":
+  - changed-files:
+    - any-glob-to-any-file:
+      - 'src/components/**/*'
+
+"area:views":
+  - changed-files:
+    - any-glob-to-any-file:
+      - 'src/views/**/*'
+      - 'src/App.vue'
+
+"area:store":
+  - changed-files:
+    - any-glob-to-any-file:
+      - 'src/store/**/*'
+
+"area:services":
+  - changed-files:
+    - any-glob-to-any-file:
+      - 'src/services/**/*'
+
+"area:models":
+  - changed-files:
+    - any-glob-to-any-file:
+      - 'src/models/**/*'
